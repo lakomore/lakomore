@@ -1,0 +1,3987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Лакоморье</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Лакоморье">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<style>
+  :root {
+    --ios-bg: #000000;
+    --ios-card: #1C1C1E;
+    --ios-elevated: #2C2C2E;
+    --ios-separator: rgba(255, 255, 255, 0.08);
+    --ios-text: #FFFFFF;
+    --ios-muted: #8E8E93;
+    --ios-dim: #636366;
+    --ios-blue: #0A84FF;
+    --ios-green: #30D158;
+    --ios-orange: #FF9F0A;
+    --ios-red: #FF453A;
+    --ios-purple: #BF5AF2;
+    --gold-light: #fbe69b;
+    --gold-mid: #d4af37;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--ios-bg);
+    color: var(--ios-text);
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior-y: none;
+  }
+
+  /* === ЭКРАН ВХОДА ПО PIN-КОДУ (PWA) === */
+  .pin-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 18%, #260711 0%, #0a0a0c 52%, #000000 100%);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    user-select: none;
+  }
+  .pin-screen.hidden { display: none; }
+  .pin-logo-img {
+    width: 82px;
+    height: 82px;
+    border-radius: 20px;
+    box-shadow: 0 10px 34px rgba(218, 47, 83, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    margin-bottom: 14px;
+    object-fit: cover;
+  }
+  .pin-app-name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .pin-subtitle {
+    font-size: 14px;
+    color: var(--ios-muted);
+    margin-bottom: 22px;
+    min-height: 20px;
+    text-align: center;
+  }
+  .pin-subtitle.err { color: var(--ios-red); font-weight: 600; }
+  .pin-dots {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .pin-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+  }
+  .pin-dot.filled {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    transform: scale(1.1);
+  }
+  .pin-dot.error {
+    background: var(--ios-red);
+    border-color: var(--ios-red);
+  }
+  @keyframes pinShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+  }
+  .pin-dots.shake { animation: pinShake 0.38s ease; }
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: 14px 20px;
+    justify-content: center;
+  }
+  .pin-key {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.12s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pin-key:active {
+    background: rgba(255, 255, 255, 0.24);
+    transform: scale(0.93);
+  }
+  .pin-key.ghost {
+    background: transparent;
+    border-color: transparent;
+    font-size: 16px;
+    color: var(--ios-muted);
+  }
+  .pin-key.ghost:active { background: rgba(255, 255, 255, 0.08); }
+  .pin-splash-loader {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--ios-muted);
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .pin-splash-spinner {
+    width: 26px;
+    height: 26px;
+    border: 2.5px solid rgba(255,255,255,0.18);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: btnSpin 0.7s linear infinite;
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .top-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .nav-bar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--ios-text);
+  }
+  .app-title span {
+    color: var(--ios-muted);
+    font-weight: 500;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+
+  .segmented-control {
+    display: flex;
+    background: var(--ios-card);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid var(--ios-separator);
+    gap: 3px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--ios-muted);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .seg-btn.active {
+    background: #3A3A3C;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 5px;
+    border-radius: 999px;
+    background: var(--ios-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .ios-btn-small {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-blue);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .ios-btn-small:active:not(:disabled) { transform: scale(0.95); opacity: 0.75; }
+  .ios-btn-small:disabled { opacity: 0.6; cursor: default; }
+  .ios-btn-small.is-saved { color: var(--ios-green); border-color: rgba(48, 209, 88, 0.45); }
+
+  .ios-select, .ios-input {
+    width: 100%;
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    color-scheme: dark;
+  }
+  .ios-select:focus, .ios-input:focus {
+    border-color: var(--ios-blue);
+  }
+
+  /* Автоподстановка клиентов */
+  .ac-wrap { position: relative; }
+  .ac-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #2C2C2E;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    max-height: 190px;
+    overflow-y: auto;
+    z-index: 300;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+    display: none;
+  }
+  .ac-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ios-separator);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover, .ac-item:active { background: #3A3A3C; }
+  .ac-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .ac-contact { font-size: 12px; color: var(--ios-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+
+  .code-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .code-chip {
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--ios-text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .code-chip.active {
+    background: rgba(10, 132, 255, 0.24);
+    border-color: var(--ios-blue);
+    color: #fff;
+  }
+  .code-chip:active { background: var(--ios-blue); color: #fff; }
+
+  /* Карточка выплат */
+  .payout-card {
+    background: var(--ios-card);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--ios-separator);
+  }
+  .payout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .payout-title { font-size: 13px; font-weight: 600; color: var(--ios-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+  .payout-month-select { width: auto; background: var(--ios-elevated); border: none; color: var(--ios-text); padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; outline: none; }
+  .payout-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .payout-cell { background: rgba(255, 255, 255, 0.03); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .payout-cell.highlight { background: rgba(255, 255, 255, 0.07); }
+  .payout-period { font-size: 11.5px; color: var(--ios-muted); margin-bottom: 4px; font-weight: 500; }
+  .payout-val { font-size: 16px; font-weight: 700; color: var(--ios-text); font-variant-numeric: tabular-nums; }
+  .payout-cell.highlight .payout-val { color: var(--ios-green); }
+  .payout-val.negative { color: var(--ios-orange) !important; }
+  .payout-sub { font-size: 10.5px; color: var(--ios-muted); margin-top: 3px; font-weight: 500; font-variant-numeric: tabular-nums; display: none; }
+  .payout-sub.mk-sub { color: #ffd080; }
+  .payout-mk-note {
+    margin-top: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255, 159, 10, 0.12);
+    border: 1px solid rgba(255, 159, 10, 0.28);
+    color: #ffd080;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+  }
+
+  .ios-primary-bar {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    background: var(--ios-card);
+    color: var(--ios-blue);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 18px;
+    border: 1px solid var(--ios-separator);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ios-primary-bar:active { background: var(--ios-elevated); }
+
+  .day-section { margin-bottom: 20px; }
+  .day-title-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 8px; }
+  .day-title-text { font-size: 17px; font-weight: 700; color: var(--ios-text); letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+  .today-pill { background: var(--ios-blue); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .day-total-text { font-size: 13px; font-weight: 500; color: var(--ios-muted); font-variant-numeric: tabular-nums; }
+
+  .ios-list-group { background: var(--ios-card); border-radius: 14px; overflow: hidden; border: 1px solid var(--ios-separator); }
+  .ios-slot-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; cursor: pointer; border-bottom: 1px solid var(--ios-separator); }
+  .ios-slot-row:last-child { border-bottom: none; }
+  .ios-slot-row:active { background: var(--ios-elevated); }
+
+  .slot-time-col { font-size: 15px; font-weight: 600; color: var(--ios-text); min-width: 58px; font-variant-numeric: tabular-nums; }
+  .ios-slot-row.muted .slot-time-col { color: var(--ios-muted); font-weight: 500; }
+  .slot-main-col { flex: 1; padding: 0 12px; min-width: 0; }
+  .slot-client-name { font-size: 15px; font-weight: 500; color: var(--ios-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ios-slot-row.muted .slot-client-name { color: var(--ios-dim); }
+  .slot-sub-comment { font-size: 13px; color: var(--ios-muted); margin-top: 2px; }
+  .slot-right-col { text-align: right; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+  .sum-done-text { font-size: 14px; font-weight: 600; color: var(--ios-muted); font-variant-numeric: tabular-nums; }
+  .mk-mini-pill { background: rgba(255, 159, 10, 0.2); color: var(--ios-orange); padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; }
+  .ios-slot-row.training-row { background: rgba(191, 90, 242, 0.08); }
+  .ios-slot-row.training-row .slot-time-col { color: var(--ios-purple); }
+  .ios-slot-row.training-row .slot-client-name { color: #e5b8ff; font-weight: 600; }
+  .tr-mini-pill { background: rgba(191, 90, 242, 0.22); border: 1px solid rgba(191, 90, 242, 0.45); color: #e5b8ff; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+  .sum-add-pill { background: var(--ios-elevated); color: var(--ios-blue); padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+  /* Календарь выходных */
+  .daysoff-view, .poteryashki-view { display: none; }
+  .cal-card { background: var(--ios-card); border: 1px solid var(--ios-separator); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .cal-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .cal-month-title { font-size: 17px; font-weight: 700; color: var(--ios-text); }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11.5px; color: var(--ios-muted); font-weight: 600; margin-bottom: 6px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-day-btn { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--ios-separator); background: var(--ios-elevated); color: var(--ios-text); font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; user-select: none; }
+  .cal-day-btn.selected-off { background: rgba(48, 209, 88, 0.24); border-color: var(--ios-green); color: var(--ios-green); font-weight: 700; }
+  .cal-day-btn.active-tr-date {
+    border-color: var(--ios-purple);
+    box-shadow: 0 0 0 1.5px var(--ios-purple);
+    z-index: 2;
+  }
+  .cal-day-btn.has-booking { opacity: 0.55; }
+  .cal-day-btn.has-booking.tr-mode-cell { opacity: 1; }
+  .cal-day-btn.readonly { cursor: default; }
+  .cal-dots-row {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    bottom: 4px;
+  }
+  .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ios-blue); }
+  .cal-dot-tr { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--ios-purple); }
+
+  /* Переключатель Выходные / Тренировки (только для Лиды) */
+  .lida-cal-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ios-elevated);
+    padding: 3px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    gap: 3px;
+  }
+  .lida-cal-switch-btn {
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lida-cal-switch-btn.active-off {
+    background: rgba(48, 209, 88, 0.22);
+    color: var(--ios-green);
+  }
+  .lida-cal-switch-btn.active-tr {
+    background: rgba(191, 90, 242, 0.26);
+    color: #e5b8ff;
+  }
+  .cal-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--ios-muted);
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .lida-tr-editor {
+    background: rgba(191, 90, 242, 0.08);
+    border: 1px solid rgba(191, 90, 242, 0.35);
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .lida-tr-editor-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #e5b8ff;
+    margin-bottom: 8px;
+  }
+  .tr-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .tr-chip-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(191, 90, 242, 0.22);
+    border: 1px solid rgba(191, 90, 242, 0.5);
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .tr-chip-del {
+    background: transparent;
+    border: none;
+    color: #ffb3ae;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .tr-month-summary {
+    border-top: 1px solid var(--ios-separator);
+    padding-top: 10px;
+    margin-top: 6px;
+  }
+  .tr-month-chip {
+    display: inline-block;
+    background: rgba(191, 90, 242, 0.16);
+    border: 1px solid rgba(191, 90, 242, 0.38);
+    color: #e5b8ff;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+    cursor: pointer;
+  }
+  .ios-btn-purple { background: var(--ios-purple); color: #fff; font-weight: 700; }
+  .admin-off-status.tr-badge { background: rgba(191, 90, 242, 0.2); color: #e5b8ff; }
+
+  /* Карточки мастеров во вкладке Выходные у Админа / Лиды */
+  .admin-master-card {
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    border-radius: 13px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .admin-master-card:last-child { margin-bottom: 0; }
+  .admin-master-card:active { background: #3A3A3C; }
+  .admin-master-card.selected-master {
+    border-color: var(--ios-blue);
+    background: rgba(10, 132, 255, 0.12);
+  }
+  .admin-off-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px; }
+  .admin-off-name { font-size: 15.5px; font-weight: 700; color: #fff; }
+  .admin-off-status { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
+  .admin-off-status.ok { background: rgba(48, 209, 88, 0.16); color: var(--ios-green); }
+  .admin-off-status.miss { background: rgba(255, 159, 10, 0.18); color: var(--ios-orange); }
+  .admin-off-dates { font-size: 13px; color: var(--ios-muted); line-height: 1.4; }
+  .other-master-warn {
+    background: rgba(255, 159, 10, 0.15);
+    border: 1px solid rgba(255, 159, 10, 0.4);
+    color: var(--ios-orange);
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  /* Потеряшки */
+  .pot-group-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--ios-muted);
+    margin: 14px 2px 8px;
+  }
+  .pot-group-title:first-child { margin-top: 0; }
+  .pot-card {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .pot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .pot-name { font-size: 15.5px; font-weight: 700; color: var(--ios-text); }
+  .pot-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(255, 69, 58, 0.18);
+    color: #ff6961;
+    white-space: nowrap;
+  }
+  .pot-badge.done { background: rgba(10, 132, 255, 0.18); color: var(--ios-blue); }
+  .pot-meta { font-size: 13px; color: var(--ios-muted); line-height: 1.48; margin-bottom: 10px; }
+  .pot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pot-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .pot-btn:active:not(:disabled) { transform: scale(0.97); opacity: 0.8; }
+  .pot-btn:disabled { opacity: 0.6; cursor: default; }
+  .pot-btn.is-saved { background: #248A3D !important; color: #FFFFFF !important; opacity: 1 !important; }
+  .pot-click-area { cursor: pointer; border-radius: 10px; transition: opacity 0.14s ease; }
+  .pot-click-area:active { opacity: 0.72; }
+  .pot-book-cue { font-size: 12px; font-weight: 600; color: var(--ios-blue); margin-top: 2px; }
+  .pot-btn-book { background: var(--ios-blue); color: #fff; }
+  .pot-btn-msg { background: rgba(10, 132, 255, 0.18); color: var(--ios-blue); }
+  .pot-btn-later { background: rgba(255, 159, 10, 0.18); color: var(--ios-orange); }
+  .pot-btn-stop { background: rgba(255, 69, 58, 0.16); color: #ff6961; }
+  .pot-badge.postponed { background: rgba(255, 159, 10, 0.18); color: var(--ios-orange); }
+  .pot-postponed-toggle {
+    width: 100%;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-muted);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .pot-postponed-toggle:active { background: var(--ios-elevated); }
+
+  /* Мини-календарь записи */
+  .picker-cal-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--ios-separator);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .picker-cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .picker-cal-title { font-size: 14px; font-weight: 700; color: var(--ios-text); }
+  .picker-nav-btn {
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    width: 30px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .picker-day-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--ios-elevated);
+    border: 1px solid transparent;
+    color: var(--ios-text);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+  .picker-day-cell:hover { border-color: rgba(10, 132, 255, 0.6); }
+  .picker-day-cell.active-date { background: var(--ios-blue) !important; color: #fff !important; font-weight: 700; }
+  .picker-day-cell.day-off-cell { background: rgba(255, 69, 58, 0.14); color: #ff6961; }
+  .picker-day-cell.tr-day-cell { }
+  .picker-busy-dots { display: flex; gap: 2px; position: absolute; bottom: 3px; }
+  .picker-busy-dots span { width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--ios-orange); }
+  .picker-busy-dots span.tr-dot { background: var(--ios-purple); }
+  .picker-day-cell.active-date .picker-busy-dots span { background: #fff; }
+  .day-busy-preview { background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12px; line-height: 1.4; color: var(--ios-muted); }
+  .busy-slot-pill {
+    display: inline-block;
+    background: rgba(255, 69, 58, 0.18);
+    border: 1px solid rgba(255, 69, 58, 0.4);
+    color: #ffb3ae;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+  }
+  .busy-slot-pill.tr-pill {
+    background: rgba(191, 90, 242, 0.22);
+    border-color: rgba(191, 90, 242, 0.55);
+    color: #e5b8ff;
+  }
+
+  /* Модальные окна */
+  .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 100; overflow-y: auto; }
+  .backdrop.active { display: flex; }
+
+  .ios-modal { background: var(--ios-card); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; width: 100%; max-width: 415px; padding: 18px 15px; max-height: 94vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
+  .ios-modal h3 { font-size: 17px; font-weight: 700; color: var(--ios-text); margin-bottom: 12px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--ios-muted); font-weight: 500; margin-bottom: 4px; }
+
+  /* Единые iOS-переключатели в карточке оплаты (Скидка от студии / На карту мастера) */
+  .mk-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .mk-toggle-row:active { transform: scale(0.985); }
+  .mk-toggle-row.active {
+    background: rgba(255, 159, 10, 0.14);
+    border-color: rgba(255, 159, 10, 0.45);
+  }
+  .mk-toggle-row.discount-toggle.active {
+    background: rgba(10, 132, 255, 0.14);
+    border-color: rgba(10, 132, 255, 0.45);
+  }
+  .mk-toggle-label { font-size: 13.5px; font-weight: 600; color: var(--ios-text); }
+  .mk-toggle-pill {
+    width: 40px;
+    height: 22px;
+    border-radius: 12px;
+    background: #48484A;
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .mk-toggle-pill::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.18s ease;
+  }
+  .mk-toggle-row.active .mk-toggle-pill { background: var(--ios-orange); }
+  .mk-toggle-row.discount-toggle.active .mk-toggle-pill { background: var(--ios-blue); }
+  .mk-toggle-row.active .mk-toggle-pill::after { transform: translateX(18px); }
+
+  .ios-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.22s ease, color 0.22s ease;
+  }
+  .ios-btn:active:not(:disabled) { transform: scale(0.98); opacity: 0.85; }
+  .ios-btn:disabled { opacity: 0.65; cursor: default; }
+  .ios-btn.is-saving { opacity: 0.82; cursor: wait; }
+  .ios-btn.is-saved {
+    background: #248A3D !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+  .ios-btn-blue { background: var(--ios-blue); }
+  .ios-btn-green { background: var(--ios-green); color: #000; font-weight: 700; }
+  .ios-btn-orange { background: var(--ios-orange); color: #000; font-weight: 700; }
+  .ios-btn-ghost { background: var(--ios-elevated); color: var(--ios-muted); margin-bottom: 0; }
+  .ios-btn-danger-soft { background: rgba(255, 69, 58, 0.14); color: #ff6961; border: 1px solid rgba(255, 69, 58, 0.28); }
+
+  .locked-sum-bar { background: rgba(48, 209, 88, 0.12); color: var(--ios-green); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+  .rebook-section { border-top: 1px solid var(--ios-separator); padding-top: 12px; margin-top: 10px; margin-bottom: 10px; }
+  .rebook-heading { font-size: 13px; font-weight: 600; color: var(--ios-muted); margin-bottom: 8px; }
+  .time-split { display: flex; gap: 6px; align-items: center; }
+
+  /* ВСТРОЕННАЯ РУЛЕТКА ПРЯМО ВНУТРИ КАРТОЧКИ КЛИЕНТА (ТОЛЬКО В ДЕКАБРЕ) */
+  #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 250; }
+  .inline-roulette-box {
+    border-top: 1px solid var(--ios-separator);
+    padding-top: 12px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    display: none;
+  }
+  .inline-roulette-card {
+    background: radial-gradient(circle at 50% 0%, #3a0c19 0%, #170409 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .inline-roulette-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .inline-roulette-title { font-size: 13px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.3px; }
+  .inline-roulette-rule { font-size: 11.5px; color: rgba(251, 230, 155, 0.85); margin-bottom: 8px; }
+
+  .wheel-stage-mini {
+    position: relative;
+    width: 265px;
+    height: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 10px;
+  }
+  .wheel-outer-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #8a6412, #fbe69b, #d4af37, #7a580f, #fbe69b, #d4af37, #8a6412);
+    padding: 9px;
+    box-shadow: 0 0 22px rgba(212,175,55,0.28), 0 8px 20px rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wheel-inner-wrap { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; background: #1b050b; }
+  #wheelCanvas { width: 100%; height: 100%; display: block; }
+  .wheel-pointer-mini {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    width: 30px;
+    height: 36px;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65));
+    transform-origin: 50% 8px;
+    transition: transform 0.08s ease-out;
+  }
+  .wheel-center-mini {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d1 0%, #d4af37 55%, #73510b 100%);
+    border: 2.5px solid #fff3c4;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .wheel-center-mini svg { width: 26px; height: 24px; }
+
+  .spin-btn-mini {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff4757 0%, #c8001a 55%, #8f0012 100%);
+    border: 1.5px solid var(--gold-light);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .spin-btn-mini:disabled { opacity: 0.6; }
+
+  .inline-prize-banner {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid var(--gold-light);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 4px;
+    display: none;
+  }
+  .inline-prize-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+  .inline-prize-cond { font-size: 12px; color: var(--gold-light); font-weight: 600; }
+  .inline-prize-hint { font-size: 11.5px; color: var(--ios-green); margin-top: 6px; font-weight: 600; }
+
+  .sector-edit-row { background: var(--ios-elevated); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .sector-edit-top { display: grid; grid-template-columns: 30px 1fr 68px 54px 30px; gap: 6px; align-items: center; }
+  .prob-badge { font-size: 11px; color: var(--gold-light); background: rgba(212,175,55,0.2); padding: 4px; border-radius: 6px; text-align: center; font-weight: 700; }
+
+  /* Тактильный отклик и минималистичный спиннер внутри кнопок */
+  .ios-primary-bar, .code-chip, .cal-day-btn, .picker-day-cell, .picker-nav-btn, .lida-cal-switch-btn, .spin-btn-mini {
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .ios-primary-bar:active, .spin-btn-mini:active:not(:disabled) { transform: scale(0.98); opacity: 0.85; }
+  .code-chip:active, .cal-day-btn:not(.readonly):active, .picker-day-cell:active, .picker-nav-btn:active { transform: scale(0.93); }
+  .seg-btn:active:active, .lida-cal-switch-btn:active { opacity: 0.75; }
+
+  @keyframes btnSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .btn-spin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: btnSpin 0.65s linear infinite;
+    flex-shrink: 0;
+  }
+  .ios-btn-small.is-spinning {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .ios-btn-small.is-spinning .refresh-ico {
+    display: inline-block;
+    animation: btnSpin 0.7s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ЭКРАН ВХОДА ПО PIN-КОДУ (PWA) -->
+<div id="pinLockScreen" class="pin-screen">
+  <img src="./icon-192.png" alt="Лакоморье" class="pin-logo-img" onerror="this.style.display='none'">
+  <div class="pin-app-name">Лакоморье</div>
+  <div id="pinStatusText" class="pin-subtitle">Введите PIN-код</div>
+
+  <div id="pinKeypadWrap" style="display:flex; flex-direction:column; align-items:center;">
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-keypad">
+      <button type="button" class="pin-key" onclick="pinPress('1')">1</button>
+      <button type="button" class="pin-key" onclick="pinPress('2')">2</button>
+      <button type="button" class="pin-key" onclick="pinPress('3')">3</button>
+      <button type="button" class="pin-key" onclick="pinPress('4')">4</button>
+      <button type="button" class="pin-key" onclick="pinPress('5')">5</button>
+      <button type="button" class="pin-key" onclick="pinPress('6')">6</button>
+      <button type="button" class="pin-key" onclick="pinPress('7')">7</button>
+      <button type="button" class="pin-key" onclick="pinPress('8')">8</button>
+      <button type="button" class="pin-key" onclick="pinPress('9')">9</button>
+      <button type="button" class="pin-key ghost" onclick="pinClear()">Сброс</button>
+      <button type="button" class="pin-key" onclick="pinPress('0')">0</button>
+      <button type="button" class="pin-key ghost" onclick="pinBackspace()" style="font-size:22px;">⌫</button>
+    </div>
+  </div>
+
+  <div id="pinSplashLoader" class="pin-splash-loader">
+    <div class="pin-splash-spinner"></div>
+    <span id="pinSplashText">Подключаемся...</span>
+  </div>
+</div>
+
+<div class="app-shell" id="mainAppShell" style="display:none;">
+  <div class="top-nav">
+    <div class="nav-bar-row">
+      <div class="app-title">Лакоморье <span id="subHeaderTitle"></span></div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <div style="display:flex; gap:6px;" id="scheduleTopBtns">
+          <button class="ios-btn-small" id="btnAdminRouletteCfgTop" style="display:none; color:var(--gold-light);" onclick="openRouletteSettingsModal()">Рулетка</button>
+          <button class="ios-btn-small" id="togglePastBtn" onclick="togglePastDays()">Архив</button>
+          <button class="ios-btn-small" id="btnRefreshFeed" onclick="loadFeed()"><span class="refresh-ico">↻</span></button>
+        </div>
+        <button class="ios-btn-small" id="btnPwaLogout" style="color:var(--ios-muted); padding:7px 9px;" onclick="logoutPwa()" title="Выйти и сменить PIN">Выйти</button>
+      </div>
+    </div>
+
+    <div class="segmented-control">
+      <button class="seg-btn active" id="tabBtnSchedule" onclick="switchMainView('schedule')">Расписание</button>
+      <button class="seg-btn" id="tabBtnDaysOff" onclick="switchMainView('daysoff')">Выходные</button>
+      <button class="seg-btn" id="tabBtnPoteryashki" style="display:none;" onclick="switchMainView('poteryashki')">Потеряшки<span id="potTabBadge" class="tab-badge" style="display:none;"></span></button>
+    </div>
+  </div>
+
+  <!-- Селектор мастера (показывается ТОЛЬКО Админу/Лиде на вкладке Расписание — только 3 действующих мастера!) -->
+  <div id="sheetSelectWrap" style="margin-bottom:12px;">
+    <select id="sheetSelect" class="ios-select" onchange="onMasterSheetChange()"></select>
+  </div>
+
+  <!-- ЭКРАН 1: РАСПИСАНИЕ -->
+  <div id="scheduleView">
+    <div class="payout-card">
+      <div class="payout-header">
+        <span class="payout-title" id="payoutCardTitle">Выплаты</span>
+        <select id="salaryMonthSelect" class="payout-month-select" onchange="renderSalaryStats()"></select>
+      </div>
+      <div class="payout-grid">
+        <div class="payout-cell">
+          <div class="payout-period" id="salLabel1">1–15</div>
+          <div class="payout-val" id="salPay1">0 ₽</div>
+          <div class="payout-sub" id="salSub1"></div>
+        </div>
+        <div class="payout-cell">
+          <div class="payout-period" id="salLabel2">16–30</div>
+          <div class="payout-val" id="salPay2">0 ₽</div>
+          <div class="payout-sub" id="salSub2"></div>
+        </div>
+        <div class="payout-cell highlight">
+          <div class="payout-period">За месяц</div>
+          <div class="payout-val" id="salPayTotal">0 ₽</div>
+          <div class="payout-sub" id="salSubTotal"></div>
+        </div>
+      </div>
+      <div id="payoutMkNote" class="payout-mk-note"></div>
+    </div>
+
+    <button class="ios-primary-bar" id="btnOpenNewBooking" style="display:none;" onclick="openNewBookingModal()">＋ Записать клиента</button>
+
+    <div id="statusMsg" style="text-align:center; padding:28px; color:var(--ios-muted); font-size:14px;">Загрузка...</div>
+    <div id="feedContainer"></div>
+  </div>
+
+  <!-- ЭКРАН 2: ВЫХОДНЫЕ -->
+  <div id="daysOffView" class="daysoff-view">
+    <!-- Режим обычного мастера (Вероника / Люда) -->
+    <div id="masterDaysOffBlock">
+      <div class="cal-card">
+        <div class="cal-top-bar">
+          <span class="cal-month-title" id="calMonthTitle">Следующий месяц</span>
+          <select id="calMonthSwitch" class="payout-month-select" onchange="renderDaysOffCalendar()">
+            <option value="next" selected>Следующий месяц</option>
+            <option value="current">Текущий месяц</option>
+          </select>
+        </div>
+        <div style="font-size:13px; color:var(--ios-muted); margin-bottom:12px;">Нажмите на дни отдыха (зелёные — выходные):</div>
+        <div class="cal-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="cal-grid" id="calDaysGrid"></div>
+      </div>
+      <button class="ios-btn ios-btn-green" id="btnSaveDaysOff" onclick="submitMasterDaysOff()">Сохранить выходные</button>
+    </div>
+
+    <!-- Режим Админа / Лиды: список 3 мастеров → нажимаешь на мастера → открывается КОНКРЕТНО его календарь -->
+    <div id="adminDaysOffBlock" style="display:none;">
+      <div class="cal-card" style="padding:14px;">
+        <div class="cal-top-bar" style="margin-bottom:10px;">
+          <span class="cal-month-title" id="adminOffMonthTitle">Выходные мастеров</span>
+          <select id="adminOffMonthSwitch" class="payout-month-select" onchange="loadAdminDaysOffOverview()">
+            <option value="next" selected>Следующий месяц</option>
+            <option value="current">Текущий месяц</option>
+          </select>
+        </div>
+        <div style="font-size:12.5px; color:var(--ios-muted); margin-bottom:10px;">Нажмите на мастера, чтобы открыть его календарь выходных:</div>
+        <div id="adminMastersOffList"></div>
+      </div>
+
+      <!-- Персональный календарь выбранного мастера -->
+      <div class="cal-card" id="adminSelectedMasterCalCard" style="display:none; padding:14px;">
+        <div class="cal-top-bar" style="margin-bottom:10px;">
+          <span class="cal-month-title" id="adminSelMasterTitle">Лида</span>
+          <span id="adminSelMasterBadge" class="admin-off-status ok">Редактирование</span>
+        </div>
+
+        <!-- Переключатель Выходные / Тренировки (показывается ТОЛЬКО для Лиды) -->
+        <div id="lidaCalModeSwitch" class="lida-cal-switch" style="display:none;">
+          <button type="button" class="lida-cal-switch-btn active-off" id="lidaModeOffBtn" onclick="setLidaCalendarMode('daysoff')">Выходные</button>
+          <button type="button" class="lida-cal-switch-btn" id="lidaModeTrBtn" onclick="setLidaCalendarMode('trainings')">Тренировки</button>
+        </div>
+
+        <div id="lidaCalLegend" class="cal-legend-row" style="display:none;">
+          <span><span class="legend-dot" style="background:var(--ios-green);"></span>Выходной</span>
+          <span><span class="legend-dot" style="background:var(--ios-purple);"></span>Тренировка</span>
+          <span><span class="legend-dot" style="background:var(--ios-blue);"></span>Записи</span>
+        </div>
+
+        <div id="adminOtherMasterWarn" class="other-master-warn" style="display:none;"></div>
+        <div id="adminSelMasterHint" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:10px;"></div>
+
+        <div class="cal-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="cal-grid" id="adminSelMasterCalGrid" style="margin-bottom:12px;"></div>
+
+        <!-- Встроенная панель добавления/удаления тренировок (только для Лиды в режиме Тренировки) -->
+        <div id="lidaTrainingEditorBox" class="lida-tr-editor" style="display:none;">
+          <div class="lida-tr-editor-title" id="lidaTrEditorDateTitle">Выберите дату в календаре</div>
+          <div id="lidaTrExistingChips" class="tr-chip-row"></div>
+          <div id="lidaTrClientsOnDate" style="font-size:12px; color:var(--ios-muted); margin-bottom:8px;"></div>
+
+          <div id="lidaTrTimePickerBlock" style="display:none;">
+            <div class="field" style="margin-bottom:8px;">
+              <label style="color:#e5b8ff;">Время тренировки</label>
+              <div class="time-split">
+                <select class="ios-select" id="lidaTrHourSelect"></select>
+                <span style="font-weight:700; color:#e5b8ff;">:</span>
+                <select class="ios-select" id="lidaTrMinSelect"></select>
+              </div>
+            </div>
+            <button type="button" class="ios-btn ios-btn-purple" id="btnAddLidaTraining" style="margin-bottom:0;" onclick="submitAddLidaTraining()">＋ Добавить тренировку</button>
+          </div>
+        </div>
+
+        <!-- Сводка тренировок Лиды за месяц -->
+        <div id="lidaMonthTrainingsSummary" class="tr-month-summary" style="display:none;"></div>
+
+        <button type="button" class="ios-btn ios-btn-ghost" id="btnUnlockOtherMasterOff" style="display:none; color:var(--ios-orange);" onclick="unlockOtherMasterEditing()">Изменить выходные мастера</button>
+        <button type="button" class="ios-btn ios-btn-green" id="btnSaveAdminSelOff" style="display:none;" onclick="submitAdminSelectedMasterDaysOff()">Сохранить выходные</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 3: ПОТЕРЯШКИ (ТОЛЬКО АДМИН / ЛИДА) -->
+  <div id="poteryashkiView" class="poteryashki-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="font-size:13px; color:var(--ios-muted);">Клиенты без визита 30+ дней</div>
+      <button class="ios-btn-small" id="btnScanPot" onclick="triggerManualRetentionScan()">Обновить</button>
+    </div>
+    <div id="poteryashkiContainer"></div>
+  </div>
+</div>
+
+<!-- ОКНО 1: ЕДИНАЯ КАРТОЧКА СЕАНСА (СУММА + МК + ВСТРОЕННАЯ РУЛЕТКА В ДЕКАБРЕ + ОДНА СЛЕДУЮЩАЯ ЗАПИСЬ) -->
+<div class="backdrop" id="visitModal">
+  <div class="ios-modal">
+    <h3 id="modalClientTitle">Клиент</h3>
+
+    <!-- ШАГ 1: ОПЛАТА -->
+    <div id="sumInputBlock">
+      <div class="field">
+        <label id="paidSumLabel">Сумма оплаты (₽)</label>
+        <input type="number" class="ios-input" id="visitSumInput" placeholder="2500">
+      </div>
+
+      <!-- Простой переключатель скидки от студии -->
+      <div class="mk-toggle-row discount-toggle" id="discountToggleRow" onclick="toggleStudioDiscountMode()">
+        <span class="mk-toggle-label">Скидка от студии</span>
+        <span class="mk-toggle-pill"></span>
+      </div>
+
+      <div class="field" id="fullPriceWrap" style="display:none;">
+        <label>Полная цена по прайсу (без скидки, ₽)</label>
+        <input type="number" class="ios-input" id="visitFullPriceInput" placeholder="2500">
+      </div>
+
+      <!-- Простой переключатель МК — всегда на всю сумму (скрывается для Лиды, показывается для Вероники и Люды) -->
+      <div id="mkSectionWrap" style="display:none;">
+        <div class="mk-toggle-row" id="mkToggleRow" onclick="toggleMasterCardMode()">
+          <span class="mk-toggle-label">На карту мастера (МК)</span>
+          <span class="mk-toggle-pill"></span>
+        </div>
+      </div>
+
+      <button class="ios-btn ios-btn-green" id="btnSaveSum" onclick="saveSumOnceAction()">Внести сумму</button>
+    </div>
+
+    <div id="sumLockedBlock" class="locked-sum-bar" style="display:none;"></div>
+
+    <!-- ШАГ 2 (ТОЛЬКО В ДЕКАБРЕ): ВСТРОЕННАЯ РУЛЕТКА ПРЯМО В КАРТОЧКЕ КЛИЕНТА -->
+    <div id="inlineRouletteSection" class="inline-roulette-box">
+      <div class="inline-roulette-card">
+        <div class="inline-roulette-top">
+          <span class="inline-roulette-title">Новогодняя рулетка</span>
+          <button type="button" class="ios-btn-small" id="btnInlineRouletteSettings" style="display:none; padding:4px 8px; font-size:11.5px; color:var(--gold-light);" onclick="openRouletteSettingsModal()">Настройки</button>
+        </div>
+        <div class="inline-roulette-rule" id="inlineRouletteRule">Подарок активируется при записи на январь</div>
+
+        <div id="inlineWheelWrap" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+          <div class="wheel-stage-mini">
+            <div class="wheel-outer-rim">
+              <div class="wheel-inner-wrap">
+                <canvas id="wheelCanvas" width="600" height="600"></canvas>
+              </div>
+            </div>
+            <svg class="wheel-pointer-mini" id="wheelPointer" viewBox="0 0 50 60">
+              <polygon points="25,56 6,14 44,14" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+              <circle cx="25" cy="14" r="9" fill="#b80018" stroke="#fff6cc" stroke-width="2.5"/>
+            </svg>
+            <div class="wheel-center-mini" onclick="spinWheel()">
+              <svg viewBox="0 0 120 105" fill="none">
+                <path d="M54 25 C42 9, 12 12, 10 39 C8 61, 31 78, 43 92 C45 94, 46 92, 46 89 C46 73, 52 54, 61 36 Z" fill="#FF4B55"/>
+                <path d="M68 18 C82 4, 108 13, 110 36 C112 56, 95 83, 79 95 C65 104, 49 97, 51 80 C53 62, 58 31, 68 18 Z" fill="#B80012"/>
+              </svg>
+            </div>
+          </div>
+          <button type="button" class="spin-btn-mini" id="spinBtn" onclick="spinWheel()">Крутить рулетку</button>
+        </div>
+
+        <div id="inlinePrizeBanner" class="inline-prize-banner">
+          <div class="inline-prize-title" id="inlinePrizeTitle">—</div>
+          <div class="inline-prize-cond" id="inlinePrizeCond">—</div>
+          <div class="inline-prize-hint" id="inlinePrizeHint">Подарок сохраняется и активируется при записи на январь</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ШАГ 3: ОДНА ЕДИНАЯ «СЛЕДУЮЩАЯ ЗАПИСЬ» -->
+    <div class="rebook-section">
+      <div class="rebook-heading">Следующая запись</div>
+      <div id="rebookCalendarWidget"></div>
+      <input type="hidden" id="rebookDateInput">
+
+      <div class="field">
+        <label>Время</label>
+        <div class="time-split">
+          <select class="ios-select" id="rebookHourSelect" onchange="refreshAvailableMinutes('rebook')"></select>
+          <span style="font-weight:700; color:var(--ios-muted);">:</span>
+          <select class="ios-select" id="rebookMinSelect"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Комментарий</label>
+        <input type="text" class="ios-input" id="rebookCommentInput" placeholder="М, Мип, ПСО, Фрэнч..." oninput="syncServiceCodeChips('rebookCommentInput')">
+        <div class="code-chips-row" data-target="rebookCommentInput"></div>
+      </div>
+      <button class="ios-btn ios-btn-blue" id="btnRebook" onclick="rebookSameClientAction()">Записать</button>
+      <button class="ios-btn ios-btn-ghost" id="btnBookLater" style="margin-bottom:8px; color:var(--ios-orange);" onclick="markActiveClientBookLaterAction()">Запишется позже</button>
+    </div>
+
+    <div id="adminDeleteVisitWrap" style="display:none; border-top:1px solid var(--ios-separator); padding-top:10px; margin-top:4px; margin-bottom:2px;">
+      <button type="button" class="ios-btn ios-btn-danger-soft" id="btnDeleteVisit" onclick="deleteActiveBookingAction()">Удалить запись</button>
+    </div>
+
+    <button class="ios-btn ios-btn-ghost" onclick="closeVisitModalAction()">Закрыть</button>
+  </div>
+</div>
+
+<!-- ОКНО 2: НОВАЯ ЗАПИСЬ (С АВТОПОДСТАНОВКОЙ КЛИЕНТОВ) -->
+<div class="backdrop" id="newBookingModal">
+  <div class="ios-modal">
+    <h3 id="newBookingModalTitle">Новая запись</h3>
+    <div class="field" id="newBookMasterWrap" style="display:none;">
+      <label>Мастер</label>
+      <select class="ios-select" id="newBookMasterSelect" onchange="onNewBookMasterChange()"></select>
+    </div>
+    <div id="newBookCalendarWidget"></div>
+    <input type="hidden" id="newBookDate">
+
+    <div class="field">
+      <label>Время</label>
+      <div class="time-split">
+        <select class="ios-select" id="newBookHour" onchange="refreshAvailableMinutes('newBook')"></select>
+        <span style="font-weight:700; color:var(--ios-muted);">:</span>
+        <select class="ios-select" id="newBookMin"></select>
+      </div>
+    </div>
+
+    <div class="field ac-wrap">
+      <label>Клиент (начните вводить имя)</label>
+      <input type="text" class="ios-input" id="newBookClient" placeholder="Имя клиента" autocomplete="off" oninput="onClientAutocompleteInput()" onfocus="onClientAutocompleteInput()">
+      <div class="ac-dropdown" id="clientAcDropdown"></div>
+    </div>
+
+    <div class="field" id="newBookContactWrap" style="display:none;">
+      <label>Контакт (телефон / ссылка VK, TG)</label>
+      <input type="text" class="ios-input" id="newBookContact" placeholder="+7 999 000-00-00 или vk.com/...">
+    </div>
+
+    <div class="field">
+      <label>Комментарий</label>
+      <input type="text" class="ios-input" id="newBookComment" placeholder="М, Мип, ПСО, Фрэнч..." oninput="syncServiceCodeChips('newBookComment')">
+      <div class="code-chips-row" data-target="newBookComment"></div>
+    </div>
+    <button class="ios-btn ios-btn-blue" id="btnNewBook" onclick="submitNewBooking()">Записать</button>
+    <button class="ios-btn ios-btn-ghost" onclick="closeModal('newBookingModal')">Закрыть</button>
+  </div>
+</div>
+
+<!-- ОКНО 3: НАСТРОЙКИ РУЛЕТКИ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="rouletteSettingsModal">
+  <div class="ios-modal" style="max-width:520px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:var(--gold-light);">Настройки рулетки</h3>
+      <button class="ios-btn-small" onclick="closeModal('rouletteSettingsModal')">✕</button>
+    </div>
+
+    <div class="field">
+      <label>Общее правило</label>
+      <input type="text" class="ios-input" id="cfgGeneralRuleInput">
+    </div>
+
+    <div id="sectorsEditorContainer" style="max-height:310px; overflow-y:auto; margin-bottom:10px;"></div>
+
+    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:10px;" onclick="addRouletteSector()">＋ Добавить сектор</button>
+    <button type="button" class="ios-btn ios-btn-green" id="btnSaveRouletteCfg" onclick="saveRouletteSettingsToServer()">Сохранить</button>
+  </div>
+</div>
+
+<!-- ОКНО 4: НАПОМИНАНИЕ С 15 ЧИСЛА О ВЫХОДНЫХ (ТОЛЬКО МАСТЕРАМ) -->
+<div class="backdrop" id="daysOffReminderModal">
+  <div class="ios-modal">
+    <h3 id="reminderModalTitle">Выходные дни</h3>
+    <div style="font-size:13.5px; color:var(--ios-muted); margin-bottom:14px; line-height:1.4;">
+      Отметьте свои выходные дни на следующий месяц в календаре:
+    </div>
+    <button class="ios-btn ios-btn-green" onclick="goToDaysOffFromReminder()">Выбрать дни</button>
+    <button class="ios-btn ios-btn-ghost" onclick="closeModal('daysOffReminderModal')">Позже</button>
+  </div>
+</div>
+
+<script>
+  const PWA_API_URL = "https://script.google.com/macros/s/AKfycbx_8Al1PIuxkypbpS0fqNFI9eb_OeglIEZn7WE7pLypNUHNpzTzm1dbwH884ZP9Mm23/exec";
+  const PIN_STORAGE_KEY = "LAKOMORYE_PIN_V8";
+
+  let currentPwaPin = "";
+  let LOCKED_MASTER = "";
+  let IS_ADMIN = false;
+  let ROULETTE_ENABLED = false;
+  let appShellListenersBound = false;
+  let pinInputBuffer = "";
+  let pinAuthBusy = false;
+
+  // Регистрация Service Worker для полноценной установки PWA на Android и iOS
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // Мост fetch -> Google Apps Script doPost (совместим со всеми существующими вызовами google.script.run)
+  async function invokeGasApi(action, args, overridePin) {
+    const pinToUse = (overridePin !== undefined && overridePin !== null) ? String(overridePin) : currentPwaPin;
+    const resp = await fetch(PWA_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ pin: pinToUse, action: action, args: args || [] }),
+      redirect: 'follow'
+    });
+    if (!resp.ok) {
+      throw new Error('Ошибка сети (' + resp.status + ')');
+    }
+    const rawText = await resp.text();
+    let json;
+    try {
+      json = JSON.parse(rawText);
+    } catch (e) {
+      throw new Error('Сервер вернул некорректный ответ. Проверьте в Apps Script, что доступ выставлен «Все» (Anyone).');
+    }
+    if (json && json.authError) {
+      handleForcedPinLogout(json.error || 'Код доступа изменён. Введите новый PIN.');
+      const err = new Error(json.error || 'Неверный PIN-код.');
+      err.isAuthError = true;
+      throw err;
+    }
+    if (!json || !json.ok) {
+      throw new Error((json && json.error) ? json.error : 'Неизвестная ошибка сервера.');
+    }
+    return json.data;
+  }
+
+  function createGasRunProxy(successCb, failureCb) {
+    return new Proxy({}, {
+      get(_target, prop) {
+        if (prop === 'withSuccessHandler') {
+          return (fn) => createGasRunProxy(fn, failureCb);
+        }
+        if (prop === 'withFailureHandler') {
+          return (fn) => createGasRunProxy(successCb, fn);
+        }
+        return (...args) => {
+          invokeGasApi(String(prop), args)
+            .then((data) => {
+              if (typeof successCb === 'function') successCb(data);
+            })
+            .catch((err) => {
+              if (err && err.isAuthError) return;
+              if (typeof failureCb === 'function') failureCb(err);
+              else alert(err && err.message ? err.message : String(err));
+            });
+        };
+      }
+    });
+  }
+
+  if (typeof window.google === 'undefined' || !window.google.script || !window.google.script.run) {
+    window.google = window.google || {};
+    window.google.script = {
+      get run() {
+        return createGasRunProxy(null, null);
+      }
+    };
+  }
+
+  const SERVICE_CODES = ["М", "Мип", "ПСО", "МПСО", "Фрэнч", "серт", "5"];
+  const ALL_HOURS = ["08","09","10","11","12","13","14","15","16","17","18","19","20","21","22"];
+  const ALL_MINS = ["00","05","10","15","20","25","30","35","40","45","50","55"];
+  const MONTH_NAMES_NOM = ["", "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+
+  let showPastDays = false;
+  let feedDays = [];
+  let salaryMonthsData = [];
+  let daysOffCalData = null;
+  let calendarBusyMap = {};
+  let newBookBusyMap = {};
+  const busyMapCacheBySheet = {};
+  let newBookingFromPoteryashka = null; // { client, rowNumber } если открыли из Потеряшек
+  let clientDirectory = [];
+  let isCurrentMasterLida = false;
+  let nextMonthDefaultObj = { year: new Date().getFullYear(), month: new Date().getMonth() + 2 };
+  if (nextMonthDefaultObj.month > 12) {
+    nextMonthDefaultObj.month = 1;
+    nextMonthDefaultObj.year++;
+  }
+
+  // Выходные (мастер + админ)
+  let selectedDaysOffSet = new Set();
+  let adminDaysOffCache = null;
+  let adminSelectedMasterIdx = -1;
+  let adminSelectedEditUnlocked = false;
+  let adminEditSelectedSet = new Set();
+  let lidaCalendarMode = 'daysoff'; // 'daysoff' | 'trainings'
+  let lidaSelectedTrIso = '';
+  let isSavingInProgress = false;
+  let pendingBgTasksCount = 0;
+  let bgTaskChain = Promise.resolve();
+  const feedCacheBySheet = {};
+  const adminDaysOffCacheByMode = {};
+  let poteryashkiDataCache = null;
+  let potPostponedExpanded = false;
+  const btnResetTimers = new WeakMap();
+
+  function updatePoteryashkiTabBadge(count) {
+    const badge = document.getElementById('potTabBadge');
+    if (!badge) return;
+    const n = Number(count) || 0;
+    if (n > 0) {
+      badge.textContent = String(n);
+      badge.style.display = 'inline-flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  // Последовательная фоновая очередь: мгновенный отклик в интерфейсе + строгий порядок отправки на сервер (без гонок)
+  function enqueueBgSync(taskFn, onAfterAllDone) {
+    pendingBgTasksCount++;
+    bgTaskChain = bgTaskChain.then(() => new Promise((resolve) => {
+      taskFn(
+        () => {
+          pendingBgTasksCount = Math.max(0, pendingBgTasksCount - 1);
+          if (pendingBgTasksCount === 0 && typeof onAfterAllDone === 'function') {
+            onAfterAllDone();
+          }
+          resolve();
+        },
+        (err) => {
+          pendingBgTasksCount = Math.max(0, pendingBgTasksCount - 1);
+          alert('Ошибка сохранения: ' + (err && err.message ? err.message : String(err)));
+          loadFeed(false);
+          resolve();
+        }
+      );
+    }));
+  }
+
+  // Единое минималистичное управление состоянием кнопок: 'idle' | 'loading' | 'saved'
+  function setBtnState(btn, state, labelText, autoResetMs, defaultLabel) {
+    if (!btn) return;
+    if (btnResetTimers.has(btn)) {
+      clearTimeout(btnResetTimers.get(btn));
+      btnResetTimers.delete(btn);
+    }
+
+    if (state === 'loading') {
+      if (!btn.dataset.baseLabel) btn.dataset.baseLabel = defaultLabel || btn.textContent.trim();
+      btn.classList.remove('is-saved');
+      btn.classList.add('is-saving');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="btn-spin"></span><span>' + escapeHtmlText(labelText || 'Сохраняю...') + '</span>';
+    } else if (state === 'saved') {
+      if (!btn.dataset.baseLabel && defaultLabel) btn.dataset.baseLabel = defaultLabel;
+      btn.classList.remove('is-saving');
+      btn.classList.add('is-saved');
+      btn.disabled = false;
+      btn.textContent = labelText || '✓ Сохранено';
+      if (autoResetMs && autoResetMs > 0) {
+        const t = setTimeout(() => {
+          setBtnState(btn, 'idle', defaultLabel || btn.dataset.baseLabel);
+        }, autoResetMs);
+        btnResetTimers.set(btn, t);
+      }
+    } else {
+      btn.classList.remove('is-saving', 'is-saved');
+      btn.disabled = false;
+      const lbl = labelText || defaultLabel || btn.dataset.baseLabel;
+      if (lbl) btn.textContent = lbl;
+      delete btn.dataset.baseLabel;
+    }
+  }
+
+  window.addEventListener('beforeunload', (e) => {
+    if (isSavingInProgress || pendingBgTasksCount > 0) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  // Активный визит
+  let activeItem = null;
+  let pendingPaymentActive = false;
+  let isStudioDiscountSelected = false;
+  let isMasterCardSelected = false;
+  let activeVisitWonPrize = null; // { title, condition } из встроенной рулетки
+  let currentViewMode = 'schedule';
+  let reminderShownOnce = false;
+
+  const pickerState = {
+    rebook: { year: 2026, month: 12, selectedIso: '', containerId: 'rebookCalendarWidget', inputId: 'rebookDateInput', hourId: 'rebookHourSelect', minId: 'rebookMinSelect' },
+    newBook: { year: 2026, month: 12, selectedIso: '', containerId: 'newBookCalendarWidget', inputId: 'newBookDate', hourId: 'newBookHour', minId: 'newBookMin' }
+  };
+
+  let rouletteConfig = {
+    generalRule: "Подарок активируется при записи на январь",
+    sectors: [
+      { title: "БЕСПЛАТНЫЙ МАНИКЮР", condition: "Маникюр с однотонным покрытием", weight: 1, color: "#118a4e" },
+      { title: "-800 ₽ НА КОМБО", condition: "Маникюр + Педикюр", weight: 16, color: "#8f0016" },
+      { title: "ЗИМНИЙ SPA-УХОД", condition: "Уход для рук к маникюру", weight: 18, color: "#240811" },
+      { title: "СКИДКА 50% НА МАНИКЮР", condition: "Половина стоимости в январе", weight: 2, color: "#118a4e" },
+      { title: "ДИЗАЙН 0 ₽", condition: "Френч или дизайн до 4 ногтей", weight: 16, color: "#8f0016" },
+      { title: "-500 ₽ НА ПЕДИКЮР", condition: "На полный педикюр", weight: 12, color: "#240811" },
+      { title: "3 БОМБОЧКИ С УКРАШЕНИЯМИ", condition: "Набор из 3 шаров с сюрпризом", weight: 5, color: "#118a4e" },
+      { title: "УКРЕПЛЕНИЕ ГЕЛЕМ 0 ₽", condition: "Укрепление или ремонт ногтей", weight: 15, color: "#8f0016" },
+      { title: "400 ₽ ЗА ОТЗЫВ ИЛИ ОТМЕТКУ", condition: "Отзыв на Картах или сторис", weight: 10, color: "#240811" },
+      { title: "ПО 500 ₽ С ПОДРУГОЙ", condition: "Вам и новой гостье студии", weight: 5, color: "#b81d33" }
+    ]
+  };
+
+  let audioCtx = null;
+  let isSpinning = false;
+  let currentRotation = 0;
+  let lastTickSector = -1;
+
+  function renderPinDots(isError) {
+    const dots = document.querySelectorAll('#pinDots .pin-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('filled', !isError && idx < pinInputBuffer.length);
+      dot.classList.toggle('error', !!isError);
+    });
+  }
+
+  function showPinKeypadUI(statusMessage, isError) {
+    document.getElementById('mainAppShell').style.display = 'none';
+    document.getElementById('pinLockScreen').classList.remove('hidden');
+    document.getElementById('pinKeypadWrap').style.display = 'flex';
+    document.getElementById('pinSplashLoader').style.display = 'none';
+    const st = document.getElementById('pinStatusText');
+    st.textContent = statusMessage || 'Введите PIN-код';
+    st.classList.toggle('err', !!isError);
+    renderPinDots(false);
+  }
+
+  function showPinSplashUI(text) {
+    document.getElementById('mainAppShell').style.display = 'none';
+    document.getElementById('pinLockScreen').classList.remove('hidden');
+    document.getElementById('pinKeypadWrap').style.display = 'none';
+    document.getElementById('pinSplashLoader').style.display = 'flex';
+    document.getElementById('pinStatusText').textContent = '';
+    document.getElementById('pinStatusText').classList.remove('err');
+    document.getElementById('pinSplashText').textContent = text || 'Входим...';
+  }
+
+  function pinPress(digit) {
+    if (pinAuthBusy || pinInputBuffer.length >= 4) return;
+    pinInputBuffer += String(digit);
+    const st = document.getElementById('pinStatusText');
+    if (st.classList.contains('err')) {
+      st.textContent = 'Введите PIN-код';
+      st.classList.remove('err');
+    }
+    renderPinDots(false);
+    if (pinInputBuffer.length === 4) {
+      attemptPinAuth(pinInputBuffer, false);
+    }
+  }
+
+  function pinBackspace() {
+    if (pinAuthBusy || pinInputBuffer.length === 0) return;
+    pinInputBuffer = pinInputBuffer.slice(0, -1);
+    renderPinDots(false);
+  }
+
+  function pinClear() {
+    if (pinAuthBusy) return;
+    pinInputBuffer = '';
+    renderPinDots(false);
+  }
+
+  function triggerPinErrorFeedback(msg) {
+    const dotsBox = document.getElementById('pinDots');
+    renderPinDots(true);
+    dotsBox.classList.remove('shake');
+    void dotsBox.offsetWidth;
+    dotsBox.classList.add('shake');
+    const st = document.getElementById('pinStatusText');
+    st.textContent = msg || 'Неверный PIN-код';
+    st.classList.add('err');
+    setTimeout(() => {
+      pinInputBuffer = '';
+      renderPinDots(false);
+    }, 450);
+  }
+
+  function attemptPinAuth(pinCode, isAutoLogin) {
+    pinAuthBusy = true;
+    if (isAutoLogin) {
+      showPinSplashUI('Загрузка расписания...');
+    } else {
+      const st = document.getElementById('pinStatusText');
+      st.textContent = 'Проверяем...';
+      st.classList.remove('err');
+    }
+
+    invokeGasApi('authByPin', [], pinCode)
+      .then((authData) => {
+        pinAuthBusy = false;
+        pinInputBuffer = '';
+        currentPwaPin = pinCode;
+        try { localStorage.setItem(PIN_STORAGE_KEY, pinCode); } catch (e) {}
+        startAppWithAuth(authData);
+      })
+      .catch((err) => {
+        pinAuthBusy = false;
+        if (err && err.isAuthError) {
+          try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
+          if (isAutoLogin) {
+            showPinKeypadUI('Код доступа изменён. Введите новый PIN', true);
+          } else {
+            triggerPinErrorFeedback('Неверный PIN-код');
+          }
+        } else {
+          const msg = (err && err.message) ? err.message : 'Нет связи с сервером';
+          showPinKeypadUI(msg, true);
+          pinInputBuffer = '';
+          renderPinDots(false);
+        }
+      });
+  }
+
+  function applyRoleUI() {
+    document.getElementById('tabBtnPoteryashki').style.display = IS_ADMIN ? 'block' : 'none';
+    document.getElementById('masterDaysOffBlock').style.display = IS_ADMIN ? 'none' : 'block';
+    document.getElementById('adminDaysOffBlock').style.display = IS_ADMIN ? 'block' : 'none';
+    document.getElementById('newBookContactWrap').style.display = IS_ADMIN ? 'block' : 'none';
+    document.getElementById('newBookMasterWrap').style.display = IS_ADMIN ? 'block' : 'none';
+    document.getElementById('btnInlineRouletteSettings').style.display = IS_ADMIN ? 'inline-block' : 'none';
+    document.getElementById('btnOpenNewBooking').style.display = IS_ADMIN ? 'flex' : 'none';
+    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_ADMIN && ROULETTE_ENABLED) ? 'inline-block' : 'none';
+    if (!IS_ADMIN) {
+      updatePoteryashkiTabBadge(0);
+    }
+  }
+
+  function resetAllSessionCaches() {
+    feedDays = [];
+    salaryMonthsData = [];
+    daysOffCalData = null;
+    calendarBusyMap = {};
+    newBookBusyMap = {};
+    clientDirectory = [];
+    poteryashkiDataCache = null;
+    adminDaysOffCache = null;
+    adminSelectedMasterIdx = -1;
+    reminderShownOnce = false;
+    showPastDays = false;
+    document.getElementById('togglePastBtn').textContent = 'Архив';
+    Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+    Object.keys(adminDaysOffCacheByMode).forEach(k => delete adminDaysOffCacheByMode[k]);
+    Object.keys(busyMapCacheBySheet).forEach(k => delete busyMapCacheBySheet[k]);
+  }
+
+  function startAppWithAuth(authData) {
+    LOCKED_MASTER = authData.lockedMaster || '';
+    IS_ADMIN = !!authData.isAdmin;
+    ROULETTE_ENABLED = !!authData.rouletteEnabled;
+
+    resetAllSessionCaches();
+    applyRoleUI();
+
+    const sheets = authData.sheets || [];
+    const sel = document.getElementById('sheetSelect');
+    const modalSel = document.getElementById('newBookMasterSelect');
+    sel.innerHTML = '';
+    modalSel.innerHTML = '';
+    sheets.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = s;
+      sel.appendChild(opt);
+
+      const opt2 = document.createElement('option');
+      opt2.value = s;
+      opt2.textContent = s;
+      modalSel.appendChild(opt2);
+    });
+
+    document.getElementById('pinLockScreen').classList.add('hidden');
+    document.getElementById('mainAppShell').style.display = 'block';
+
+    currentViewMode = 'schedule';
+    document.getElementById('scheduleView').style.display = 'block';
+    document.getElementById('daysOffView').style.display = 'none';
+    document.getElementById('poteryashkiView').style.display = 'none';
+    document.getElementById('scheduleTopBtns').style.display = 'flex';
+    document.getElementById('tabBtnSchedule').classList.add('active');
+    document.getElementById('tabBtnDaysOff').classList.remove('active');
+    document.getElementById('tabBtnPoteryashki').classList.remove('active');
+
+    updateSheetSelectVisibility();
+    syncMasterHeaderDisplay();
+    drawWheel();
+    loadFeed();
+  }
+
+  function handleForcedPinLogout(reasonMsg) {
+    currentPwaPin = '';
+    pinInputBuffer = '';
+    try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
+    resetAllSessionCaches();
+    closeModal('visitModal');
+    closeModal('newBookingModal');
+    closeModal('rouletteSettingsModal');
+    closeModal('daysOffReminderModal');
+    showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
+  }
+
+  function logoutPwa() {
+    if (isSavingInProgress || pendingBgTasksCount > 0) {
+      alert('Дождитесь завершения сохранения (1–2 сек).');
+      return;
+    }
+    if (!confirm('Выйти из аккаунта и сменить PIN-код?')) return;
+    currentPwaPin = '';
+    pinInputBuffer = '';
+    try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
+    resetAllSessionCaches();
+    showPinKeypadUI('Введите PIN-код', false);
+  }
+
+  function initApp() {
+    if (!appShellListenersBound) {
+      appShellListenersBound = true;
+      initServiceCodeChips();
+      drawWheel();
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.ac-wrap')) {
+          const dd = document.getElementById('clientAcDropdown');
+          if (dd) dd.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const lockEl = document.getElementById('pinLockScreen');
+        if (!lockEl || lockEl.classList.contains('hidden')) return;
+        if (document.getElementById('pinKeypadWrap').style.display === 'none') return;
+        if (/^[0-9]$/.test(e.key)) pinPress(e.key);
+        else if (e.key === 'Backspace') pinBackspace();
+      });
+    }
+
+    let savedPin = '';
+    try { savedPin = (localStorage.getItem(PIN_STORAGE_KEY) || '').trim(); } catch (e) {}
+    if (savedPin && savedPin.length === 4) {
+      attemptPinAuth(savedPin, true);
+    } else {
+      showPinKeypadUI('Введите PIN-код', false);
+    }
+  }
+
+  function updateSheetSelectVisibility() {
+    const wrap = document.getElementById('sheetSelectWrap');
+    const show = IS_ADMIN && currentViewMode === 'schedule';
+    wrap.style.display = show ? 'block' : 'none';
+  }
+
+  function syncServiceCodeChips(targetId) {
+    const inp = document.getElementById(targetId);
+    const row = document.querySelector(`.code-chips-row[data-target="${targetId}"]`);
+    if (!inp || !row) return;
+    const tokens = inp.value.trim().split(/\s+/).filter(Boolean).map(t => t.toLowerCase());
+    row.querySelectorAll('.code-chip').forEach(chip => {
+      const codeLow = chip.textContent.trim().toLowerCase();
+      chip.classList.toggle('active', tokens.includes(codeLow));
+    });
+  }
+
+  function initServiceCodeChips() {
+    document.querySelectorAll('.code-chips-row').forEach(row => {
+      const targetId = row.getAttribute('data-target');
+      row.innerHTML = '';
+      SERVICE_CODES.forEach(code => {
+        const chip = document.createElement('span');
+        chip.className = 'code-chip';
+        chip.textContent = code;
+        chip.onclick = () => {
+          const inp = document.getElementById(targetId);
+          const tokens = inp.value.trim().split(/\s+/).filter(Boolean);
+          const codeLow = code.toLowerCase();
+          const idx = tokens.findIndex(t => t.toLowerCase() === codeLow);
+          if (idx !== -1) {
+            tokens.splice(idx, 1);
+          } else {
+            tokens.push(code);
+          }
+          inp.value = tokens.join(' ');
+          syncServiceCodeChips(targetId);
+        };
+        row.appendChild(chip);
+      });
+    });
+  }
+
+  // === АВТОПОДСТАНОВКА КЛИЕНТОВ ===
+  function onClientAutocompleteInput() {
+    if (!IS_ADMIN) return;
+    const inp = document.getElementById('newBookClient');
+    const dd = document.getElementById('clientAcDropdown');
+    const q = inp.value.trim().toLowerCase();
+    if (!q || clientDirectory.length === 0) {
+      dd.style.display = 'none';
+      return;
+    }
+
+    const qDigits = q.replace(/\D/g, '');
+    const matches = clientDirectory.filter(c => {
+      const nameHit = c.name.toLowerCase().indexOf(q) !== -1;
+      const contHit = IS_ADMIN && c.contact && (
+        c.contact.toLowerCase().indexOf(q) !== -1 ||
+        (qDigits.length >= 3 && c.contact.replace(/\D/g, '').indexOf(qDigits) !== -1)
+      );
+      return nameHit || contHit;
+    }).slice(0, 7);
+
+    if (matches.length === 0) {
+      dd.style.display = 'none';
+      return;
+    }
+
+    dd.innerHTML = '';
+    matches.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'ac-item';
+      row.innerHTML = `
+        <span class="ac-name">${escapeHtmlText(item.name)}</span>
+        ${IS_ADMIN && item.contact ? `<span class="ac-contact">${escapeHtmlText(item.contact)}</span>` : ''}
+      `;
+      row.onclick = () => {
+        inp.value = item.name;
+        if (IS_ADMIN) document.getElementById('newBookContact').value = item.contact || '';
+        dd.style.display = 'none';
+      };
+      dd.appendChild(row);
+    });
+    dd.style.display = 'block';
+  }
+
+  // === МИНИ-КАЛЕНДАРЬ ЗАПИСИ (5-МИНУТНЫЙ ШАГ, БЕЗ СИНЕГО ВЫДЕЛЕНИЯ ПО УМОЛЧАНИЮ) ===
+  function initPickerCalendar(modeKey, targetYear, targetMonth, preselectedIso) {
+    const st = pickerState[modeKey];
+    st.year = targetYear;
+    st.month = targetMonth;
+    st.selectedIso = preselectedIso || '';
+    document.getElementById(st.inputId).value = st.selectedIso;
+    renderPickerCalendar(modeKey);
+    refreshAvailableHoursAndMinutes(modeKey);
+  }
+
+  function shiftPickerMonth(modeKey, delta) {
+    const st = pickerState[modeKey];
+    st.month += delta;
+    if (st.month > 12) { st.month = 1; st.year++; }
+    if (st.month < 1) { st.month = 12; st.year--; }
+    renderPickerCalendar(modeKey);
+  }
+
+  function selectPickerDate(modeKey, isoDate) {
+    const st = pickerState[modeKey];
+    st.selectedIso = isoDate;
+    document.getElementById(st.inputId).value = isoDate;
+    renderPickerCalendar(modeKey);
+    refreshAvailableHoursAndMinutes(modeKey);
+  }
+
+  function getBusyMapForMode(modeKey) {
+    return (modeKey === 'newBook') ? newBookBusyMap : calendarBusyMap;
+  }
+
+  function renderPickerCalendar(modeKey) {
+    const st = pickerState[modeKey];
+    const busyMap = getBusyMapForMode(modeKey);
+    const container = document.getElementById(st.containerId);
+    if (!container) return;
+
+    const y = st.year, m = st.month;
+    const monthKey = y + '-' + String(m).padStart(2, '0');
+    const daysInMonth = new Date(y, m, 0).getDate();
+    const firstWeekday = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+
+    let html = `
+      <div class="picker-cal-box">
+        <div class="picker-cal-header">
+          <button type="button" class="picker-nav-btn" onclick="shiftPickerMonth('${modeKey}', -1)">◀</button>
+          <span class="picker-cal-title">${MONTH_NAMES_NOM[m]} ${y}</span>
+          <button type="button" class="picker-nav-btn" onclick="shiftPickerMonth('${modeKey}', 1)">▶</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="cal-grid">
+    `;
+
+    for (let e = 0; e < firstWeekday; e++) html += `<div></div>`;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = monthKey + '-' + String(d).padStart(2, '0');
+      const dayInfo = busyMap[iso] || { isDayOff: false, slots: [] };
+      const isSelected = (st.selectedIso !== '' && st.selectedIso === iso);
+      const classes = ['picker-day-cell'];
+      if (isSelected) classes.push('active-date');
+      if (dayInfo.isDayOff) classes.push('day-off-cell');
+      if (dayInfo.hasTraining) classes.push('tr-day-cell');
+
+      let dotsHtml = '';
+      if (dayInfo.slots && dayInfo.slots.length > 0) {
+        const dotsParts = dayInfo.slots.slice(0, 4).map(s => s.isTraining ? '<span class="tr-dot"></span>' : '<span></span>');
+        dotsHtml = `<div class="picker-busy-dots">${dotsParts.join('')}</div>`;
+      }
+
+      html += `
+        <div class="${classes.join(' ')}" onclick="selectPickerDate('${modeKey}', '${iso}')" onmouseenter="previewPickerDateHover('${modeKey}', '${iso}')">
+          <span>${d}</span>
+          ${dotsHtml}
+        </div>
+      `;
+    }
+
+    html += `</div><div class="day-busy-preview" id="${modeKey}_busyPreview"></div></div>`;
+    container.innerHTML = html;
+    updateBusyPreviewBox(modeKey, st.selectedIso);
+  }
+
+  function previewPickerDateHover(modeKey, isoDate) {
+    updateBusyPreviewBox(modeKey, isoDate);
+  }
+
+  function updateBusyPreviewBox(modeKey, isoDate) {
+    const box = document.getElementById(modeKey + '_busyPreview');
+    if (!box) return;
+    if (!isoDate) {
+      box.innerHTML = `<span style="color:var(--ios-muted);">Нажмите на дату в календаре</span>`;
+      return;
+    }
+    const parts = isoDate.split('-');
+    const dateRu = `${parts[2]}.${parts[1]}.${parts[0]}`;
+    const info = getBusyMapForMode(modeKey)[isoDate];
+
+    const hasSlots = info && info.slots && info.slots.length > 0;
+    if (info && info.isDayOff && !hasSlots) {
+      box.innerHTML = `<b>${dateRu}:</b> <span style="color:#ff6961;">Выходной</span>`;
+      return;
+    }
+    if (!hasSlots) {
+      box.innerHTML = `<b>${dateRu}:</b> <span style="color:var(--ios-green);">Все часы свободны</span>`;
+      return;
+    }
+
+    const offTag = (info && info.isDayOff) ? ' <span style="color:#ff6961;">(Выходной)</span>' : '';
+    const pills = info.slots.map(s => {
+      if (s.isTraining) return `<span class="busy-slot-pill tr-pill">${s.time} — Тренировка</span>`;
+      return `<span class="busy-slot-pill">${s.time} — ${escapeHtmlText(s.client)}${s.comment ? ' (' + escapeHtmlText(s.comment) + ')' : ''}</span>`;
+    }).join('');
+    box.innerHTML = `<div style="margin-bottom:4px;"><b>Занято на ${dateRu}:${offTag}</b></div><div>${pills}</div>`;
+  }
+
+  function refreshAvailableHoursAndMinutes(modeKey) {
+    const st = pickerState[modeKey];
+    const iso = st.selectedIso;
+    const busyMap = getBusyMapForMode(modeKey);
+    const info = (iso && busyMap[iso]) ? busyMap[iso] : { slots: [] };
+    const busyExactSet = new Set((info.slots || []).map(s => s.time));
+
+    const hourSel = document.getElementById(st.hourId);
+    const prevHour = hourSel.value || '12';
+    hourSel.innerHTML = '';
+
+    let firstAvailableHour = null;
+    ALL_HOURS.forEach(hh => {
+      const freeMins = ALL_MINS.filter(mm => !busyExactSet.has(`${hh}:${mm}`));
+      if (freeMins.length > 0) {
+        if (!firstAvailableHour) firstAvailableHour = hh;
+        const opt = document.createElement('option');
+        opt.value = hh;
+        opt.textContent = hh;
+        if (hh === prevHour) opt.selected = true;
+        hourSel.appendChild(opt);
+      }
+    });
+
+    if (!hourSel.value && firstAvailableHour) hourSel.value = firstAvailableHour;
+    refreshAvailableMinutes(modeKey);
+  }
+
+  function refreshAvailableMinutes(modeKey) {
+    const st = pickerState[modeKey];
+    const iso = st.selectedIso;
+    const busyMap = getBusyMapForMode(modeKey);
+    const info = (iso && busyMap[iso]) ? busyMap[iso] : { slots: [] };
+    const busyExactSet = new Set((info.slots || []).map(s => s.time));
+
+    const hh = document.getElementById(st.hourId).value;
+    const minSel = document.getElementById(st.minId);
+    const prevMin = minSel.value || '00';
+    minSel.innerHTML = '';
+
+    ALL_MINS.forEach(mm => {
+      if (!busyExactSet.has(`${hh}:${mm}`)) {
+        const opt = document.createElement('option');
+        opt.value = mm;
+        opt.textContent = mm;
+        if (mm === prevMin) opt.selected = true;
+        minSel.appendChild(opt);
+      }
+    });
+  }
+
+  function syncMasterHeaderDisplay() {
+    const sheetName = document.getElementById('sheetSelect').value || LOCKED_MASTER || '';
+    const cleanName = sheetName.replace(/^\d+\s+/, '');
+    if (IS_ADMIN && currentViewMode !== 'schedule') {
+      document.getElementById('subHeaderTitle').textContent = '· Админ';
+    } else {
+      document.getElementById('subHeaderTitle').textContent = cleanName ? ('· ' + cleanName) : '';
+    }
+  }
+
+  function onMasterSheetChange() {
+    syncMasterHeaderDisplay();
+    loadFeed();
+  }
+
+  function switchMainView(view) {
+    if (isSavingInProgress) return;
+    currentViewMode = view;
+    const isDaysOff = (view === 'daysoff');
+    const isPot = (view === 'poteryashki');
+    const isSchedule = (view === 'schedule');
+
+    document.getElementById('scheduleView').style.display = isSchedule ? 'block' : 'none';
+    document.getElementById('daysOffView').style.display = isDaysOff ? 'block' : 'none';
+    document.getElementById('poteryashkiView').style.display = isPot ? 'block' : 'none';
+    document.getElementById('scheduleTopBtns').style.display = isSchedule ? 'flex' : 'none';
+
+    document.getElementById('tabBtnSchedule').classList.toggle('active', isSchedule);
+    document.getElementById('tabBtnDaysOff').classList.toggle('active', isDaysOff);
+    document.getElementById('tabBtnPoteryashki').classList.toggle('active', isPot);
+
+    updateSheetSelectVisibility();
+    syncMasterHeaderDisplay();
+
+    if (isDaysOff) {
+      if (IS_ADMIN) loadAdminDaysOffOverview();
+      else renderDaysOffCalendar();
+    }
+    if (isPot) loadPoteryashkiAdmin();
+  }
+
+  function togglePastDays() {
+    showPastDays = !showPastDays;
+    document.getElementById('togglePastBtn').textContent = showPastDays ? 'Скрыть архив' : 'Архив';
+    loadFeed();
+  }
+
+  function applyFeedDataToUI(data, silentBackground) {
+    const status = document.getElementById('statusMsg');
+    const prevMonth = document.getElementById('salaryMonthSelect').value;
+    status.style.display = 'none';
+    feedDays = data.days || [];
+    salaryMonthsData = data.salaryMonths || [];
+    daysOffCalData = data.daysOffCalendar || null;
+    calendarBusyMap = data.calendarBusyMap || {};
+    const curSheetForBusy = document.getElementById('sheetSelect').value;
+    if (curSheetForBusy) busyMapCacheBySheet[curSheetForBusy] = calendarBusyMap;
+    if (data.clientDirectory && data.clientDirectory.length > 0) {
+      clientDirectory = data.clientDirectory;
+    }
+    isCurrentMasterLida = !!data.isLida;
+    ROULETTE_ENABLED = !!data.rouletteEnabled;
+    if (data.nextMonthDefault) nextMonthDefaultObj = data.nextMonthDefault;
+
+    if (IS_ADMIN && typeof data.poteryashkiNeedCount === 'number') {
+      updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
+    }
+
+    document.getElementById('payoutCardTitle').textContent = isCurrentMasterLida ? 'Касса' : 'К выплате';
+    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_ADMIN && ROULETTE_ENABLED) ? 'inline-block' : 'none';
+
+    if (data.rouletteConfig && data.rouletteConfig.sectors) {
+      rouletteConfig = data.rouletteConfig;
+      document.getElementById('inlineRouletteRule').textContent = rouletteConfig.generalRule || "Подарок активируется при записи на январь";
+      drawWheel();
+    }
+
+    populateSalaryMonthSelect(prevMonth || data.currentMonthKey);
+    renderSalaryStats();
+    renderFeed(data.todayIso);
+    if (!IS_ADMIN && !silentBackground) renderDaysOffCalendar();
+
+    if (!IS_ADMIN && daysOffCalData && daysOffCalData.needsDaysOffPrompt && !reminderShownOnce) {
+      reminderShownOnce = true;
+      document.getElementById('reminderModalTitle').textContent = 'Выходные на ' + daysOffCalData.nextMonth.label;
+      document.getElementById('daysOffReminderModal').classList.add('active');
+    }
+  }
+
+  function loadFeed(silentBackground) {
+    const sheetName = document.getElementById('sheetSelect').value;
+    if (!sheetName) return;
+
+    const status = document.getElementById('statusMsg');
+    const container = document.getElementById('feedContainer');
+    const refreshBtn = document.getElementById('btnRefreshFeed');
+    if (refreshBtn) refreshBtn.classList.add('is-spinning');
+
+    const cacheKey = sheetName + '::' + (showPastDays ? '1' : '0');
+    const hasCached = !!feedCacheBySheet[cacheKey];
+
+    if (!silentBackground) {
+      if (hasCached) {
+        // Мгновенный рендер из кэша при переключении мастера/вкладки, свежие данные подтянутся фоном
+        applyFeedDataToUI(feedCacheBySheet[cacheKey], true);
+      } else {
+        status.style.display = 'block';
+        status.textContent = 'Загрузка...';
+        container.innerHTML = '';
+      }
+    }
+
+    const needDirectory = IS_ADMIN && (clientDirectory.length === 0);
+
+    google.script.run
+      .withSuccessHandler(data => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        feedCacheBySheet[cacheKey] = data;
+        // Обновляем UI только если пользователь всё ещё на этом же мастере и нет незавершённых локальных записей
+        if (document.getElementById('sheetSelect').value === sheetName && pendingBgTasksCount === 0) {
+          applyFeedDataToUI(data, silentBackground || hasCached);
+        } else if (IS_ADMIN && typeof data.poteryashkiNeedCount === 'number') {
+          updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
+        }
+      })
+      .withFailureHandler(err => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        if (!silentBackground && !hasCached) status.textContent = 'Ошибка: ' + err.message;
+      })
+      .getFullScheduleFeed(sheetName, showPastDays, IS_ADMIN, needDirectory);
+  }
+
+  // === ВЫХОДНЫЕ В АДМИНКЕ: НАЖИМАЕШЬ НА МАСТЕРА -> ОТКРЫВАЕТСЯ КОНКРЕТНО ЕГО КАЛЕНДАРЬ ===
+  function loadAdminDaysOffOverview(preserveIdx, opts) {
+    const options = opts || {};
+    const mode = document.getElementById('adminOffMonthSwitch').value;
+    const listBox = document.getElementById('adminMastersOffList');
+    const cachedModeData = adminDaysOffCacheByMode[mode];
+
+    if (!options.silent) {
+      if (cachedModeData) {
+        adminDaysOffCache = cachedModeData;
+        document.getElementById('adminOffMonthTitle').textContent = cachedModeData.label;
+        renderAdminMastersOffCards();
+        const tIdx = (typeof preserveIdx === 'number' && preserveIdx >= 0 && cachedModeData.masters && cachedModeData.masters[preserveIdx])
+          ? preserveIdx
+          : (adminSelectedMasterIdx >= 0 && cachedModeData.masters && cachedModeData.masters[adminSelectedMasterIdx] ? adminSelectedMasterIdx : 0);
+        if (cachedModeData.masters && cachedModeData.masters.length > 0) {
+          selectAdminMasterCalendar(tIdx, options);
+        }
+      } else {
+        listBox.innerHTML = '<div style="text-align:center; padding:16px; color:var(--ios-muted); font-size:13px;">Загрузка...</div>';
+      }
+    }
+
+    google.script.run
+      .withSuccessHandler(data => {
+        adminDaysOffCacheByMode[mode] = data;
+        if (document.getElementById('adminOffMonthSwitch').value !== mode) return;
+        adminDaysOffCache = data;
+        document.getElementById('adminOffMonthTitle').textContent = data.label;
+        renderAdminMastersOffCards();
+
+        const targetIdx = (typeof preserveIdx === 'number' && preserveIdx >= 0 && data.masters && data.masters[preserveIdx])
+          ? preserveIdx
+          : (adminSelectedMasterIdx >= 0 && data.masters && data.masters[adminSelectedMasterIdx] ? adminSelectedMasterIdx : 0);
+
+        if (data.masters && data.masters.length > 0) {
+          selectAdminMasterCalendar(targetIdx, options);
+        }
+      })
+      .withFailureHandler(e => {
+        if (!options.silent && !cachedModeData) {
+          listBox.innerHTML = '<div style="color:var(--ios-red); padding:10px;">' + e.message + '</div>';
+        }
+      })
+      .getAllMastersDaysOffOverview(mode);
+  }
+
+  function renderAdminMastersOffCards() {
+    if (!adminDaysOffCache) return;
+    const listBox = document.getElementById('adminMastersOffList');
+    listBox.innerHTML = '';
+
+    (adminDaysOffCache.masters || []).forEach((m, idx) => {
+      const trCount = (m.trainingsList || []).length;
+      const card = document.createElement('div');
+      card.className = 'admin-master-card' + (idx === adminSelectedMasterIdx ? ' selected-master' : '');
+      card.onclick = () => selectAdminMasterCalendar(idx);
+      card.innerHTML = `
+        <div class="admin-off-top">
+          <span class="admin-off-name">${escapeHtmlText(m.sheetName)}</span>
+          <div style="display:flex; gap:5px; align-items:center;">
+            ${m.isLida && trCount > 0 ? `<span class="admin-off-status tr-badge">Трен.: ${trCount}</span>` : ''}
+            <span class="admin-off-status ${m.hasSet ? 'ok' : 'miss'}">${m.hasSet ? ('Выходных: ' + m.days.length) : 'Не проставила'}</span>
+          </div>
+        </div>
+        <div class="admin-off-dates">${m.hasSet ? ('Выходные: ' + m.days.join(', ')) : 'Нажмите, чтобы открыть календарь'}</div>
+      `;
+      listBox.appendChild(card);
+    });
+  }
+
+  function selectAdminMasterCalendar(masterIdx, opts) {
+    if (isSavingInProgress) return;
+    const options = opts || {};
+    if (!adminDaysOffCache || !adminDaysOffCache.masters || !adminDaysOffCache.masters[masterIdx]) return;
+    adminSelectedMasterIdx = masterIdx;
+    const mObj = adminDaysOffCache.masters[masterIdx];
+    adminEditSelectedSet = new Set(mObj.existingDaysOff || []);
+
+    // ЗАЩИТА ОТ СЛУЧАЙНЫХ НАЖАТИЙ:
+    // У Лиды календарь сразу открыт для редактирования (свои выходные и тренировки).
+    // У Вероники и Люды — сначала ТОЛЬКО ПРОСМОТР (кроме тихого обновления сразу после сохранения).
+    adminSelectedEditUnlocked = options.keepUnlocked ? true : !!mObj.isLida;
+    if (!mObj.isLida) {
+      lidaCalendarMode = 'daysoff';
+      lidaSelectedTrIso = '';
+    } else if (lidaSelectedTrIso && lidaSelectedTrIso.indexOf(adminDaysOffCache.monthKey) !== 0) {
+      lidaSelectedTrIso = '';
+    }
+
+    renderAdminMastersOffCards();
+    renderAdminSelectedMasterCalendar(options);
+  }
+
+  function setLidaCalendarMode(mode) {
+    if (isSavingInProgress) return;
+    lidaCalendarMode = mode;
+    if (mode === 'trainings') {
+      initLidaTrainingTimeSelects();
+    }
+    renderAdminSelectedMasterCalendar();
+  }
+
+  function initLidaTrainingTimeSelects() {
+    const hSel = document.getElementById('lidaTrHourSelect');
+    const mSel = document.getElementById('lidaTrMinSelect');
+    if (hSel.options.length === 0) {
+      ALL_HOURS.forEach(hh => {
+        const opt = document.createElement('option');
+        opt.value = hh;
+        opt.textContent = hh;
+        if (hh === '11') opt.selected = true;
+        hSel.appendChild(opt);
+      });
+    }
+    if (mSel.options.length === 0) {
+      ALL_MINS.forEach(mm => {
+        const opt = document.createElement('option');
+        opt.value = mm;
+        opt.textContent = mm;
+        if (mm === '00') opt.selected = true;
+        mSel.appendChild(opt);
+      });
+    }
+  }
+
+  function unlockOtherMasterEditing() {
+    adminSelectedEditUnlocked = true;
+    renderAdminSelectedMasterCalendar();
+  }
+
+  function renderAdminSelectedMasterCalendar(opts) {
+    const options = opts || {};
+    if (!adminDaysOffCache || adminSelectedMasterIdx < 0) return;
+    const mObj = adminDaysOffCache.masters[adminSelectedMasterIdx];
+    if (!mObj) return;
+
+    const card = document.getElementById('adminSelectedMasterCalCard');
+    card.style.display = 'block';
+
+    const titleEl = document.getElementById('adminSelMasterTitle');
+    const badgeEl = document.getElementById('adminSelMasterBadge');
+    const switchEl = document.getElementById('lidaCalModeSwitch');
+    const legendEl = document.getElementById('lidaCalLegend');
+    const warnEl = document.getElementById('adminOtherMasterWarn');
+    const hintEl = document.getElementById('adminSelMasterHint');
+    const trEditorEl = document.getElementById('lidaTrainingEditorBox');
+    const trSummaryEl = document.getElementById('lidaMonthTrainingsSummary');
+    const unlockBtn = document.getElementById('btnUnlockOtherMasterOff');
+    const saveBtn = document.getElementById('btnSaveAdminSelOff');
+
+    const isLidaTrMode = (mObj.isLida && lidaCalendarMode === 'trainings');
+    titleEl.textContent = mObj.master + ' · ' + adminDaysOffCache.label;
+
+    switchEl.style.display = mObj.isLida ? 'grid' : 'none';
+    legendEl.style.display = mObj.isLida ? 'flex' : 'none';
+
+    if (mObj.isLida) {
+      document.getElementById('lidaModeOffBtn').className = 'lida-cal-switch-btn' + (lidaCalendarMode === 'daysoff' ? ' active-off' : '');
+      document.getElementById('lidaModeTrBtn').className = 'lida-cal-switch-btn' + (lidaCalendarMode === 'trainings' ? ' active-tr' : '');
+    }
+
+    if (isLidaTrMode) {
+      badgeEl.textContent = 'Тренировки';
+      badgeEl.className = 'admin-off-status tr-badge';
+      warnEl.style.display = 'none';
+      hintEl.textContent = 'Нажмите на день в календаре, чтобы добавить или удалить тренировку по времени:';
+      unlockBtn.style.display = 'none';
+      saveBtn.style.display = 'none';
+      trEditorEl.style.display = 'block';
+    } else if (mObj.isLida) {
+      badgeEl.textContent = 'Мои выходные';
+      badgeEl.className = 'admin-off-status ok';
+      warnEl.style.display = 'none';
+      hintEl.textContent = 'Нажимайте на числа, чтобы отметить или снять свои выходные:';
+      unlockBtn.style.display = 'none';
+      saveBtn.style.display = 'inline-flex';
+      if (!options.keepSavedBtn) {
+        saveBtn.className = 'ios-btn ios-btn-green';
+        setBtnState(saveBtn, 'idle', 'Сохранить мои выходные (Лида)');
+      }
+      trEditorEl.style.display = 'none';
+    } else if (!adminSelectedEditUnlocked) {
+      badgeEl.textContent = 'Просмотр';
+      badgeEl.className = 'admin-off-status ok';
+      warnEl.style.display = 'none';
+      hintEl.textContent = 'Зелёным отмечены выходные мастера ' + mObj.master + ' (синяя точка — есть записи):';
+      unlockBtn.style.display = 'inline-flex';
+      unlockBtn.textContent = 'Изменить выходные мастера ' + mObj.master;
+      saveBtn.style.display = 'none';
+      trEditorEl.style.display = 'none';
+    } else {
+      badgeEl.textContent = 'Редактирование';
+      badgeEl.className = 'admin-off-status miss';
+      warnEl.style.display = 'block';
+      warnEl.textContent = 'Внимание: вы редактируете график мастера ' + mObj.master + ' (не Лиды).';
+      hintEl.textContent = 'Нажимайте на числа, чтобы добавить или убрать выходной:';
+      unlockBtn.style.display = 'none';
+      saveBtn.style.display = 'inline-flex';
+      if (!options.keepSavedBtn) {
+        saveBtn.className = 'ios-btn ios-btn-orange';
+        setBtnState(saveBtn, 'idle', 'Сохранить выходные для ' + mObj.master);
+      }
+      trEditorEl.style.display = 'none';
+    }
+
+    const bookedSet = new Set(mObj.bookedDates || []);
+    const trByDate = mObj.trainingsByDate || {};
+    const grid = document.getElementById('adminSelMasterCalGrid');
+    grid.innerHTML = '';
+
+    for (let e = 0; e < adminDaysOffCache.firstWeekday; e++) {
+      grid.appendChild(document.createElement('div'));
+    }
+
+    for (let d = 1; d <= adminDaysOffCache.daysInMonth; d++) {
+      const iso = adminDaysOffCache.monthKey + '-' + String(d).padStart(2, '0');
+      const dayTrainings = trByDate[iso] || [];
+      const hasTr = dayTrainings.length > 0;
+      const hasBook = bookedSet.has(iso);
+      const isOff = adminEditSelectedSet.has(iso);
+
+      const btn = document.createElement('div');
+      btn.className = 'cal-day-btn' + (adminSelectedEditUnlocked ? '' : ' readonly');
+      if (isOff) btn.classList.add('selected-off');
+      if (hasBook) btn.classList.add('has-booking');
+      if (isLidaTrMode) btn.classList.add('tr-mode-cell');
+      if (isLidaTrMode && lidaSelectedTrIso === iso) btn.classList.add('active-tr-date');
+
+      let dotsHtml = '';
+      if (hasBook || hasTr) {
+        dotsHtml = `<div class="cal-dots-row">${hasTr ? '<span class="cal-dot-tr"></span>' : ''}${hasBook ? '<span class="cal-dot"></span>' : ''}</div>`;
+      }
+
+      btn.innerHTML = `<span>${d}</span>${dotsHtml}`;
+
+      if (isLidaTrMode) {
+        btn.onclick = () => {
+          lidaSelectedTrIso = iso;
+          renderAdminSelectedMasterCalendar();
+        };
+      } else if (adminSelectedEditUnlocked) {
+        btn.onclick = () => {
+          if (hasBook) {
+            alert('На этот день у мастера ' + mObj.master + ' уже есть записи.');
+            return;
+          }
+          if (isSavingInProgress) return;
+          if (adminEditSelectedSet.has(iso)) {
+            adminEditSelectedSet.delete(iso);
+            btn.classList.remove('selected-off');
+          } else {
+            adminEditSelectedSet.add(iso);
+            btn.classList.add('selected-off');
+          }
+          if (saveBtn.classList.contains('is-saved')) {
+            setBtnState(saveBtn, 'idle', mObj.isLida ? 'Сохранить мои выходные (Лида)' : ('Сохранить выходные для ' + mObj.master));
+          }
+        };
+      }
+      grid.appendChild(btn);
+    }
+
+    if (isLidaTrMode) {
+      renderLidaTrainingEditorPanel(mObj);
+    }
+
+    // Сводка всех тренировок Лиды за месяц (видна в обоих режимах, если тренировки есть)
+    const trList = mObj.trainingsList || [];
+    if (mObj.isLida && trList.length > 0) {
+      trSummaryEl.style.display = 'block';
+      const chips = trList.map(t => {
+        const pts = t.isoDate.split('-');
+        const label = `${pts[2]}.${pts[1]} · ${t.time}`;
+        return `<span class="tr-month-chip" onclick="jumpToLidaTrainingDate('${t.isoDate}')">${escapeHtmlText(label)}</span>`;
+      }).join('');
+      trSummaryEl.innerHTML = `<div style="font-size:12px; color:var(--ios-muted); margin-bottom:6px;">Тренировки за ${escapeHtmlText(adminDaysOffCache.label)}:</div><div>${chips}</div>`;
+    } else {
+      trSummaryEl.style.display = 'none';
+    }
+  }
+
+  function jumpToLidaTrainingDate(isoDate) {
+    lidaCalendarMode = 'trainings';
+    lidaSelectedTrIso = isoDate;
+    initLidaTrainingTimeSelects();
+    renderAdminSelectedMasterCalendar();
+  }
+
+  function renderLidaTrainingEditorPanel(mObj) {
+    const titleEl = document.getElementById('lidaTrEditorDateTitle');
+    const chipsEl = document.getElementById('lidaTrExistingChips');
+    const clientsEl = document.getElementById('lidaTrClientsOnDate');
+    const pickerEl = document.getElementById('lidaTrTimePickerBlock');
+
+    if (!lidaSelectedTrIso) {
+      titleEl.textContent = 'Нажмите на число в календаре выше';
+      chipsEl.innerHTML = '';
+      clientsEl.innerHTML = '';
+      pickerEl.style.display = 'none';
+      return;
+    }
+
+    const pts = lidaSelectedTrIso.split('-');
+    const dateHuman = `${Number(pts[2])} ${MONTHS_GEN_RU[Number(pts[1])]}`;
+    titleEl.textContent = 'Тренировки · ' + dateHuman;
+    pickerEl.style.display = 'block';
+    initLidaTrainingTimeSelects();
+
+    const dayTrs = (mObj.trainingsByDate && mObj.trainingsByDate[lidaSelectedTrIso]) ? mObj.trainingsByDate[lidaSelectedTrIso] : [];
+    chipsEl.innerHTML = '';
+    if (dayTrs.length === 0) {
+      chipsEl.innerHTML = '<span style="font-size:12px; color:var(--ios-muted);">На этот день тренировок ещё нет</span>';
+    } else {
+      dayTrs.forEach(tr => {
+        const chip = document.createElement('span');
+        chip.className = 'tr-chip-item';
+        chip.innerHTML = `<span>${escapeHtmlText(tr.time)} · Тренировка</span><button type="button" class="tr-chip-del" title="Удалить">✕</button>`;
+        const delBtn = chip.querySelector('.tr-chip-del');
+        delBtn.onclick = () => deleteLidaTrainingAction(tr.sheetName, tr.rowNumber, `${dateHuman} ${tr.time}`, delBtn);
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    const dayClients = (mObj.clientSlotsByDate && mObj.clientSlotsByDate[lidaSelectedTrIso]) ? mObj.clientSlotsByDate[lidaSelectedTrIso] : [];
+    if (dayClients.length > 0) {
+      const str = dayClients.map(c => `${c.time} (${c.client})`).join(', ');
+      clientsEl.innerHTML = 'Клиенты в этот день: <b style="color:#fff;">' + escapeHtmlText(str) + '</b>';
+    } else {
+      clientsEl.innerHTML = 'Записей клиентов на этот день нет';
+    }
+  }
+
+  function submitAddLidaTraining() {
+    if (isSavingInProgress) return;
+    if (!lidaSelectedTrIso) {
+      alert('Сначала нажмите на день в календаре.');
+      return;
+    }
+    const hh = document.getElementById('lidaTrHourSelect').value || '11';
+    const mm = document.getElementById('lidaTrMinSelect').value || '00';
+    const btn = document.getElementById('btnAddLidaTraining');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Добавляю...', 0, '＋ Добавить тренировку');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Добавлено', 2000, '＋ Добавить тренировку');
+        loadAdminDaysOffOverview(adminSelectedMasterIdx, { silent: true, keepUnlocked: true });
+        loadFeed(true);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', '＋ Добавить тренировку');
+        alert(e.message);
+      })
+      .addLidaTrainingSlot(lidaSelectedTrIso, `${hh}:${mm}`);
+  }
+
+  function deleteLidaTrainingAction(sheetName, rowNumber, labelText, triggerEl) {
+    if (isSavingInProgress) return;
+    if (!confirm('Удалить тренировку (' + labelText + ')?')) return;
+    isSavingInProgress = true;
+    if (triggerEl) {
+      triggerEl.disabled = true;
+      triggerEl.textContent = '…';
+    }
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        if (currentViewMode === 'daysoff' && IS_ADMIN) {
+          loadAdminDaysOffOverview(adminSelectedMasterIdx, { silent: true, keepUnlocked: true });
+        }
+        loadFeed(currentViewMode !== 'schedule');
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        if (triggerEl) {
+          triggerEl.disabled = false;
+          triggerEl.textContent = '✕';
+        }
+        alert(e.message);
+      })
+      .removeLidaTrainingSlot(sheetName, rowNumber);
+  }
+
+  function submitAdminSelectedMasterDaysOff() {
+    if (isSavingInProgress) return;
+    if (!adminDaysOffCache || adminSelectedMasterIdx < 0) return;
+    const mObj = adminDaysOffCache.masters[adminSelectedMasterIdx];
+    if (!mObj) return;
+
+    if (!mObj.isLida) {
+      if (!confirm('Сохранить выходные для мастера ' + mObj.master + ' на ' + adminDaysOffCache.label + '?')) return;
+    }
+
+    const arr = Array.from(adminEditSelectedSet);
+    const btn = document.getElementById('btnSaveAdminSelOff');
+    const defaultLbl = mObj.isLida ? 'Сохранить мои выходные (Лида)' : ('Сохранить выходные для ' + mObj.master);
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, defaultLbl);
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Сохранено', 2800, defaultLbl);
+        loadAdminDaysOffOverview(adminSelectedMasterIdx, { silent: true, keepUnlocked: true, keepSavedBtn: true });
+        loadFeed(true);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', defaultLbl);
+        alert(e.message);
+      })
+      .saveMasterDaysOff(mObj.sheetName, arr, adminDaysOffCache.label, adminDaysOffCache.monthKey);
+  }
+
+  // === ВКЛАДКА «ПОТЕРЯШКИ» (ЗАПИСЬ В 1 КЛИК + «НАПИСАЛА» + «ЧЕРЕЗ МЕСЯЦ» + «ОТКАЗ») ===
+  function renderPoteryashkiData(data) {
+    const box = document.getElementById('poteryashkiContainer');
+    box.innerHTML = '';
+    const activeList = (data && data.active) ? data.active : [];
+    const postponedList = (data && data.postponed) ? data.postponed : [];
+
+    const needWrite = activeList.filter(x => !x.isContacted);
+    const waitingReply = activeList.filter(x => x.isContacted);
+    updatePoteryashkiTabBadge(needWrite.length);
+
+    if (activeList.length === 0 && postponedList.length === 0) {
+      box.innerHTML = '<div style="text-align:center; padding:34px; color:var(--ios-muted); font-size:14px;">На сегодня потеряшек нет</div>';
+      return;
+    }
+
+    if (activeList.length === 0) {
+      const emptyActive = document.createElement('div');
+      emptyActive.style.cssText = 'text-align:center; padding:26px 12px 10px; color:var(--ios-muted); font-size:14px;';
+      emptyActive.textContent = 'На сегодня все потеряшки разобраны';
+      box.appendChild(emptyActive);
+    }
+
+    if (needWrite.length > 0) {
+      const h1 = document.createElement('div');
+      h1.className = 'pot-group-title';
+      h1.textContent = 'Надо написать (' + needWrite.length + ')';
+      box.appendChild(h1);
+      needWrite.forEach(item => box.appendChild(buildPoteryashkaCard(item)));
+    }
+
+    if (waitingReply.length > 0) {
+      const h2 = document.createElement('div');
+      h2.className = 'pot-group-title';
+      h2.textContent = 'Написала — ждём ответа (' + waitingReply.length + ')';
+      box.appendChild(h2);
+      waitingReply.forEach(item => box.appendChild(buildPoteryashkaCard(item)));
+    }
+
+    if (postponedList.length > 0) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'pot-postponed-toggle';
+      toggleBtn.innerHTML = `<span>Отложено на месяц (${postponedList.length})</span><span>${potPostponedExpanded ? '▴' : '▾'}</span>`;
+      toggleBtn.onclick = () => {
+        potPostponedExpanded = !potPostponedExpanded;
+        renderPoteryashkiData(poteryashkiDataCache);
+      };
+      box.appendChild(toggleBtn);
+
+      if (potPostponedExpanded) {
+        const wrap = document.createElement('div');
+        wrap.style.marginTop = '8px';
+        postponedList.forEach(item => wrap.appendChild(buildPoteryashkaCard(item)));
+        box.appendChild(wrap);
+      }
+    }
+  }
+
+  function loadPoteryashkiAdmin(silent) {
+    const box = document.getElementById('poteryashkiContainer');
+    if (poteryashkiDataCache !== null) {
+      renderPoteryashkiData(poteryashkiDataCache);
+    } else if (!silent) {
+      box.innerHTML = '<div style="text-align:center; padding:24px; color:var(--ios-muted); font-size:14px;">Загрузка...</div>';
+    }
+
+    google.script.run
+      .withSuccessHandler(data => {
+        poteryashkiDataCache = data || { active: [], postponed: [] };
+        renderPoteryashkiData(poteryashkiDataCache);
+      })
+      .withFailureHandler(e => {
+        if (poteryashkiDataCache === null) {
+          box.innerHTML = '<div style="color:var(--ios-red); padding:16px;">' + e.message + '</div>';
+        }
+      })
+      .getPoteryashkiDataForAdmin();
+  }
+
+  function buildPoteryashkaCard(item) {
+    const card = document.createElement('div');
+    card.className = 'pot-card';
+
+    const badgeClass = item.isPostponed ? 'postponed' : (item.isContacted ? 'done' : '');
+    const badgeText = item.isPostponed
+      ? item.status
+      : (item.daysPassed + ' дн. · ' + item.status);
+
+    const clickArea = document.createElement('div');
+    clickArea.className = 'pot-click-area';
+    clickArea.title = 'Нажмите, чтобы сразу записать клиента';
+    clickArea.onclick = () => openBookingFromPoteryashka(item);
+    clickArea.innerHTML = `
+      <div class="pot-top">
+        <div class="pot-name">${escapeHtmlText(item.client)}</div>
+        <span class="pot-badge ${badgeClass}">${escapeHtmlText(badgeText)}</span>
+      </div>
+      <div class="pot-meta" style="margin-bottom:10px;">
+        ${item.contact ? `Контакт: <b style="color:#fff;">${escapeHtmlText(item.contact)}</b><br>` : ''}
+        Последний визит: ${escapeHtmlText(item.lastSession || item.isoDate)}${item.service ? ' (' + escapeHtmlText(item.service) + ')' : ''}<br>
+        Мастер: ${escapeHtmlText(item.master || '—')}
+        ${item.note && item.note.indexOf('30 дней') === -1 ? `<br>${escapeHtmlText(item.note)}` : ''}
+      </div>
+    `;
+    card.appendChild(clickArea);
+
+    const actions = document.createElement('div');
+    actions.className = 'pot-actions';
+
+    const btnBook = document.createElement('button');
+    btnBook.className = 'pot-btn pot-btn-book';
+    btnBook.textContent = 'Записать';
+    btnBook.onclick = () => openBookingFromPoteryashka(item);
+    actions.appendChild(btnBook);
+
+    if (!item.isPostponed) {
+      const btnMsg = document.createElement('button');
+      btnMsg.className = 'pot-btn pot-btn-msg';
+      btnMsg.textContent = item.isContacted ? 'Написала снова' : 'Написала';
+      btnMsg.onclick = () => potAction(btnMsg, item.rowNumber, 'contacted');
+      actions.appendChild(btnMsg);
+
+      const btnLater = document.createElement('button');
+      btnLater.className = 'pot-btn pot-btn-later';
+      btnLater.textContent = 'Через месяц';
+      btnLater.onclick = () => potAction(btnLater, item.rowNumber, 'postpone');
+      actions.appendChild(btnLater);
+    }
+
+    const btnStop = document.createElement('button');
+    btnStop.className = 'pot-btn pot-btn-stop';
+    btnStop.textContent = 'Отказ';
+    btnStop.onclick = () => potAction(btnStop, item.rowNumber, 'reject');
+    actions.appendChild(btnStop);
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  function potAction(btnEl, rowNumber, actionType) {
+    if (isSavingInProgress) return;
+    if (actionType === 'reject' && !confirm('Добавить клиента в стоп-лист? Бот больше не будет напоминать о нём.')) return;
+    const origText = btnEl ? btnEl.textContent : '';
+    isSavingInProgress = true;
+    const loadingText = actionType === 'reject'
+      ? 'Удаляю...'
+      : (actionType === 'postpone' ? 'Откладываю...' : 'Сохраняю...');
+    const savedText = actionType === 'postpone' ? '✓ Через месяц' : '✓ Готово';
+
+    if (btnEl) {
+      const cardBtns = btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [btnEl];
+      cardBtns.forEach(b => { b.disabled = true; });
+      setBtnState(btnEl, 'loading', loadingText, 0, origText);
+    }
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        poteryashkiDataCache = null;
+        if (btnEl) setBtnState(btnEl, 'saved', savedText);
+        setTimeout(() => loadPoteryashkiAdmin(true), 420);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        if (btnEl) {
+          const cardBtns = btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [btnEl];
+          cardBtns.forEach(b => { b.disabled = false; });
+          setBtnState(btnEl, 'idle', origText);
+        }
+        alert(e.message);
+      })
+      .handlePoteryashkaAction(rowNumber, actionType);
+  }
+
+  function triggerManualRetentionScan() {
+    if (isSavingInProgress) return;
+    const btn = document.getElementById('btnScanPot');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Проверяю...', 0, 'Обновить');
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        poteryashkiDataCache = null;
+        setBtnState(btn, 'saved', '✓ Обновлено', 1800, 'Обновить');
+        loadPoteryashkiAdmin(true);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Обновить');
+        alert(e.message);
+      })
+      .runFullRetentionScan();
+  }
+
+  function escapeHtmlText(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function goToDaysOffFromReminder() {
+    closeModal('daysOffReminderModal');
+    document.getElementById('calMonthSwitch').value = 'next';
+    switchMainView('daysoff');
+  }
+
+  function renderDaysOffCalendar() {
+    if (!daysOffCalData) return;
+    const mode = document.getElementById('calMonthSwitch').value;
+    const calObj = (mode === 'current') ? daysOffCalData.currentMonth : daysOffCalData.nextMonth;
+    if (!calObj) return;
+
+    document.getElementById('calMonthTitle').textContent = calObj.label;
+    selectedDaysOffSet = new Set(calObj.existingDaysOff || []);
+    const bookedSet = new Set(calObj.bookedDates || []);
+
+    const grid = document.getElementById('calDaysGrid');
+    grid.innerHTML = '';
+
+    for (let e = 0; e < calObj.firstWeekday; e++) grid.appendChild(document.createElement('div'));
+
+    for (let d = 1; d <= calObj.daysInMonth; d++) {
+      const iso = calObj.monthKey + '-' + String(d).padStart(2, '0');
+      const btn = document.createElement('div');
+      btn.className = 'cal-day-btn';
+      if (selectedDaysOffSet.has(iso)) btn.classList.add('selected-off');
+      if (bookedSet.has(iso)) btn.classList.add('has-booking');
+
+      btn.innerHTML = `<span>${d}</span>` + (bookedSet.has(iso) ? `<div class="cal-dots-row"><span class="cal-dot"></span></div>` : '');
+      btn.onclick = () => {
+        if (isSavingInProgress) return;
+        if (bookedSet.has(iso)) {
+          alert('На этот день уже есть записи.');
+          return;
+        }
+        if (selectedDaysOffSet.has(iso)) {
+          selectedDaysOffSet.delete(iso);
+          btn.classList.remove('selected-off');
+        } else {
+          selectedDaysOffSet.add(iso);
+          btn.classList.add('selected-off');
+        }
+        const saveBtn = document.getElementById('btnSaveDaysOff');
+        if (saveBtn && saveBtn.classList.contains('is-saved')) {
+          setBtnState(saveBtn, 'idle', 'Сохранить выходные');
+        }
+      };
+      grid.appendChild(btn);
+    }
+    setBtnState(document.getElementById('btnSaveDaysOff'), 'idle', 'Сохранить выходные');
+  }
+
+  function submitMasterDaysOff() {
+    if (isSavingInProgress) return;
+    if (!daysOffCalData) return;
+    const mode = document.getElementById('calMonthSwitch').value;
+    const calObj = (mode === 'current') ? daysOffCalData.currentMonth : daysOffCalData.nextMonth;
+    const arr = Array.from(selectedDaysOffSet);
+
+    const sheetName = document.getElementById('sheetSelect').value;
+    const btn = document.getElementById('btnSaveDaysOff');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, 'Сохранить выходные');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        calObj.existingDaysOff = arr.slice();
+        setBtnState(btn, 'saved', '✓ Сохранено', 2800, 'Сохранить выходные');
+        loadFeed(true);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Сохранить выходные');
+        alert(e.message);
+      })
+      .saveMasterDaysOff(sheetName, arr, calObj.label, calObj.monthKey);
+  }
+
+  function populateSalaryMonthSelect(preferredKey) {
+    const sel = document.getElementById('salaryMonthSelect');
+    sel.innerHTML = '';
+    salaryMonthsData.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m.monthKey;
+      opt.textContent = m.label;
+      if (m.monthKey === preferredKey) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function formatSignedRub(val) {
+    const n = Math.round(Number(val) || 0);
+    return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function renderSalaryStats() {
+    const selKey = document.getElementById('salaryMonthSelect').value;
+    const st = salaryMonthsData.find(m => m.monthKey === selKey) || {
+      period1Label: '1–15', period2Label: '16–30',
+      earned1_15: 0, earned16_end: 0, earnedTotal: 0,
+      mk1_15: 0, mk16_end: 0, mkTotal: 0,
+      pay1_15: 0, pay16_end: 0, payTotal: 0
+    };
+
+    const elPay1 = document.getElementById('salPay1');
+    const elPay2 = document.getElementById('salPay2');
+    const elPayT = document.getElementById('salPayTotal');
+    const elSub1 = document.getElementById('salSub1');
+    const elSub2 = document.getElementById('salSub2');
+    const elSubT = document.getElementById('salSubTotal');
+
+    document.getElementById('salLabel1').textContent = st.period1Label;
+    document.getElementById('salLabel2').textContent = st.period2Label;
+
+    elPay1.textContent = formatSignedRub(st.pay1_15);
+    elPay2.textContent = formatSignedRub(st.pay16_end);
+    elPayT.textContent = formatSignedRub(st.payTotal);
+
+    elPay1.classList.toggle('negative', !isCurrentMasterLida && st.pay1_15 < 0);
+    elPay2.classList.toggle('negative', !isCurrentMasterLida && st.pay16_end < 0);
+    elPayT.classList.toggle('negative', !isCurrentMasterLida && st.payTotal < 0);
+
+    if (!isCurrentMasterLida && st.mk1_15 > 0) {
+      elSub1.textContent = 'МК ' + st.mk1_15.toLocaleString('ru-RU') + ' ₽';
+      elSub1.className = 'payout-sub mk-sub';
+      elSub1.style.display = 'block';
+    } else {
+      elSub1.style.display = 'none';
+    }
+
+    if (!isCurrentMasterLida && st.mk16_end > 0) {
+      elSub2.textContent = 'МК ' + st.mk16_end.toLocaleString('ru-RU') + ' ₽';
+      elSub2.className = 'payout-sub mk-sub';
+      elSub2.style.display = 'block';
+    } else {
+      elSub2.style.display = 'none';
+    }
+
+    const earnedAll = (typeof st.earnedTotal === 'number') ? st.earnedTotal : (st.payTotal + (st.mkTotal || 0));
+    if (!isCurrentMasterLida && st.mkTotal > 0) {
+      elSubT.textContent = '40%: ' + earnedAll.toLocaleString('ru-RU') + ' ₽';
+      elSubT.className = 'payout-sub';
+      elSubT.style.display = 'block';
+    } else {
+      elSubT.style.display = 'none';
+    }
+
+    const mkNote = document.getElementById('payoutMkNote');
+    if (!isCurrentMasterLida && st.mkTotal && st.mkTotal > 0) {
+      mkNote.style.display = 'block';
+      if (st.payTotal >= 0) {
+        mkNote.textContent = `Начислено 40%: ${earnedAll.toLocaleString('ru-RU')} ₽ · На карте (МК): ${st.mkTotal.toLocaleString('ru-RU')} ₽`;
+      } else {
+        mkNote.textContent = `Начислено 40%: ${earnedAll.toLocaleString('ru-RU')} ₽ · На карте (МК): ${st.mkTotal.toLocaleString('ru-RU')} ₽ · Перевести студии: ${Math.abs(st.payTotal).toLocaleString('ru-RU')} ₽`;
+      }
+    } else {
+      mkNote.style.display = 'none';
+    }
+  }
+
+  const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  const MONTHS_GEN_RU = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  function renderFeed(todayIso) {
+    const container = document.getElementById('feedContainer');
+    container.innerHTML = '';
+
+    if (feedDays.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:36px; color:var(--ios-muted); font-size:14px;">Записей нет</div>';
+      return;
+    }
+
+    const currentYearNum = Number(todayIso.split('-')[0]);
+
+    feedDays.forEach((dayObj, dIdx) => {
+      const parts = dayObj.isoDate.split('-');
+      const yr = Number(parts[0]);
+      const dt = new Date(yr, Number(parts[1]) - 1, Number(parts[2]));
+      const wDay = WEEKDAYS_RU[dt.getDay()];
+      const yearSuffix = (yr !== currentYearNum) ? ` ${yr}` : '';
+      const dayTitleHuman = `${Number(parts[2])} ${MONTHS_GEN_RU[Number(parts[1])]}${yearSuffix}, ${wDay}`;
+      const isToday = dayObj.isoDate === todayIso;
+
+      const section = document.createElement('div');
+      section.className = 'day-section';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'day-title-row';
+      titleRow.innerHTML = `
+        <div class="day-title-text">
+          <span>${dayTitleHuman}</span>
+          ${isToday ? '<span class="today-pill">Сегодня</span>' : ''}
+        </div>
+        ${dayObj.totalSum > 0 ? `<div class="day-total-text">${dayObj.totalSum.toLocaleString('ru-RU')} ₽</div>` : ''}
+      `;
+      section.appendChild(titleRow);
+
+      const group = document.createElement('div');
+      group.className = 'ios-list-group';
+
+      dayObj.items.forEach((item, iIdx) => {
+        const isDayOff = !!item.isDayOff || item.comment.toLowerCase().indexOf('вых') !== -1;
+        const isTraining = !!item.isTraining;
+        const isEmptySlot = !isDayOff && !isTraining && !item.client;
+
+        const row = document.createElement('div');
+        row.className = 'ios-slot-row' + (isTraining ? ' training-row' : ((isDayOff || isEmptySlot) ? ' muted' : ''));
+        if (isEmptySlot && !IS_ADMIN) {
+          row.style.cursor = 'default';
+        } else {
+          row.onclick = () => openVisitModal(dIdx, iIdx);
+        }
+
+        let rightHtml = '';
+        if (isTraining) {
+          rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
+        } else if (isEmptySlot) {
+          rightHtml = IS_ADMIN ? `<div class="slot-right-col"><span class="sum-add-pill">+ Запись</span></div>` : '';
+        } else if (!isDayOff) {
+          rightHtml = `
+            <div class="slot-right-col">
+              ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+              ${item.sumLocked
+                ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
+                : `<span class="sum-add-pill">+ Сумма</span>`
+              }
+            </div>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="slot-time-col">${item.time}</div>
+          <div class="slot-main-col">
+            <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}</div>
+            ${item.comment && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
+          </div>
+          ${rightHtml}
+        `;
+        group.appendChild(row);
+      });
+
+      section.appendChild(group);
+      container.appendChild(section);
+    });
+  }
+
+  // === ОПЛАТА + СКИДКА ОТ СТУДИИ + МК ===
+  function setStudioDiscountMode(enabled) {
+    isStudioDiscountSelected = !!enabled;
+    document.getElementById('discountToggleRow').classList.toggle('active', isStudioDiscountSelected);
+    document.getElementById('fullPriceWrap').style.display = isStudioDiscountSelected ? 'block' : 'none';
+    document.getElementById('paidSumLabel').textContent = isStudioDiscountSelected
+      ? 'Сколько заплатил клиент (₽)'
+      : 'Сумма оплаты (₽)';
+    document.getElementById('visitSumInput').placeholder = isStudioDiscountSelected ? '2000 (или 0)' : '2500';
+    if (!isStudioDiscountSelected) {
+      document.getElementById('visitFullPriceInput').value = '';
+    }
+  }
+
+  function toggleStudioDiscountMode() {
+    setStudioDiscountMode(!isStudioDiscountSelected);
+    if (isStudioDiscountSelected) {
+      setTimeout(() => {
+        const el = document.getElementById('visitFullPriceInput');
+        if (el) el.focus();
+      }, 60);
+    }
+  }
+
+  function toggleMasterCardMode() {
+    isMasterCardSelected = !isMasterCardSelected;
+    document.getElementById('mkToggleRow').classList.toggle('active', isMasterCardSelected);
+  }
+
+  function resetInlineRouletteUI() {
+    activeVisitWonPrize = null;
+    isSpinning = false;
+    document.getElementById('spinBtn').disabled = false;
+    document.getElementById('inlineWheelWrap').style.display = 'flex';
+    document.getElementById('inlinePrizeBanner').style.display = 'none';
+    drawWheel();
+  }
+
+  function openVisitModal(dIdx, iIdx) {
+    const dayObj = feedDays[dIdx];
+    activeItem = dayObj.items[iIdx];
+    pendingPaymentActive = false;
+    if (activeItem.rowNumber < 1) {
+      alert('Эта запись только что добавлена и ещё сохраняется в таблицу (1–2 сек). Попробуйте открыть чуть позже.');
+      return;
+    }
+
+    if (activeItem.isDayOff || activeItem.comment.toLowerCase().indexOf('вых') !== -1) return;
+
+    if (activeItem.isTraining) {
+      if (IS_ADMIN) {
+        deleteLidaTrainingAction(activeItem.sheetName || document.getElementById('sheetSelect').value, activeItem.rowNumber, activeItem.colBText);
+      }
+      return;
+    }
+
+    if (!activeItem.client) {
+      if (!IS_ADMIN) return;
+      newBookingFromPoteryashka = null;
+      document.getElementById('newBookingModalTitle').textContent = 'Новая запись';
+      const curSheet = document.getElementById('sheetSelect').value;
+      document.getElementById('newBookMasterSelect').value = curSheet;
+      newBookBusyMap = calendarBusyMap;
+      const pts = dayObj.isoDate.split('-');
+      initPickerCalendar('newBook', parseInt(pts[0], 10), parseInt(pts[1], 10), dayObj.isoDate);
+      const tMatch = activeItem.time.match(/^(\d{2}):(\d{2})$/);
+      if (tMatch) {
+        document.getElementById('newBookHour').value = tMatch[1];
+        refreshAvailableMinutes('newBook');
+        document.getElementById('newBookMin').value = tMatch[2];
+      }
+      document.getElementById('newBookClient').value = '';
+      if (IS_ADMIN) document.getElementById('newBookContact').value = '';
+      document.getElementById('newBookComment').value = activeItem.comment || '';
+      syncServiceCodeChips('newBookComment');
+      setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
+      document.getElementById('newBookingModal').classList.add('active');
+      return;
+    }
+
+    document.getElementById('modalClientTitle').textContent = `${activeItem.client} (${activeItem.colBText})`;
+    const cleanBaseComment = (activeItem.comment || '')
+      .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
+      .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
+      .replace(/^[\s\/|·]+|[\s\/|·]+$/g, '')
+      .trim();
+    document.getElementById('rebookCommentInput').value = cleanBaseComment;
+    syncServiceCodeChips('rebookCommentInput');
+    setStudioDiscountMode(false);
+
+    // Сброс переключателя МК (для Лиды скрыт, для остальных мастеров доступен)
+    isMasterCardSelected = false;
+    document.getElementById('mkToggleRow').classList.remove('active');
+    document.getElementById('mkSectionWrap').style.display = isCurrentMasterLida ? 'none' : 'block';
+
+    // Встроенная рулетка — активна до 01.01.2027 прямо внутри карточки клиента
+    const rouletteSection = document.getElementById('inlineRouletteSection');
+    if (ROULETTE_ENABLED) {
+      rouletteSection.style.display = 'block';
+      if (activeItem.roulettePrize && activeItem.roulettePrize.title) {
+        activeVisitWonPrize = {
+          title: activeItem.roulettePrize.title,
+          condition: activeItem.roulettePrize.condition || ''
+        };
+        isSpinning = false;
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('inlinePrizeTitle').textContent = activeItem.roulettePrize.title;
+        document.getElementById('inlinePrizeCond').textContent = activeItem.roulettePrize.condition || '';
+        document.getElementById('inlinePrizeHint').textContent = activeItem.roulettePrize.applied
+          ? ('✓ Прикреплено к визиту в январе: ' + (activeItem.roulettePrize.appliedInfo || 'январь'))
+          : '✓ Подарок сохранён — прикрепится автоматически при записи на январь';
+        document.getElementById('inlineWheelWrap').style.display = 'none';
+        document.getElementById('inlinePrizeBanner').style.display = 'block';
+      } else {
+        resetInlineRouletteUI();
+      }
+    } else {
+      rouletteSection.style.display = 'none';
+      activeVisitWonPrize = null;
+    }
+
+    // Календарь следующего месяца без синего выделения
+    initPickerCalendar('rebook', nextMonthDefaultObj.year, nextMonthDefaultObj.month, '');
+
+    if (activeItem.sumLocked) {
+      document.getElementById('sumInputBlock').style.display = 'none';
+      const lockedEl = document.getElementById('sumLockedBlock');
+      lockedEl.style.display = 'block';
+      lockedEl.textContent = `Сумма ${activeItem.sum || activeItem.masterPay} ₽ зафиксирована` + (activeItem.mkAmount > 0 ? ' (МК)' : '');
+    } else {
+      document.getElementById('sumInputBlock').style.display = 'block';
+      document.getElementById('sumLockedBlock').style.display = 'none';
+      document.getElementById('visitSumInput').value = '';
+      document.getElementById('visitFullPriceInput').value = '';
+    }
+
+    const delWrap = document.getElementById('adminDeleteVisitWrap');
+    if (delWrap) {
+      delWrap.style.display = IS_ADMIN ? 'block' : 'none';
+      setBtnState(document.getElementById('btnDeleteVisit'), 'idle', 'Удалить запись');
+    }
+
+    setBtnState(document.getElementById('btnSaveSum'), 'idle', 'Внести сумму');
+    setBtnState(document.getElementById('btnRebook'), 'idle', 'Записать');
+    setBtnState(document.getElementById('btnBookLater'), 'idle', 'Запишется позже');
+    document.getElementById('visitModal').classList.add('active');
+  }
+
+  // Локально (мгновенно) добавляем новую запись в интерфейс и карту занятости, пока сервер сохраняет в фоне
+  function applyOptimisticBookingLocal(targetIsoDate, timeStr, clientName, commentText) {
+    if (!calendarBusyMap[targetIsoDate]) {
+      calendarBusyMap[targetIsoDate] = { isDayOff: false, hasTraining: false, slots: [] };
+    }
+    calendarBusyMap[targetIsoDate].slots.push({
+      time: timeStr,
+      client: clientName,
+      comment: commentText || '',
+      isTraining: false
+    });
+
+    const pts = targetIsoDate.split('-');
+    const dateRu = `${pts[2]}.${pts[1]}.${pts[0]}`;
+    const colBText = `${pts[2]}.${pts[1]}.${pts[0].slice(-2)} ${timeStr}`;
+
+    let dayObj = feedDays.find(d => d.isoDate === targetIsoDate);
+    if (!dayObj) {
+      dayObj = { isoDate: targetIsoDate, dateRu: dateRu, totalSum: 0, items: [] };
+      feedDays.push(dayObj);
+      feedDays.sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+    }
+    dayObj.items.push({
+      sheetName: document.getElementById('sheetSelect').value,
+      rowNumber: -1, // Временная строка до тихого обновления с сервера
+      colBText: colBText,
+      time: timeStr,
+      comment: commentText || '',
+      client: clientName,
+      isDayOff: false,
+      isTraining: false,
+      sum: '',
+      mkAmount: 0,
+      masterPay: '',
+      sumLocked: false
+    });
+    dayObj.items.sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+
+    const curTodayIso = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+    renderFeed(curTodayIso);
+  }
+
+  function hasExactTimeClashLocal(isoDate, timeStr, modeKey) {
+    const busyMap = modeKey ? getBusyMapForMode(modeKey) : calendarBusyMap;
+    const info = busyMap[isoDate];
+    if (!info || !info.slots) return null;
+    for (let i = 0; i < info.slots.length; i++) {
+      if (info.slots[i].time === timeStr) return info.slots[i];
+    }
+    return null;
+  }
+
+  function closeVisitModalAction() {
+    if (isSavingInProgress) return;
+    if (pendingPaymentActive && activeItem) {
+      const sn = activeItem.sheetName || document.getElementById('sheetSelect').value;
+      const rn = activeItem.rowNumber;
+      const prizeTitle = activeVisitWonPrize ? activeVisitWonPrize.title : '';
+      pendingPaymentActive = false;
+      enqueueBgSync(
+        (done, fail) => google.script.run.withSuccessHandler(done).withFailureHandler(fail).finalizeVisitWithoutRebook(sn, rn, prizeTitle),
+        () => loadFeed(true)
+      );
+    }
+    closeModal('visitModal');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  function saveSumOnceAction() {
+    if (isSavingInProgress || !activeItem) return;
+    if (activeItem.rowNumber < 1) {
+      alert('Запись ещё синхронизируется с таблицей, повторите через секунду.');
+      return;
+    }
+
+    const sumVal = document.getElementById('visitSumInput').value.trim();
+    const fullVal = isStudioDiscountSelected ? document.getElementById('visitFullPriceInput').value.trim() : '';
+
+    const has1 = (sumVal !== '');
+    const has2 = (fullVal !== '');
+    const n1 = has1 ? (Number(sumVal.replace(',', '.')) || 0) : 0;
+    const n2 = has2 ? (Number(fullVal.replace(',', '.')) || 0) : 0;
+
+    if (isStudioDiscountSelected) {
+      if (!has1 || !has2) {
+        alert('Укажите, сколько заплатил клиент (можно 0) и полную цену по прайсу.');
+        return;
+      }
+      if (n1 <= 0 && n2 <= 0) {
+        alert('Укажите полную цену услуги по прайсу.');
+        return;
+      }
+    } else if (!has1 || n1 <= 0) {
+      alert('Введите сумму оплаты.');
+      return;
+    }
+
+    let numPaid;
+    if (has1 && has2) {
+      if (n1 === 0 && n2 > 0) numPaid = 0;
+      else if (n2 === 0 && n1 > 0) numPaid = 0;
+      else numPaid = Math.min(n1, n2);
+    } else {
+      numPaid = n1;
+    }
+    const targetSheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const mkFlag = isMasterCardSelected;
+
+    // Мгновенно обновляем локальный UI (без ожидания!)
+    const btn = document.getElementById('btnSaveSum');
+    pendingPaymentActive = true;
+    activeItem.sum = String(numPaid);
+    activeItem.sumLocked = true;
+    if (mkFlag && !isCurrentMasterLida) {
+      activeItem.mkAmount = Math.round(numPaid);
+    }
+    setBtnState(btn, 'saved', '✓ Сохранено');
+
+    setTimeout(() => {
+      setBtnState(btn, 'idle', 'Внести сумму');
+      document.getElementById('sumInputBlock').style.display = 'none';
+      const lockedEl = document.getElementById('sumLockedBlock');
+      lockedEl.style.display = 'block';
+      lockedEl.textContent = ROULETTE_ENABLED
+        ? '✓ Сумма внесена. Покрутите рулетку или выберите дату ниже.'
+        : '✓ Сумма внесена. Выберите дату записи или «Запишется позже».';
+    }, 320);
+
+    // Отправляем в Google Таблицу через последовательную очередь в фоне
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .saveVisitSumOnce(targetSheetName, rowNum, sumVal, fullVal, mkFlag);
+      },
+      () => loadFeed(true)
+    );
+  }
+
+  function rebookSameClientAction() {
+    if (isSavingInProgress || !activeItem) return;
+    if (activeItem.rowNumber < 1) {
+      alert('Запись ещё синхронизируется с таблицей, повторите через секунду.');
+      return;
+    }
+
+    const sourceSheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const clientName = activeItem.client;
+    const targetDate = document.getElementById('rebookDateInput').value;
+    const hh = document.getElementById('rebookHourSelect').value;
+    const mm = document.getElementById('rebookMinSelect').value || '00';
+    const comm = document.getElementById('rebookCommentInput').value.trim();
+
+    if (!targetDate) {
+      alert('Выберите дату в календаре.');
+      return;
+    }
+    if (!hh) return;
+
+    const timeStr = `${hh}:${mm}`;
+    const clash = hasExactTimeClashLocal(targetDate, timeStr);
+    if (clash) {
+      alert('На ' + timeStr + ' уже записано: ' + clash.client);
+      return;
+    }
+
+    const prizeTitle = activeVisitWonPrize ? activeVisitWonPrize.title : '';
+    const prizeCond = activeVisitWonPrize ? activeVisitWonPrize.condition : '';
+    const isJan2027Target = (targetDate >= '2027-01-01' && targetDate <= '2027-01-31');
+    const displayComm = (prizeTitle && isJan2027Target && !(activeItem && activeItem.roulettePrize && activeItem.roulettePrize.applied)) ? (comm ? (comm + ' / Рулетка: ' + prizeTitle) : ('Рулетка: ' + prizeTitle)) : comm;
+
+    const btn = document.getElementById('btnRebook');
+    pendingPaymentActive = false;
+    activeVisitWonPrize = null;
+
+    // Мгновенный отклик: показываем ✓ Записано, сразу рисуем запись в расписании и закрываем окно!
+    setBtnState(btn, 'saved', '✓ Записано');
+    applyOptimisticBookingLocal(targetDate, timeStr, clientName, displayComm);
+
+    setTimeout(() => {
+      closeModal('visitModal');
+      setBtnState(btn, 'idle', 'Записать');
+    }, 320);
+
+    // Реальная запись на сервер уходит в фоне строго ПОСЛЕ внесения суммы (если сумма была внесена)
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .rebookExistingClientChronological(sourceSheetName, rowNum, targetDate, timeStr, comm, prizeTitle, prizeCond, IS_ADMIN);
+      },
+      () => loadFeed(true)
+    );
+  }
+
+  function markActiveClientBookLaterAction() {
+    if (isSavingInProgress || !activeItem) return;
+    if (activeItem.rowNumber < 1) {
+      alert('Запись ещё синхронизируется с таблицей, повторите через секунду.');
+      return;
+    }
+
+    const sourceSheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const comm = document.getElementById('rebookCommentInput').value.trim();
+    const prizeTitle = activeVisitWonPrize ? activeVisitWonPrize.title : '';
+    const prizeCond = activeVisitWonPrize ? activeVisitWonPrize.condition : '';
+
+    const btn = document.getElementById('btnBookLater');
+    pendingPaymentActive = false;
+    activeVisitWonPrize = null;
+    setBtnState(btn, 'saved', '✓ Сохранено');
+
+    setTimeout(() => {
+      closeModal('visitModal');
+      setBtnState(btn, 'idle', 'Запишется позже');
+    }, 320);
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .markVisitClientBookLater(sourceSheetName, rowNum, comm, prizeTitle, prizeCond);
+      },
+      () => loadFeed(true)
+    );
+  }
+
+
+  function deleteActiveBookingAction() {
+    if (!IS_ADMIN || isSavingInProgress || !activeItem) return;
+    if (activeItem.rowNumber < 1) {
+      alert('Запись ещё синхронизируется с таблицей, повторите через секунду.');
+      return;
+    }
+
+    const clientName = activeItem.client;
+    const colBText = activeItem.colBText;
+    const sheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const sumText = activeItem.sumLocked ? (activeItem.sum || activeItem.masterPay) : '';
+
+    const confirmText = sumText
+      ? `Внимание: по этому визиту уже внесена сумма (${sumText} ₽)!\nТочно удалить запись: ${clientName} (${colBText})?`
+      : `Удалить запись: ${clientName} (${colBText})?`;
+    if (!confirm(confirmText)) return;
+
+    const btn = document.getElementById('btnDeleteVisit');
+    pendingPaymentActive = false;
+    activeVisitWonPrize = null;
+    setBtnState(btn, 'saved', '✓ Удалено');
+
+    // Мгновенно убираем запись из локальной ленты и карты занятости
+    for (let d = feedDays.length - 1; d >= 0; d--) {
+      const idx = feedDays[d].items.indexOf(activeItem);
+      if (idx !== -1) {
+        const dayIso = feedDays[d].isoDate;
+        const paidNum = parseFloat(String(activeItem.sum || '').replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
+        if (paidNum > 0) feedDays[d].totalSum = Math.max(0, (feedDays[d].totalSum || 0) - paidNum);
+        feedDays[d].items.splice(idx, 1);
+        if (feedDays[d].items.length === 0) feedDays.splice(d, 1);
+
+        if (calendarBusyMap[dayIso] && calendarBusyMap[dayIso].slots) {
+          calendarBusyMap[dayIso].slots = calendarBusyMap[dayIso].slots.filter(
+            s => !(s.time === activeItem.time && s.client === clientName)
+          );
+        }
+        break;
+      }
+    }
+    delete feedCacheBySheet[sheetName + '::0'];
+    delete feedCacheBySheet[sheetName + '::1'];
+    delete busyMapCacheBySheet[sheetName];
+
+    const curTodayIso = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+    renderFeed(curTodayIso);
+
+    setTimeout(() => {
+      closeModal('visitModal');
+      setBtnState(btn, 'idle', 'Удалить запись');
+    }, 320);
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .deleteBookingByAdmin(sheetName, rowNum, clientName, colBText, IS_ADMIN);
+      },
+      () => loadFeed(true)
+    );
+  }
+
+  function findMasterSheetOptionByName(masterBaseName) {
+    const sel = document.getElementById('newBookMasterSelect');
+    const target = String(masterBaseName || '').trim().toLowerCase();
+    if (target) {
+      for (let i = 0; i < sel.options.length; i++) {
+        const optVal = sel.options[i].value.toLowerCase();
+        if (optVal.indexOf(target) !== -1) return sel.options[i].value;
+      }
+    }
+    return document.getElementById('sheetSelect').value || (sel.options[0] ? sel.options[0].value : '');
+  }
+
+  function syncNewBookMasterBusyMap(sheetName) {
+    const curFeedSheet = document.getElementById('sheetSelect').value;
+    if (sheetName === curFeedSheet) {
+      newBookBusyMap = calendarBusyMap;
+      renderPickerCalendar('newBook');
+      refreshAvailableHoursAndMinutes('newBook');
+      return;
+    }
+    if (busyMapCacheBySheet[sheetName]) {
+      newBookBusyMap = busyMapCacheBySheet[sheetName];
+      renderPickerCalendar('newBook');
+      refreshAvailableHoursAndMinutes('newBook');
+    } else {
+      newBookBusyMap = {};
+      renderPickerCalendar('newBook');
+      refreshAvailableHoursAndMinutes('newBook');
+    }
+    google.script.run
+      .withSuccessHandler(res => {
+        if (res && res.sheetName) {
+          busyMapCacheBySheet[res.sheetName] = res.calendarBusyMap || {};
+          if (document.getElementById('newBookMasterSelect').value === res.sheetName) {
+            newBookBusyMap = busyMapCacheBySheet[res.sheetName];
+            renderPickerCalendar('newBook');
+            refreshAvailableHoursAndMinutes('newBook');
+          }
+        }
+      })
+      .getCalendarBusyMapForMaster(sheetName);
+  }
+
+  function onNewBookMasterChange() {
+    const chosenSheet = document.getElementById('newBookMasterSelect').value;
+    if (!chosenSheet) return;
+    syncNewBookMasterBusyMap(chosenSheet);
+  }
+
+  function openNewBookingModal() {
+    if (!IS_ADMIN) return;
+    newBookingFromPoteryashka = null;
+    document.getElementById('newBookingModalTitle').textContent = 'Новая запись';
+    const curSheet = document.getElementById('sheetSelect').value;
+    document.getElementById('newBookMasterSelect').value = curSheet;
+    newBookBusyMap = calendarBusyMap;
+    const nowMsk = new Date(Date.now() + 3 * 3600000);
+    initPickerCalendar('newBook', nowMsk.getUTCFullYear(), nowMsk.getUTCMonth() + 1, '');
+    document.getElementById('newBookClient').value = '';
+    if (IS_ADMIN) document.getElementById('newBookContact').value = '';
+    document.getElementById('newBookComment').value = '';
+    syncServiceCodeChips('newBookComment');
+    document.getElementById('clientAcDropdown').style.display = 'none';
+    setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
+    document.getElementById('newBookingModal').classList.add('active');
+  }
+
+  function openBookingFromPoteryashka(item) {
+    if (!IS_ADMIN || !item) return;
+    newBookingFromPoteryashka = { client: item.client, rowNumber: item.rowNumber };
+    document.getElementById('newBookingModalTitle').textContent = 'Запись · ' + item.client;
+
+    const matchedSheet = findMasterSheetOptionByName(item.master);
+    document.getElementById('newBookMasterSelect').value = matchedSheet;
+
+    const nowMsk = new Date(Date.now() + 3 * 3600000);
+    initPickerCalendar('newBook', nowMsk.getUTCFullYear(), nowMsk.getUTCMonth() + 1, '');
+    syncNewBookMasterBusyMap(matchedSheet);
+
+    document.getElementById('newBookClient').value = item.client || '';
+    document.getElementById('newBookContact').value = item.contact || '';
+    document.getElementById('newBookComment').value = '';
+    syncServiceCodeChips('newBookComment');
+    document.getElementById('clientAcDropdown').style.display = 'none';
+    setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
+    document.getElementById('newBookingModal').classList.add('active');
+  }
+
+  function submitNewBooking() {
+    if (!IS_ADMIN || isSavingInProgress) return;
+    const sheetName = document.getElementById('newBookMasterSelect').value || document.getElementById('sheetSelect').value;
+    const targetDate = document.getElementById('newBookDate').value;
+    const hh = document.getElementById('newBookHour').value;
+    const mm = document.getElementById('newBookMin').value || '00';
+    const client = document.getElementById('newBookClient').value.trim();
+    const contact = IS_ADMIN ? document.getElementById('newBookContact').value.trim() : '';
+    const comm = document.getElementById('newBookComment').value.trim();
+
+    if (!targetDate) {
+      alert('Выберите дату в календаре.');
+      return;
+    }
+    if (!client) {
+      alert('Укажите имя клиента.');
+      return;
+    }
+    if (!hh) return;
+
+    const timeStr = `${hh}:${mm}`;
+    const clash = hasExactTimeClashLocal(targetDate, timeStr, 'newBook');
+    if (clash) {
+      alert('На ' + timeStr + ' уже записано: ' + clash.client);
+      return;
+    }
+
+    const fromPot = newBookingFromPoteryashka;
+    newBookingFromPoteryashka = null;
+
+    const btn = document.getElementById('btnNewBook');
+    setBtnState(btn, 'saved', '✓ Записано');
+
+    if (sheetName === document.getElementById('sheetSelect').value) {
+      applyOptimisticBookingLocal(targetDate, timeStr, client, comm);
+    } else if (busyMapCacheBySheet[sheetName]) {
+      if (!busyMapCacheBySheet[sheetName][targetDate]) {
+        busyMapCacheBySheet[sheetName][targetDate] = { isDayOff: false, hasTraining: false, slots: [] };
+      }
+      busyMapCacheBySheet[sheetName][targetDate].slots.push({ time: timeStr, client: client, comment: comm || '', isTraining: false });
+    }
+    delete feedCacheBySheet[sheetName + '::0'];
+    delete feedCacheBySheet[sheetName + '::1'];
+
+    // Если клиент новый — сразу добавим в локальный справочник автоподстановки
+    if (!clientDirectory.some(c => c.name.toLowerCase() === client.toLowerCase())) {
+      clientDirectory.push({ name: client, contact: IS_ADMIN ? contact : '', hasContact: !!contact });
+    }
+
+    // Если записали из Потеряшек — мгновенно убираем карточку из списка и пересчитываем бейдж
+    if (fromPot && poteryashkiDataCache) {
+      poteryashkiDataCache.active = (poteryashkiDataCache.active || []).filter(x => x.rowNumber !== fromPot.rowNumber);
+      poteryashkiDataCache.postponed = (poteryashkiDataCache.postponed || []).filter(x => x.rowNumber !== fromPot.rowNumber);
+      renderPoteryashkiData(poteryashkiDataCache);
+    }
+
+    setTimeout(() => {
+      closeModal('newBookingModal');
+      setBtnState(btn, 'idle', 'Записать');
+    }, 320);
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .createNewBookingChronological(sheetName, targetDate, timeStr, client, comm, contact, IS_ADMIN);
+      },
+      () => {
+        loadFeed(true);
+        if (fromPot || currentViewMode === 'poteryashki') {
+          poteryashkiDataCache = null;
+          loadPoteryashkiAdmin(true);
+        }
+      }
+    );
+  }
+
+  /* НАСТРОЙКИ РУЛЕТКИ (АДМИН) */
+  function openRouletteSettingsModal() {
+    if (!IS_ADMIN) return;
+    document.getElementById('cfgGeneralRuleInput').value = rouletteConfig.generalRule || '';
+    renderRouletteSectorsEditor();
+    setBtnState(document.getElementById('btnSaveRouletteCfg'), 'idle', 'Сохранить');
+    document.getElementById('rouletteSettingsModal').classList.add('active');
+  }
+
+  function renderRouletteSectorsEditor() {
+    const box = document.getElementById('sectorsEditorContainer');
+    box.innerHTML = '';
+    const sectors = rouletteConfig.sectors || [];
+    const totalW = sectors.reduce((s, x) => s + Math.max(0, Number(x.weight) || 0), 0);
+
+    sectors.forEach((sec, idx) => {
+      const pct = totalW > 0 ? ((Math.max(0, Number(sec.weight) || 0) / totalW) * 100).toFixed(1) : '0.0';
+      const row = document.createElement('div');
+      row.className = 'sector-edit-row';
+      row.innerHTML = `
+        <div class="sector-edit-top">
+          <input type="color" value="${sec.color || '#8f0016'}" onchange="updateSecField(${idx}, 'color', this.value)" style="width:28px; height:28px; border:none; background:none; cursor:pointer;">
+          <input type="text" class="ios-input" style="padding:7px 9px; font-size:13px;" value="${escapeQuotes(sec.title)}" oninput="updateSecField(${idx}, 'title', this.value)" placeholder="Подарок">
+          <input type="number" class="ios-input" style="padding:7px 6px; font-size:13px;" value="${sec.weight}" oninput="updateSecWeight(${idx}, this.value)">
+          <span class="prob-badge" id="secProb_${idx}">${pct}%</span>
+          <button type="button" class="ios-btn-small" style="color:#ff6b81; padding:5px 8px;" onclick="removeRouletteSector(${idx})">✕</button>
+        </div>
+        <input type="text" class="ios-input" style="padding:7px 9px; font-size:12.5px;" value="${escapeQuotes(sec.condition)}" oninput="updateSecField(${idx}, 'condition', this.value)" placeholder="Условие">
+      `;
+      box.appendChild(row);
+    });
+  }
+
+  function escapeQuotes(s) {
+    return String(s || '').replace(/"/g, '&quot;');
+  }
+
+  function updateSecField(idx, field, val) {
+    rouletteConfig.sectors[idx][field] = val;
+    drawWheel();
+  }
+
+  function updateSecWeight(idx, val) {
+    rouletteConfig.sectors[idx].weight = Math.max(0, Number(val) || 0);
+    const sectors = rouletteConfig.sectors;
+    const totalW = sectors.reduce((s, x) => s + Math.max(0, Number(x.weight) || 0), 0);
+    sectors.forEach((sec, i) => {
+      const el = document.getElementById('secProb_' + i);
+      if (el) el.textContent = (totalW > 0 ? ((Math.max(0, Number(sec.weight) || 0) / totalW) * 100).toFixed(1) : '0.0') + '%';
+    });
+  }
+
+  function addRouletteSector() {
+    rouletteConfig.sectors.push({
+      title: "НОВЫЙ ПОДАРОК",
+      condition: "К маникюру в январе",
+      weight: 10,
+      color: rouletteConfig.sectors.length % 2 === 0 ? "#8f0016" : "#240811"
+    });
+    renderRouletteSectorsEditor();
+    drawWheel();
+  }
+
+  function removeRouletteSector(idx) {
+    if (rouletteConfig.sectors.length <= 2) return;
+    rouletteConfig.sectors.splice(idx, 1);
+    renderRouletteSectorsEditor();
+    drawWheel();
+  }
+
+  function saveRouletteSettingsToServer() {
+    if (isSavingInProgress) return;
+    rouletteConfig.generalRule = document.getElementById('cfgGeneralRuleInput').value.trim() || "Подарок активируется при записи на январь";
+    document.getElementById('inlineRouletteRule').textContent = rouletteConfig.generalRule;
+    const btn = document.getElementById('btnSaveRouletteCfg');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, 'Сохранить');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Сохранено');
+        drawWheel();
+        setTimeout(() => {
+          closeModal('rouletteSettingsModal');
+          setBtnState(btn, 'idle', 'Сохранить');
+        }, 650);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Сохранить');
+        alert(e.message);
+      })
+      .saveRouletteConfigServer(rouletteConfig);
+  }
+
+  /* ВСТРОЕННОЕ КОЛЕСО РУЛЕТКИ */
+  function drawWheel() {
+    const canvas = document.getElementById('wheelCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, radius = w / 2 - 6;
+    ctx.clearRect(0, 0, w, h);
+
+    const sectors = rouletteConfig.sectors || [];
+    const n = sectors.length;
+    if (n === 0) return;
+    const arc = (Math.PI * 2) / n;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(currentRotation);
+
+    for (let i = 0; i < n; i++) {
+      const startAngle = i * arc, endAngle = startAngle + arc, midAngle = startAngle + arc / 2;
+      const sec = sectors[i];
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, startAngle, endAngle);
+      ctx.closePath();
+      ctx.fillStyle = sec.color || '#8f0016';
+      ctx.fill();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(251, 230, 155, 0.72)';
+      ctx.stroke();
+
+      const screenAngle = ((currentRotation + midAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const isLeftHalf = screenAngle > Math.PI * 0.5 && screenAngle < Math.PI * 1.5;
+
+      ctx.save();
+      ctx.rotate(midAngle);
+      ctx.font = "800 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = 'rgba(15, 2, 6, 0.75)';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+
+      const text = String(sec.title || 'ПРИЗ').toUpperCase();
+      if (isLeftHalf) {
+        ctx.rotate(Math.PI);
+        ctx.textAlign = 'left';
+        wrapRadialText(ctx, text, -(radius - 22), 0, 165, 20);
+      } else {
+        ctx.textAlign = 'right';
+        wrapRadialText(ctx, text, radius - 22, 0, 165, 20);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function wrapRadialText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let lines = [], currentLine = words[0] || '';
+    for (let i = 1; i < words.length; i++) {
+      const testLine = currentLine + ' ' + words[i];
+      if (ctx.measureText(testLine).width < maxWidth) currentLine = testLine;
+      else { lines.push(currentLine); currentLine = words[i]; }
+    }
+    lines.push(currentLine);
+    if (lines.length > 2) lines = [lines[0], lines.slice(1).join(' ')];
+
+    let startY = y - ((lines.length - 1) * lineHeight) / 2 + 6;
+    lines.forEach(line => {
+      ctx.strokeText(line, x, startY);
+      ctx.fillText(line, x, startY);
+      startY += lineHeight;
+    });
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTickSound() {
+    ensureAudio();
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.035);
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.04);
+  }
+
+  function playWinFanfare() {
+    ensureAudio();
+    if (!audioCtx) return;
+    [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      const startT = audioCtx.currentTime + [0, 0.11, 0.22, 0.34, 0.50, 0.64][idx];
+      const dur = [0.1, 0.1, 0.1, 0.15, 0.12, 0.45][idx];
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startT);
+      gain.gain.setValueAtTime(0.26, startT);
+      gain.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(startT); osc.stop(startT + dur + 0.02);
+    });
+  }
+
+  function pickWeightedSectorIndex() {
+    const sectors = rouletteConfig.sectors;
+    const totalWeight = sectors.reduce((acc, s) => acc + Math.max(0, Number(s.weight) || 0), 0);
+    if (totalWeight <= 0) return Math.floor(Math.random() * sectors.length);
+    let rnd = Math.random() * totalWeight;
+    for (let i = 0; i < sectors.length; i++) {
+      const w = Math.max(0, Number(sectors[i].weight) || 0);
+      if (rnd < w) return i;
+      rnd -= w;
+    }
+    return 0;
+  }
+
+  function spinWheel() {
+    if (isSpinning || activeVisitWonPrize) return;
+    ensureAudio();
+    isSpinning = true;
+    document.getElementById('spinBtn').disabled = true;
+
+    const sectors = rouletteConfig.sectors;
+    const n = sectors.length, arc = (Math.PI * 2) / n;
+    const winIndex = pickWeightedSectorIndex();
+    const safeOffset = 0.22 + Math.random() * 0.56;
+    const normalizedTarget = (((Math.PI * 1.5 - (winIndex + safeOffset) * arc) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const currentMod = ((currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    let delta = normalizedTarget - currentMod;
+    if (delta < 0) delta += Math.PI * 2;
+
+    const totalDelta = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2 + delta;
+    const startRotation = currentRotation, duration = 4500, startTime = performance.now();
+    const pointerEl = document.getElementById('wheelPointer');
+
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3.8);
+      currentRotation = startRotation + totalDelta * eased;
+      drawWheel();
+
+      const pointerRel = ((Math.PI * 1.5 - currentRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const curSec = Math.floor(pointerRel / arc);
+      if (curSec !== lastTickSector) {
+        lastTickSector = curSec;
+        playTickSound();
+        pointerEl.style.transform = 'translateX(-50%) rotate(-18deg)';
+        setTimeout(() => { pointerEl.style.transform = 'translateX(-50%) rotate(0deg)'; }, 65);
+      }
+
+      if (progress < 1) requestAnimationFrame(animate);
+      else {
+        isSpinning = false;
+        onInlineRouletteWin(winIndex);
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  function onInlineRouletteWin(winIndex) {
+    playWinFanfare();
+    fireConfetti();
+    const won = rouletteConfig.sectors[winIndex];
+    activeVisitWonPrize = won;
+    document.getElementById('inlinePrizeTitle').textContent = won.title;
+    document.getElementById('inlinePrizeCond').textContent = won.condition || '';
+    const hintEl = document.getElementById('inlinePrizeHint');
+    hintEl.textContent = 'Сохраняю подарок...';
+    document.getElementById('inlineWheelWrap').style.display = 'none';
+    document.getElementById('inlinePrizeBanner').style.display = 'block';
+
+    // Мгновенно сохраняем конкретный приз на сервер — даже если мастер сразу закроет приложение!
+    if (activeItem && activeItem.rowNumber >= 1) {
+      const sn = activeItem.sheetName || document.getElementById('sheetSelect').value;
+      const rn = activeItem.rowNumber;
+      const itemRef = activeItem;
+      itemRef.roulettePrize = { title: won.title, condition: won.condition || '', applied: false, appliedInfo: '' };
+
+      enqueueBgSync(
+        (done, fail) => {
+          google.script.run
+            .withSuccessHandler(res => {
+              if (res && res.ok) {
+                itemRef.roulettePrize = {
+                  title: res.prizeTitle || won.title,
+                  condition: res.prizeCondition || won.condition || '',
+                  applied: !!res.appliedImmediately,
+                  appliedInfo: res.appliedInfo || ''
+                };
+                if (activeItem === itemRef) {
+                  hintEl.textContent = res.appliedImmediately
+                    ? ('✓ Прикреплено к визиту в январе: ' + (res.appliedInfo || 'январь'))
+                    : '✓ Подарок сохранён — прикрепится автоматически при записи на январь';
+                }
+              }
+              done();
+            })
+            .withFailureHandler(fail)
+            .recordRouletteSpinInstant(sn, rn, won.title, won.condition || '');
+        },
+        () => loadFeed(true)
+      );
+    }
+  }
+
+  function fireConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+    const colors = ['#fbe69b', '#d4af37', '#ff4757', '#ffffff'];
+    const pieces = Array.from({ length: 80 }, () => ({ x: w / 2, y: h / 2, vx: (Math.random() - 0.5) * 15, vy: -Math.random() * 14 - 4, s: 6 + Math.random() * 5, c: colors[Math.floor(Math.random() * 4)] }));
+    let frame = 0;
+    function render() {
+      frame++; ctx.clearRect(0, 0, w, h);
+      pieces.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.38; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+      if (frame < 110) requestAnimationFrame(render); else ctx.clearRect(0, 0, w, h);
+    }
+    render();
+  }
+
+  window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
