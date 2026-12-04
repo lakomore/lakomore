@@ -942,6 +942,767 @@
     display: inline-block;
     animation: btnSpin 0.7s linear infinite;
   }
+
+  /* === ВЕРСИЯ 8.1: СТУДИЯ, ПОИСК, СТАТУСЫ, МЕССЕНДЖЕРЫ, ШАБЛОНЫ, ТОСТ === */
+  .studio-view { display: none; }
+
+  .studio-search-wrap { position: relative; margin-bottom: 10px; }
+  .studio-search-input {
+    width: 100%;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    padding: 10px 36px 10px 13px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .studio-search-input:focus { border-color: var(--ios-blue); }
+  .studio-search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--ios-elevated);
+    border: none;
+    color: var(--ios-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .studio-search-results {
+    background: var(--ios-card);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    display: none;
+  }
+  .search-sec-hdr {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ios-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 9px 13px 5px;
+    background: rgba(255,255,255,0.03);
+  }
+  .search-res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-top: 1px solid var(--ios-separator);
+    cursor: pointer;
+  }
+  .search-res-row:active { background: var(--ios-elevated); }
+  .search-res-main { min-width: 0; flex: 1; }
+  .search-res-title { font-size: 14.5px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-res-sub { font-size: 12px; color: var(--ios-muted); margin-top: 2px; }
+  .search-res-tag { font-size: 11.5px; font-weight: 600; color: var(--ios-blue); white-space: nowrap; }
+
+  .studio-quick-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .studio-quick-pill {
+    flex: 1;
+    min-width: 0;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .studio-quick-pill:active { transform: scale(0.96); }
+  .studio-quick-pill.active {
+    background: rgba(10, 132, 255, 0.22);
+    border-color: var(--ios-blue);
+    color: #fff;
+  }
+
+  .studio-cal-card {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 16px;
+    padding: 11px;
+    margin-bottom: 14px;
+  }
+  .studio-day-cell {
+    aspect-ratio: 1;
+    border-radius: 9px;
+    background: var(--ios-elevated);
+    border: 1px solid transparent;
+    color: var(--ios-text);
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .studio-day-cell:active { transform: scale(0.92); }
+  .studio-day-cell.is-today { border-color: rgba(10, 132, 255, 0.65); }
+  .studio-day-cell.active-date { background: var(--ios-blue) !important; color: #fff !important; font-weight: 700; }
+  .studio-day-cell.all-off { background: rgba(255, 69, 58, 0.12); color: #ff8e88; }
+  .studio-m-dots {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    bottom: 4px;
+  }
+  .studio-m-dot { width: 4.5px; height: 4.5px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+  .studio-m-dot.free { background: rgba(255,255,255,0.22); }
+  .studio-m-dot.work { background: var(--ios-green); }
+  .studio-m-dot.busy { background: var(--ios-orange); }
+  .studio-m-dot.off { background: rgba(255, 69, 58, 0.55); }
+  .studio-day-cell.active-date .studio-m-dot { opacity: 0.9; border: 0.5px solid rgba(0,0,0,0.25); }
+
+  .studio-cal-legend {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ios-muted);
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .studio-day-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3px 10px;
+  }
+  .studio-master-card {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .studio-master-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .studio-master-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .studio-count-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ios-muted);
+    background: var(--ios-elevated);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .studio-count-pill.off { background: rgba(255, 69, 58, 0.16); color: #ff6961; }
+  .studio-add-btn {
+    background: rgba(10, 132, 255, 0.16);
+    border: 1px solid rgba(10, 132, 255, 0.35);
+    color: var(--ios-blue);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .studio-add-btn:active { background: var(--ios-blue); color: #fff; }
+  .studio-empty-row {
+    padding: 13px 15px;
+    font-size: 13px;
+    color: var(--ios-muted);
+  }
+  .studio-gap-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 5px 14px;
+    background: rgba(10, 132, 255, 0.05);
+    border-bottom: 1px solid var(--ios-separator);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64b5ff;
+    letter-spacing: 0.1px;
+  }
+
+  /* Бейджи статуса подтверждения и статуса оплаты (без сумм для админа) */
+  .st-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .st-badge.confirmed { background: rgba(48, 209, 88, 0.2); color: var(--ios-green); }
+  .st-badge.no_answer { background: rgba(255, 159, 10, 0.22); color: var(--ios-orange); }
+
+  .pay-flag-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .pay-flag-pill.paid { background: rgba(48, 209, 88, 0.14); color: var(--ios-green); }
+  .pay-flag-pill.unpaid { background: rgba(255, 159, 10, 0.16); color: var(--ios-orange); }
+
+  .admin-pay-status-bar {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .admin-pay-status-bar.paid { background: rgba(48, 209, 88, 0.12); color: var(--ios-green); }
+  .admin-pay-status-bar.unpaid { background: rgba(255, 159, 10, 0.14); color: var(--ios-orange); }
+
+  /* Блок статусов, контакта и быстрых мессенджеров в карточке визита и потеряшках */
+  .admin-tools-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--ios-separator);
+    border-radius: 14px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .status-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .status-pill-btn {
+    border: 1px solid var(--ios-separator);
+    background: var(--ios-elevated);
+    color: var(--ios-muted);
+    padding: 9px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .status-pill-btn:active { transform: scale(0.97); }
+  .status-pill-btn.active-confirmed {
+    background: rgba(48, 209, 88, 0.22);
+    border-color: var(--ios-green);
+    color: var(--ios-green);
+  }
+  .status-pill-btn.active-no_answer {
+    background: rgba(255, 159, 10, 0.22);
+    border-color: var(--ios-orange);
+    color: var(--ios-orange);
+  }
+
+  .contact-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ios-muted);
+    margin-bottom: 8px;
+  }
+  .contact-info-val {
+    color: #fff;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .msg-channels-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .msg-ch-btn {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--ios-elevated);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .msg-ch-btn:active { transform: scale(0.95); opacity: 0.8; }
+  .msg-ch-btn.primary { border-color: var(--ios-blue); background: rgba(10, 132, 255, 0.24); }
+  .msg-ch-btn.tg { color: #54c5ff; }
+  .msg-ch-btn.wa { color: #58e382; }
+  .msg-ch-btn.vk { color: #69a9ff; }
+  .msg-ch-btn.max { color: #c78aff; }
+  .msg-ch-btn.tel { color: #ffd080; }
+  .msg-ch-btn.copy { color: var(--ios-text); }
+
+  .admin-manage-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .admin-manage-btn {
+    border: 1px solid var(--ios-separator);
+    background: var(--ios-elevated);
+    color: var(--ios-text);
+    padding: 10px 6px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .admin-manage-btn:active { transform: scale(0.97); opacity: 0.85; }
+  .admin-manage-btn.move { color: var(--ios-blue); border-color: rgba(10, 132, 255, 0.32); background: rgba(10, 132, 255, 0.12); }
+  .admin-manage-btn.del { color: #ff6961; border-color: rgba(255, 69, 58, 0.3); background: rgba(255, 69, 58, 0.12); }
+
+  /* Модалка шаблонов сообщений */
+  .tpl-textarea {
+    width: 100%;
+    min-height: 82px;
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    line-height: 1.4;
+    outline: none;
+    resize: vertical;
+  }
+  .tpl-textarea:focus { border-color: var(--ios-blue); }
+  .tpl-tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; margin-bottom: 6px; }
+  .tpl-tag-chip {
+    background: rgba(10, 132, 255, 0.16);
+    border: 1px solid rgba(10, 132, 255, 0.35);
+    color: #7cc0ff;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tpl-tag-chip:active { background: var(--ios-blue); color: #fff; }
+  .tpl-preview-box {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--ios-muted);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  /* Всплывающее уведомление (тост) */
+  .toast-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(44, 44, 46, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90vw;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+  .toast-bar.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* === ВЕРСИЯ 8.2: КОМПАКТНАЯ ШАПКА, СВОРАЧИВАЕМЫЕ ВЫПЛАТЫ И КАЛЕНДАРЬ МАСТЕРА СО СВАЙПОМ === */
+  .top-nav { gap: 8px; margin-bottom: 10px; }
+
+  /* Компактная строка переключения мастеров + быстрая запись (для Лиды/Админа вместо огромного select + bar) */
+  .master-pills-bar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .master-pills-group {
+    flex: 1;
+    display: flex;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
+    min-width: 0;
+  }
+  .master-pill-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .master-pill-btn.active {
+    background: #3A3A3C;
+    color: #fff;
+  }
+  .master-quick-add-btn {
+    background: var(--ios-blue);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .master-quick-add-btn:active { transform: scale(0.95); opacity: 0.85; }
+
+  /* Сворачиваемая карточка выплат/кассы (по умолчанию — 1 компактная строка 40px) */
+  .payout-card {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+  .payout-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .payout-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .payout-summary-month {
+    font-size: 12.5px;
+    color: var(--ios-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .payout-summary-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .payout-summary-val {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ios-green);
+    font-variant-numeric: tabular-nums;
+  }
+  .payout-summary-val.negative { color: var(--ios-orange); }
+  .payout-chevron {
+    font-size: 12px;
+    color: var(--ios-muted);
+    transition: transform 0.18s ease;
+  }
+  .payout-card.expanded .payout-chevron { transform: rotate(180deg); }
+  .payout-details-wrap {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ios-separator);
+  }
+  .payout-card.expanded .payout-details-wrap { display: block; }
+
+  /* Компактный свайпаемый календарь мастера (Месяц / Неделя) */
+  .mcal-card {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 15px;
+    padding: 10px;
+    margin-bottom: 10px;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .mcal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .mcal-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mcal-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 112px;
+    text-align: center;
+  }
+  .mcal-right-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .mcal-mini-btn {
+    background: var(--ios-elevated);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-muted);
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mcal-mini-btn.today-jump { color: var(--ios-blue); border-color: rgba(10, 132, 255, 0.35); background: rgba(10, 132, 255, 0.12); }
+  .mcal-mini-btn:active { opacity: 0.75; transform: scale(0.95); }
+
+  .mcal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .mcal-cell {
+    height: 41px;
+    border-radius: 9px;
+    background: var(--ios-elevated);
+    border: 1.5px solid transparent;
+    color: var(--ios-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .mcal-card.week-mode .mcal-cell { height: 48px; }
+  .mcal-cell:active { transform: scale(0.92); }
+  .mcal-cell.is-past { opacity: 0.68; }
+  .mcal-cell.is-dayoff {
+    background: rgba(48, 209, 88, 0.15);
+    color: #7ee898;
+  }
+  .mcal-cell.is-today {
+    border-color: var(--ios-blue);
+  }
+  .mcal-cell.is-selected {
+    background: var(--ios-blue) !important;
+    border-color: var(--ios-blue) !important;
+    color: #fff !important;
+    opacity: 1 !important;
+  }
+  .mcal-num {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .mcal-cell.is-selected .mcal-num { font-weight: 700; }
+  .mcal-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1;
+    min-height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .mcal-cnt { color: #64b5ff; }
+  .mcal-cnt.busy { color: var(--ios-orange); }
+  .mcal-off-txt { color: var(--ios-green); font-size: 8.5px; font-weight: 700; letter-spacing: -0.2px; }
+  .mcal-cell.is-selected .mcal-cnt,
+  .mcal-cell.is-selected .mcal-cnt.busy,
+  .mcal-cell.is-selected .mcal-off-txt { color: rgba(255, 255, 255, 0.92); }
+  .mcal-tr-dot {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    background: var(--ios-purple);
+  }
+  .mcal-cell.is-selected .mcal-tr-dot { background: #f2d6ff; }
+
+  .mcal-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    color: var(--ios-muted);
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+
+  /* Переключатель режима списка под календарём (Выбранный день | Вся лента) */
+  .sched-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .sched-mode-pills {
+    flex: 1;
+    display: flex;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .sched-mode-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sched-mode-btn.active {
+    background: #3A3A3C;
+    color: #fff;
+  }
+
+  /* Заголовок выбранного дня со стрелками ◀ ▶ и прогрессом дня */
+  .focus-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px 8px;
+  }
+  .focus-day-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .focus-day-nav {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-text);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .focus-day-nav:active { background: var(--ios-elevated); transform: scale(0.93); }
+  .focus-day-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .focus-day-meta {
+    font-size: 12px;
+    color: var(--ios-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Подсветка следующего (текущего) клиента на сегодня */
+  .ios-slot-row.next-client-row {
+    border-left: 3px solid var(--ios-blue);
+    background: rgba(10, 132, 255, 0.07);
+  }
+  .next-client-tag {
+    display: inline-block;
+    background: rgba(10, 132, 255, 0.22);
+    color: #64b5ff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .focus-empty-card {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 14px;
+    padding: 20px 14px;
+    text-align: center;
+    color: var(--ios-muted);
+    font-size: 13.5px;
+  }
+  .focus-empty-card.is-off {
+    background: rgba(48, 209, 88, 0.08);
+    border-color: rgba(48, 209, 88, 0.25);
+    color: #7ee898;
+  }
+
 </style>
 </head>
 <body>
@@ -987,56 +1748,137 @@
   <div class="top-nav">
     <div class="nav-bar-row">
       <div class="app-title">Лакоморье <span id="subHeaderTitle"></span></div>
-      <div style="display:flex; gap:6px; align-items:center;">
-        <div style="display:flex; gap:6px;" id="scheduleTopBtns">
-          <button class="ios-btn-small" id="btnAdminRouletteCfgTop" style="display:none; color:var(--gold-light);" onclick="openRouletteSettingsModal()">Рулетка</button>
-          <button class="ios-btn-small" id="togglePastBtn" onclick="togglePastDays()">Архив</button>
-          <button class="ios-btn-small" id="btnRefreshFeed" onclick="loadFeed()"><span class="refresh-ico">↻</span></button>
-        </div>
-        <button class="ios-btn-small" id="btnPwaLogout" style="color:var(--ios-muted); padding:7px 9px;" onclick="logoutPwa()" title="Выйти и сменить PIN">Выйти</button>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button class="ios-btn-small" id="btnAdminRouletteCfgTop" style="display:none; color:var(--gold-light); padding:6px 8px; font-size:12px;" onclick="openRouletteSettingsModal()">Рулетка</button>
+        <button class="ios-btn-small" id="btnTemplatesTop" style="display:none; color:var(--ios-text); padding:6px 8px; font-size:12px;" onclick="openTemplatesModal()">Шаблоны</button>
+        <button class="ios-btn-small" id="btnRefreshFeed" style="padding:6px 9px;" onclick="refreshActiveView()"><span class="refresh-ico">↻</span></button>
+        <button class="ios-btn-small" id="btnPwaLogout" style="color:var(--ios-muted); padding:6px 8px; font-size:12px;" onclick="logoutPwa()" title="Выйти и сменить PIN">Выйти</button>
       </div>
     </div>
 
     <div class="segmented-control">
+      <button class="seg-btn" id="tabBtnStudio" style="display:none;" onclick="switchMainView('studio')">Студия</button>
       <button class="seg-btn active" id="tabBtnSchedule" onclick="switchMainView('schedule')">Расписание</button>
-      <button class="seg-btn" id="tabBtnDaysOff" onclick="switchMainView('daysoff')">Выходные</button>
       <button class="seg-btn" id="tabBtnPoteryashki" style="display:none;" onclick="switchMainView('poteryashki')">Потеряшки<span id="potTabBadge" class="tab-badge" style="display:none;"></span></button>
+      <button class="seg-btn" id="tabBtnDaysOff" onclick="switchMainView('daysoff')">Выходные</button>
     </div>
   </div>
 
-  <!-- Селектор мастера (показывается ТОЛЬКО Админу/Лиде на вкладке Расписание — только 3 действующих мастера!) -->
-  <div id="sheetSelectWrap" style="margin-bottom:12px;">
-    <select id="sheetSelect" class="ios-select" onchange="onMasterSheetChange()"></select>
+  <!-- Компактная строка мастеров + быстрая запись (для Лиды/Админа на вкладке Расписание) -->
+  <div id="sheetSelectWrap" class="master-pills-bar">
+    <select id="sheetSelect" style="display:none;" onchange="onMasterSheetChange()"></select>
+    <div id="masterPillsGroup" class="master-pills-group"></div>
+    <button type="button" class="master-quick-add-btn" id="btnOpenNewBooking" style="display:none;" onclick="openNewBookingModal()">＋ Запись</button>
   </div>
 
-  <!-- ЭКРАН 1: РАСПИСАНИЕ -->
+  <!-- ЭКРАН 0: ОПЕРАТИВНЫЙ ЭКРАН «СТУДИЯ» (ДЛЯ АДМИНА ЖЕНИ И ЛИДЫ — ВСЕ 3 МАСТЕРА НА ОДНОМ ЭКРАНЕ) -->
+  <div id="studioView" class="studio-view">
+    <div class="studio-search-wrap">
+      <input type="text" class="studio-search-input" id="studioSearchInput" placeholder="Поиск клиента (имя или телефон)..." autocomplete="off" oninput="onStudioSearchInput()">
+      <button type="button" class="studio-search-clear" id="studioSearchClearBtn" onclick="clearStudioSearch()">✕</button>
+    </div>
+    <div id="studioSearchResults" class="studio-search-results"></div>
+
+    <div class="studio-quick-bar">
+      <button type="button" class="studio-quick-pill" id="btnStudioToday" onclick="jumpStudioToToday()">Сегодня</button>
+      <button type="button" class="studio-quick-pill" id="btnStudioTomorrow" onclick="jumpStudioToTomorrow()">Завтра</button>
+      <button type="button" class="studio-quick-pill" id="btnStudioToFeed" style="display:none; flex:0.65; color:var(--ios-blue);" onclick="switchMainView('schedule')">Лента</button>
+    </div>
+
+    <div class="studio-cal-card" id="studioCalCard">
+      <div class="picker-cal-header">
+        <button type="button" class="picker-nav-btn" onclick="shiftStudioCalMonth(-1)">◀</button>
+        <span class="picker-cal-title" id="studioCalTitle">Декабрь 2026</span>
+        <button type="button" class="picker-nav-btn" onclick="shiftStudioCalMonth(1)">▶</button>
+      </div>
+      <div class="cal-weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="cal-grid" id="studioCalGrid"></div>
+      <div class="studio-cal-legend">
+        <span><span class="legend-dot" style="background:var(--ios-green);"></span>1–3 записи</span>
+        <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+ плотно</span>
+        <span><span class="legend-dot" style="background:rgba(255,69,58,0.65);"></span>Вых</span>
+      </div>
+    </div>
+
+    <div id="studioStatusMsg" style="text-align:center; padding:24px; color:var(--ios-muted); font-size:14px; display:none;">Загрузка...</div>
+    <div id="studioDayContainer"></div>
+  </div>
+
+  <!-- ЭКРАН 1: РАСПИСАНИЕ (КОМПАКТНЫЙ СВОРАЧИВАЕМЫЙ БАЛАНС + СВАЙПАЕМЫЙ КАЛЕНДАРЬ + ДЕНЬ / ЛЕНТА) -->
   <div id="scheduleView">
-    <div class="payout-card">
-      <div class="payout-header">
-        <span class="payout-title" id="payoutCardTitle">Выплаты</span>
-        <select id="salaryMonthSelect" class="payout-month-select" onchange="renderSalaryStats()"></select>
-      </div>
-      <div class="payout-grid">
-        <div class="payout-cell">
-          <div class="payout-period" id="salLabel1">1–15</div>
-          <div class="payout-val" id="salPay1">0 ₽</div>
-          <div class="payout-sub" id="salSub1"></div>
+    <div class="payout-card" id="payoutCardWrap">
+      <div class="payout-summary-bar" onclick="togglePayoutCard()">
+        <div class="payout-summary-left">
+          <span class="payout-title" id="payoutCardTitle">К выплате</span>
+          <span class="payout-summary-month" id="payoutSummaryMonth">· Декабрь</span>
+          <span id="payoutSummaryMkPill" class="mk-mini-pill" style="display:none;">МК</span>
         </div>
-        <div class="payout-cell">
-          <div class="payout-period" id="salLabel2">16–30</div>
-          <div class="payout-val" id="salPay2">0 ₽</div>
-          <div class="payout-sub" id="salSub2"></div>
-        </div>
-        <div class="payout-cell highlight">
-          <div class="payout-period">За месяц</div>
-          <div class="payout-val" id="salPayTotal">0 ₽</div>
-          <div class="payout-sub" id="salSubTotal"></div>
+        <div class="payout-summary-right">
+          <span class="payout-summary-val" id="payoutSummaryVal">0 ₽</span>
+          <span class="payout-chevron">▾</span>
         </div>
       </div>
-      <div id="payoutMkNote" class="payout-mk-note"></div>
+      <div class="payout-details-wrap">
+        <div class="payout-header" style="margin-bottom:8px;">
+          <span style="font-size:12px; color:var(--ios-muted); font-weight:600;">Период</span>
+          <select id="salaryMonthSelect" class="payout-month-select" onclick="event.stopPropagation()" onchange="renderSalaryStats()"></select>
+        </div>
+        <div class="payout-grid">
+          <div class="payout-cell">
+            <div class="payout-period" id="salLabel1">1–15</div>
+            <div class="payout-val" id="salPay1">0 ₽</div>
+            <div class="payout-sub" id="salSub1"></div>
+          </div>
+          <div class="payout-cell">
+            <div class="payout-period" id="salLabel2">16–30</div>
+            <div class="payout-val" id="salPay2">0 ₽</div>
+            <div class="payout-sub" id="salSub2"></div>
+          </div>
+          <div class="payout-cell highlight">
+            <div class="payout-period">За месяц</div>
+            <div class="payout-val" id="salPayTotal">0 ₽</div>
+            <div class="payout-sub" id="salSubTotal"></div>
+          </div>
+        </div>
+        <div id="payoutMkNote" class="payout-mk-note"></div>
+      </div>
     </div>
 
-    <button class="ios-primary-bar" id="btnOpenNewBooking" style="display:none;" onclick="openNewBookingModal()">＋ Записать клиента</button>
+    <!-- Свайпаемый интерактивный календарь мастера (Месяц / Неделя) -->
+    <div class="mcal-card" id="masterCalCard">
+      <div class="mcal-top">
+        <div class="mcal-nav-group">
+          <button type="button" class="picker-nav-btn" onclick="shiftMasterCal(-1)">◀</button>
+          <span class="mcal-title" id="masterCalTitle">Декабрь 2026</span>
+          <button type="button" class="picker-nav-btn" onclick="shiftMasterCal(1)">▶</button>
+        </div>
+        <div class="mcal-right-tools">
+          <button type="button" class="mcal-mini-btn today-jump" id="btnMasterCalToday" style="display:none;" onclick="jumpMasterCalToday()">Сегодня</button>
+          <button type="button" class="mcal-mini-btn" id="btnMasterCalMode" onclick="toggleMasterCalMode()">Неделя</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="mcal-grid" id="masterCalGrid"></div>
+      <div class="mcal-legend" id="masterCalLegend">
+        <span><span class="legend-dot" style="background:#64b5ff;"></span>1–3</span>
+        <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+</span>
+        <span><span class="legend-dot" style="background:var(--ios-green);"></span>Вых</span>
+        <span id="masterCalLegendTr" style="display:none;"><span class="legend-dot" style="background:var(--ios-purple);"></span>Трен.</span>
+      </div>
+    </div>
+
+    <!-- Переключатель: Выбранный день | Вся лента + Архив (только в режиме ленты) -->
+    <div class="sched-mode-bar" id="schedModeBar">
+      <div class="sched-mode-pills">
+        <button type="button" class="sched-mode-btn active" id="btnSchedModeDay" onclick="setScheduleListMode('day')">Выбранный день</button>
+        <button type="button" class="sched-mode-btn" id="btnSchedModeFeed" onclick="setScheduleListMode('feed')">Вся лента</button>
+      </div>
+      <button type="button" class="ios-btn-small" id="togglePastBtn" style="display:none; padding:6px 10px; font-size:12px;" onclick="togglePastDays()">Архив</button>
+    </div>
 
     <div id="statusMsg" style="text-align:center; padding:28px; color:var(--ios-muted); font-size:14px;">Загрузка...</div>
     <div id="feedContainer"></div>
@@ -1145,9 +1987,33 @@
 <!-- ОКНО 1: ЕДИНАЯ КАРТОЧКА СЕАНСА (СУММА + МК + ВСТРОЕННАЯ РУЛЕТКА В ДЕКАБРЕ + ОДНА СЛЕДУЮЩАЯ ЗАПИСЬ) -->
 <div class="backdrop" id="visitModal">
   <div class="ios-modal">
-    <h3 id="modalClientTitle">Клиент</h3>
+    <h3 id="modalClientTitle" style="margin-bottom:4px;">Клиент</h3>
+    <div id="modalMasterSub" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:12px;"></div>
 
-    <!-- ШАГ 1: ОПЛАТА -->
+    <!-- ДЛЯ АДМИНА ЖЕНИ (БЕЗ СУММ): ТОЛЬКО ФАКТ ВНЕСЕНИЯ ОПЛАТЫ МАСТЕРОМ -->
+    <div id="adminPayStatusBar" class="admin-pay-status-bar"></div>
+
+    <!-- БЛОК АДМИНА/РУКОВОДИТЕЛЯ: СТАТУС ПОДТВЕРЖДЕНИЯ + УМНЫЕ МЕССЕНДЖЕРЫ -->
+    <div id="adminVisitToolsBlock" class="admin-tools-card" style="display:none;">
+      <div class="status-toggle-grid">
+        <button type="button" class="status-pill-btn" id="btnStatusConfirmed" onclick="toggleVisitStatusAction('confirmed')">✓ Подтвердила</button>
+        <button type="button" class="status-pill-btn" id="btnStatusNoAnswer" onclick="toggleVisitStatusAction('no_answer')">⏳ Не отвечает</button>
+      </div>
+      <div class="contact-info-line">
+        <span id="visitContactDisplay" class="contact-info-val">Контакт не указан</span>
+        <button type="button" class="ios-btn-small" style="padding:3px 8px; font-size:11.5px; color:var(--ios-muted);" onclick="openTemplatesModal()">Шаблон</button>
+      </div>
+      <div id="visitMessengerRow" class="msg-channels-row"></div>
+    </div>
+
+    <!-- КНОПКИ УПРАВЛЕНИЯ ЗАПИСЬЮ (ПЕРЕНОС / ИЗМЕНИТЬ / УДАЛИТЬ) -->
+    <div id="adminManageRow" class="admin-manage-row" style="display:none;">
+      <button type="button" class="admin-manage-btn move" id="btnOpenReschedule" onclick="openRescheduleModal()">Перенести</button>
+      <button type="button" class="admin-manage-btn" id="btnOpenEditVisit" onclick="openEditVisitModal()">Изменить</button>
+      <button type="button" class="admin-manage-btn del" id="btnDeleteVisit" onclick="deleteActiveBookingAction()">Удалить</button>
+    </div>
+
+    <!-- ШАГ 1: ОПЛАТА (ТОЛЬКО ДЛЯ МАСТЕРОВ И РУКОВОДИТЕЛЯ ЛИДЫ) -->
     <div id="sumInputBlock">
       <div class="field">
         <label id="paidSumLabel">Сумма оплаты (₽)</label>
@@ -1217,7 +2083,7 @@
     </div>
 
     <!-- ШАГ 3: ОДНА ЕДИНАЯ «СЛЕДУЮЩАЯ ЗАПИСЬ» -->
-    <div class="rebook-section">
+    <div class="rebook-section" id="rebookSectionWrap">
       <div class="rebook-heading">Следующая запись</div>
       <div id="rebookCalendarWidget"></div>
       <input type="hidden" id="rebookDateInput">
@@ -1237,10 +2103,6 @@
       </div>
       <button class="ios-btn ios-btn-blue" id="btnRebook" onclick="rebookSameClientAction()">Записать</button>
       <button class="ios-btn ios-btn-ghost" id="btnBookLater" style="margin-bottom:8px; color:var(--ios-orange);" onclick="markActiveClientBookLaterAction()">Запишется позже</button>
-    </div>
-
-    <div id="adminDeleteVisitWrap" style="display:none; border-top:1px solid var(--ios-separator); padding-top:10px; margin-top:4px; margin-bottom:2px;">
-      <button type="button" class="ios-btn ios-btn-danger-soft" id="btnDeleteVisit" onclick="deleteActiveBookingAction()">Удалить запись</button>
     </div>
 
     <button class="ios-btn ios-btn-ghost" onclick="closeVisitModalAction()">Закрыть</button>
@@ -1320,6 +2182,106 @@
   </div>
 </div>
 
+
+<!-- ОКНО 5: ПЕРЕНОС ЗАПИСИ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="rescheduleModal">
+  <div class="ios-modal">
+    <h3 id="rescheduleModalTitle">Перенести запись</h3>
+    <div id="rescheduleFromInfo" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:10px;"></div>
+
+    <div class="field">
+      <label>Мастер</label>
+      <select class="ios-select" id="rescheduleMasterSelect" onchange="onRescheduleMasterChange()"></select>
+    </div>
+
+    <div id="rescheduleCalendarWidget"></div>
+    <input type="hidden" id="rescheduleDateInput">
+
+    <div class="field">
+      <label>Новое время</label>
+      <div class="time-split">
+        <select class="ios-select" id="rescheduleHourSelect" onchange="refreshAvailableMinutes('reschedule')"></select>
+        <span style="font-weight:700; color:var(--ios-muted);">:</span>
+        <select class="ios-select" id="rescheduleMinSelect"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Комментарий / услуга</label>
+      <input type="text" class="ios-input" id="rescheduleCommentInput" placeholder="М, Мип, ПСО, Фрэнч..." oninput="syncServiceCodeChips('rescheduleCommentInput')">
+      <div class="code-chips-row" data-target="rescheduleCommentInput"></div>
+    </div>
+
+    <button type="button" class="ios-btn ios-btn-blue" id="btnConfirmReschedule" onclick="submitRescheduleAction()">Перенести запись</button>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('rescheduleModal')">Отмена</button>
+  </div>
+</div>
+
+<!-- ОКНО 6: БЫСТРАЯ ПРАВКА ЗАПИСИ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="editVisitModal">
+  <div class="ios-modal">
+    <h3 id="editVisitModalTitle">Изменить запись</h3>
+
+    <div class="field">
+      <label>Клиент</label>
+      <input type="text" class="ios-input" id="editVisitClientInput" placeholder="Имя клиента">
+    </div>
+
+    <div class="field">
+      <label>Контакт (телефон, @ник или ссылка VK / TG / MAX)</label>
+      <input type="text" class="ios-input" id="editVisitContactInput" placeholder="+7 999 000-00-00 или vk.com/...">
+    </div>
+
+    <div class="field">
+      <label>Комментарий / услуга</label>
+      <input type="text" class="ios-input" id="editVisitCommentInput" placeholder="М, Мип, ПСО, Фрэнч..." oninput="syncServiceCodeChips('editVisitCommentInput')">
+      <div class="code-chips-row" data-target="editVisitCommentInput"></div>
+    </div>
+
+    <button type="button" class="ios-btn ios-btn-green" id="btnSaveVisitEdit" onclick="submitEditVisitAction()">Сохранить</button>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('editVisitModal')">Отмена</button>
+  </div>
+</div>
+
+<!-- ОКНО 7: НАСТРОЙКА ШАБЛОНОВ СООБЩЕНИЙ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="templatesModal">
+  <div class="ios-modal" style="max-width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0;">Шаблоны сообщений</h3>
+      <button type="button" class="ios-btn-small" onclick="closeModal('templatesModal')">✕</button>
+    </div>
+
+    <div class="field">
+      <label>Напоминание о записи</label>
+      <textarea class="tpl-textarea" id="tplReminderInput" oninput="updateTemplatePreviews()"></textarea>
+      <div class="tpl-tags-row">
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReminderInput', '{имя}')">{имя}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReminderInput', '{дата}')">{дата}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReminderInput', '{время}')">{время}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReminderInput', '{мастер}')">{мастер}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReminderInput', '{услуга}')">{услуга}</span>
+      </div>
+      <div class="tpl-preview-box" id="tplReminderPreview"></div>
+    </div>
+
+    <div class="field">
+      <label>Сообщение потеряшке</label>
+      <textarea class="tpl-textarea" id="tplPoteryashkaInput" oninput="updateTemplatePreviews()"></textarea>
+      <div class="tpl-tags-row">
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{имя}')">{имя}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{мастер}')">{мастер}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{подарок}')">{подарок}</span>
+      </div>
+      <div class="tpl-preview-box" id="tplPoteryashkaPreview"></div>
+    </div>
+
+    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:var(--ios-orange);" onclick="resetDefaultTemplatesInModal()">Сбросить на стандартные</button>
+    <button type="button" class="ios-btn ios-btn-green" id="btnSaveTemplates" onclick="saveMessageTemplatesAction()">Сохранить шаблоны</button>
+  </div>
+</div>
+
+<div id="toastBar" class="toast-bar"></div>
+
 <script>
   const PWA_API_URL = "https://script.google.com/macros/s/AKfycbx_8Al1PIuxkypbpS0fqNFI9eb_OeglIEZn7WE7pLypNUHNpzTzm1dbwH884ZP9Mm23/exec";
   const PIN_STORAGE_KEY = "LAKOMORYE_PIN_V8";
@@ -1327,7 +2289,32 @@
   let currentPwaPin = "";
   let LOCKED_MASTER = "";
   let IS_ADMIN = false;
+  let IS_OWNER = false;
+  let USER_ROLE = "";
   let ROULETTE_ENABLED = false;
+
+  const DEFAULT_MSG_TEMPLATES = {
+    reminder: "{имя}, здравствуйте! Напоминаем о записи {дата} в {время} к мастеру {мастер} в студию «Лакоморье». Подтвердите, пожалуйста, визит 🤍",
+    poteryashka: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Подсказать ближайшие свободные даты к мастеру {мастер}?"
+  };
+  let messageTemplates = { ...DEFAULT_MSG_TEMPLATES };
+
+  // Состояние оперативного экрана «Студия»
+  let studioDataCache = null;
+  let studioCalYear = new Date().getFullYear();
+  let studioCalMonth = new Date().getMonth() + 1;
+  let studioSelectedIso = '';
+  let rescheduleBusyMap = {};
+  let toastHideTimer = null;
+
+  // Состояние компактного календаря мастера/Лиды (v8.2)
+  let scheduleCalYear = new Date().getFullYear();
+  let scheduleCalMonth = new Date().getMonth() + 1;
+  let scheduleSelectedIso = '';
+  let scheduleCalMode = 'month'; // 'month' | 'week'
+  let scheduleListMode = 'day';  // 'day' | 'feed'
+  let payoutExpanded = false;
+  let lastFeedTodayIso = '';
   let appShellListenersBound = false;
   let pinInputBuffer = "";
   let pinAuthBusy = false;
@@ -1528,7 +2515,8 @@
 
   const pickerState = {
     rebook: { year: 2026, month: 12, selectedIso: '', containerId: 'rebookCalendarWidget', inputId: 'rebookDateInput', hourId: 'rebookHourSelect', minId: 'rebookMinSelect' },
-    newBook: { year: 2026, month: 12, selectedIso: '', containerId: 'newBookCalendarWidget', inputId: 'newBookDate', hourId: 'newBookHour', minId: 'newBookMin' }
+    newBook: { year: 2026, month: 12, selectedIso: '', containerId: 'newBookCalendarWidget', inputId: 'newBookDate', hourId: 'newBookHour', minId: 'newBookMin' },
+    reschedule: { year: 2026, month: 12, selectedIso: '', containerId: 'rescheduleCalendarWidget', inputId: 'rescheduleDateInput', hourId: 'rescheduleHourSelect', minId: 'rescheduleMinSelect' }
   };
 
   let rouletteConfig = {
@@ -1659,14 +2647,21 @@
   }
 
   function applyRoleUI() {
+    const isRemoteAdminOnly = IS_ADMIN && !IS_OWNER;
+    document.getElementById('tabBtnStudio').style.display = IS_ADMIN ? 'block' : 'none';
+    // У админа Жени в верхних вкладках: [Студия | Потеряшки | Выходные], а Лента доступна кнопкой внутри Студии
+    document.getElementById('tabBtnSchedule').style.display = isRemoteAdminOnly ? 'none' : 'block';
+    document.getElementById('btnStudioToFeed').style.display = isRemoteAdminOnly ? 'inline-block' : 'none';
     document.getElementById('tabBtnPoteryashki').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('masterDaysOffBlock').style.display = IS_ADMIN ? 'none' : 'block';
     document.getElementById('adminDaysOffBlock').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('newBookContactWrap').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('newBookMasterWrap').style.display = IS_ADMIN ? 'block' : 'none';
-    document.getElementById('btnInlineRouletteSettings').style.display = IS_ADMIN ? 'inline-block' : 'none';
+    document.getElementById('btnInlineRouletteSettings').style.display = IS_OWNER ? 'inline-block' : 'none';
     document.getElementById('btnOpenNewBooking').style.display = IS_ADMIN ? 'flex' : 'none';
-    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_ADMIN && ROULETTE_ENABLED) ? 'inline-block' : 'none';
+    document.getElementById('btnTemplatesTop').style.display = IS_ADMIN ? 'inline-flex' : 'none';
+    document.getElementById('payoutCardWrap').style.display = isRemoteAdminOnly ? 'none' : 'block';
+    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_OWNER && ROULETTE_ENABLED) ? 'inline-flex' : 'none';
     if (!IS_ADMIN) {
       updatePoteryashkiTabBadge(0);
     }
@@ -1676,8 +2671,17 @@
     feedDays = [];
     salaryMonthsData = [];
     daysOffCalData = null;
+    studioDataCache = null;
+    studioSelectedIso = '';
+    scheduleSelectedIso = '';
+    scheduleCalMode = 'month';
+    scheduleListMode = 'day';
+    payoutExpanded = false;
+    const pCard = document.getElementById('payoutCardWrap');
+    if (pCard) pCard.classList.remove('expanded');
     calendarBusyMap = {};
     newBookBusyMap = {};
+    rescheduleBusyMap = {};
     clientDirectory = [];
     poteryashkiDataCache = null;
     adminDaysOffCache = null;
@@ -1685,6 +2689,10 @@
     reminderShownOnce = false;
     showPastDays = false;
     document.getElementById('togglePastBtn').textContent = 'Архив';
+    const srch = document.getElementById('studioSearchInput');
+    if (srch) srch.value = '';
+    const srchRes = document.getElementById('studioSearchResults');
+    if (srchRes) srchRes.style.display = 'none';
     Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
     Object.keys(adminDaysOffCacheByMode).forEach(k => delete adminDaysOffCacheByMode[k]);
     Object.keys(busyMapCacheBySheet).forEach(k => delete busyMapCacheBySheet[k]);
@@ -1693,7 +2701,12 @@
   function startAppWithAuth(authData) {
     LOCKED_MASTER = authData.lockedMaster || '';
     IS_ADMIN = !!authData.isAdmin;
+    IS_OWNER = !!authData.isOwner;
+    USER_ROLE = authData.role || (IS_OWNER ? 'owner' : (IS_ADMIN ? 'admin' : 'master'));
     ROULETTE_ENABLED = !!authData.rouletteEnabled;
+    if (authData.messageTemplates) {
+      messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...authData.messageTemplates };
+    }
 
     resetAllSessionCaches();
     applyRoleUI();
@@ -1701,36 +2714,31 @@
     const sheets = authData.sheets || [];
     const sel = document.getElementById('sheetSelect');
     const modalSel = document.getElementById('newBookMasterSelect');
+    const reschSel = document.getElementById('rescheduleMasterSelect');
     sel.innerHTML = '';
     modalSel.innerHTML = '';
+    reschSel.innerHTML = '';
     sheets.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s;
-      opt.textContent = s;
-      sel.appendChild(opt);
-
-      const opt2 = document.createElement('option');
-      opt2.value = s;
-      opt2.textContent = s;
-      modalSel.appendChild(opt2);
+      [sel, modalSel, reschSel].forEach(targetSel => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        targetSel.appendChild(opt);
+      });
     });
+    renderMasterSwitchPills(sheets);
 
     document.getElementById('pinLockScreen').classList.add('hidden');
     document.getElementById('mainAppShell').style.display = 'block';
 
-    currentViewMode = 'schedule';
-    document.getElementById('scheduleView').style.display = 'block';
-    document.getElementById('daysOffView').style.display = 'none';
-    document.getElementById('poteryashkiView').style.display = 'none';
-    document.getElementById('scheduleTopBtns').style.display = 'flex';
-    document.getElementById('tabBtnSchedule').classList.add('active');
-    document.getElementById('tabBtnDaysOff').classList.remove('active');
-    document.getElementById('tabBtnPoteryashki').classList.remove('active');
-
-    updateSheetSelectVisibility();
-    syncMasterHeaderDisplay();
     drawWheel();
-    loadFeed();
+    // Админ Женя (4560) сразу попадает на оперативный экран «Студия», Лида (8520) и мастера — на «Расписание»
+    if (IS_ADMIN && !IS_OWNER) {
+      switchMainView('studio');
+    } else {
+      switchMainView('schedule');
+      loadFeed();
+    }
   }
 
   function handleForcedPinLogout(reasonMsg) {
@@ -1742,6 +2750,9 @@
     closeModal('newBookingModal');
     closeModal('rouletteSettingsModal');
     closeModal('daysOffReminderModal');
+    closeModal('rescheduleModal');
+    closeModal('editVisitModal');
+    closeModal('templatesModal');
     showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
   }
 
@@ -1778,6 +2789,9 @@
         if (/^[0-9]$/.test(e.key)) pinPress(e.key);
         else if (e.key === 'Backspace') pinBackspace();
       });
+
+      bindHorizontalSwipe(document.getElementById('masterCalCard'), () => shiftMasterCal(1), () => shiftMasterCal(-1));
+      bindHorizontalSwipe(document.getElementById('studioCalCard'), () => shiftStudioCalMonth(1), () => shiftStudioCalMonth(-1));
     }
 
     let savedPin = '';
@@ -1792,7 +2806,7 @@
   function updateSheetSelectVisibility() {
     const wrap = document.getElementById('sheetSelectWrap');
     const show = IS_ADMIN && currentViewMode === 'schedule';
-    wrap.style.display = show ? 'block' : 'none';
+    wrap.style.display = show ? 'flex' : 'none';
   }
 
   function syncServiceCodeChips(targetId) {
@@ -1904,7 +2918,9 @@
   }
 
   function getBusyMapForMode(modeKey) {
-    return (modeKey === 'newBook') ? newBookBusyMap : calendarBusyMap;
+    if (modeKey === 'newBook') return newBookBusyMap;
+    if (modeKey === 'reschedule') return rescheduleBusyMap;
+    return calendarBusyMap;
   }
 
   function renderPickerCalendar(modeKey) {
@@ -2049,7 +3065,7 @@
     const sheetName = document.getElementById('sheetSelect').value || LOCKED_MASTER || '';
     const cleanName = sheetName.replace(/^\d+\s+/, '');
     if (IS_ADMIN && currentViewMode !== 'schedule') {
-      document.getElementById('subHeaderTitle').textContent = '· Админ';
+      document.getElementById('subHeaderTitle').textContent = IS_OWNER ? '· Студия' : '· Админ';
     } else {
       document.getElementById('subHeaderTitle').textContent = cleanName ? ('· ' + cleanName) : '';
     }
@@ -2060,18 +3076,42 @@
     loadFeed();
   }
 
+  function refreshActiveView() {
+    if (currentViewMode === 'studio') loadStudioOverview(false);
+    else if (currentViewMode === 'schedule') loadFeed(false);
+    else if (currentViewMode === 'poteryashki') loadPoteryashkiAdmin(false);
+    else if (currentViewMode === 'daysoff') {
+      if (IS_ADMIN) loadAdminDaysOffOverview();
+      else loadFeed(false);
+    }
+  }
+
+  function syncActiveViewAfterMutation() {
+    if (currentViewMode === 'studio') {
+      loadStudioOverview(true);
+    } else {
+      loadFeed(true);
+      if (IS_ADMIN && studioDataCache) loadStudioOverview(true);
+    }
+  }
+
   function switchMainView(view) {
     if (isSavingInProgress) return;
     currentViewMode = view;
+    const isStudio = (view === 'studio');
     const isDaysOff = (view === 'daysoff');
     const isPot = (view === 'poteryashki');
     const isSchedule = (view === 'schedule');
 
+    document.getElementById('studioView').style.display = isStudio ? 'block' : 'none';
     document.getElementById('scheduleView').style.display = isSchedule ? 'block' : 'none';
     document.getElementById('daysOffView').style.display = isDaysOff ? 'block' : 'none';
     document.getElementById('poteryashkiView').style.display = isPot ? 'block' : 'none';
-    document.getElementById('scheduleTopBtns').style.display = isSchedule ? 'flex' : 'none';
 
+    document.getElementById('togglePastBtn').style.display = (isSchedule && scheduleListMode === 'feed') ? 'inline-flex' : 'none';
+    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_OWNER && ROULETTE_ENABLED && (isSchedule || isStudio)) ? 'inline-flex' : 'none';
+
+    document.getElementById('tabBtnStudio').classList.toggle('active', isStudio || (IS_ADMIN && !IS_OWNER && isSchedule));
     document.getElementById('tabBtnSchedule').classList.toggle('active', isSchedule);
     document.getElementById('tabBtnDaysOff').classList.toggle('active', isDaysOff);
     document.getElementById('tabBtnPoteryashki').classList.toggle('active', isPot);
@@ -2079,6 +3119,8 @@
     updateSheetSelectVisibility();
     syncMasterHeaderDisplay();
 
+    if (isStudio) loadStudioOverview(false);
+    if (isSchedule && feedDays.length === 0) loadFeed(false);
     if (isDaysOff) {
       if (IS_ADMIN) loadAdminDaysOffOverview();
       else renderDaysOffCalendar();
@@ -2113,8 +3155,12 @@
       updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
     }
 
+    if (data.messageTemplates) {
+      messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...data.messageTemplates };
+    }
     document.getElementById('payoutCardTitle').textContent = isCurrentMasterLida ? 'Касса' : 'К выплате';
-    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_ADMIN && ROULETTE_ENABLED) ? 'inline-block' : 'none';
+    document.getElementById('payoutCardWrap').style.display = (IS_ADMIN && !IS_OWNER) ? 'none' : 'block';
+    document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_OWNER && ROULETTE_ENABLED && (currentViewMode === 'schedule' || currentViewMode === 'studio')) ? 'inline-flex' : 'none';
 
     if (data.rouletteConfig && data.rouletteConfig.sectors) {
       rouletteConfig = data.rouletteConfig;
@@ -2122,9 +3168,17 @@
       drawWheel();
     }
 
+    lastFeedTodayIso = data.todayIso || getTodayIsoMskLocal();
+    if (!scheduleSelectedIso) {
+      scheduleSelectedIso = lastFeedTodayIso;
+      const tPts = scheduleSelectedIso.split('-');
+      scheduleCalYear = Number(tPts[0]);
+      scheduleCalMonth = Number(tPts[1]);
+    }
     populateSalaryMonthSelect(prevMonth || data.currentMonthKey);
     renderSalaryStats();
-    renderFeed(data.todayIso);
+    renderMasterCalendar();
+    renderFeed(lastFeedTodayIso);
     if (!IS_ADMIN && !silentBackground) renderDaysOffCalendar();
 
     if (!IS_ADMIN && daysOffCalData && daysOffCalData.needsDaysOffPrompt && !reminderShownOnce) {
@@ -2551,7 +3605,7 @@
         if (currentViewMode === 'daysoff' && IS_ADMIN) {
           loadAdminDaysOffOverview(adminSelectedMasterIdx, { silent: true, keepUnlocked: true });
         }
-        loadFeed(currentViewMode !== 'schedule');
+        syncActiveViewAfterMutation();
       })
       .withFailureHandler(e => {
         isSavingInProgress = false;
@@ -2701,6 +3755,15 @@
       </div>
     `;
     card.appendChild(clickArea);
+
+    if (!item.isPostponed) {
+      const msgStrip = document.createElement('div');
+      msgStrip.className = 'msg-channels-row';
+      msgStrip.style.marginBottom = '10px';
+      const potMsgText = buildPoteryashkaMessageText(item);
+      renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, { compact: true });
+      card.appendChild(msgStrip);
+    }
 
     const actions = document.createElement('div');
     actions.className = 'pot-actions';
@@ -2952,33 +4015,125 @@
     } else {
       mkNote.style.display = 'none';
     }
+
+    // Обновляем свёрнутую строку «К выплате / Касса»
+    const sumValEl = document.getElementById('payoutSummaryVal');
+    const sumMoEl = document.getElementById('payoutSummaryMonth');
+    const sumMkEl = document.getElementById('payoutSummaryMkPill');
+    if (sumValEl) {
+      sumValEl.textContent = formatSignedRub(st.payTotal);
+      sumValEl.classList.toggle('negative', !isCurrentMasterLida && st.payTotal < 0);
+    }
+    if (sumMoEl) {
+      const lbl = (st.label || '').split(' ')[0] || '';
+      sumMoEl.textContent = lbl ? ('· ' + lbl) : '';
+    }
+    if (sumMkEl) {
+      sumMkEl.style.display = (!isCurrentMasterLida && st.mkTotal > 0) ? 'inline-block' : 'none';
+    }
   }
 
   const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
   const MONTHS_GEN_RU = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
+  function buildScheduleSlotRowEl(item, dayIsoDate, todayIso, isNextClient) {
+    const isDayOff = !!item.isDayOff || (item.comment || '').toLowerCase().indexOf('вых') !== -1;
+    const isTraining = !!item.isTraining;
+    const isEmptySlot = !isDayOff && !isTraining && !item.client;
+
+    const row = document.createElement('div');
+    row.className = 'ios-slot-row' +
+      (isTraining ? ' training-row' : ((isDayOff || isEmptySlot) ? ' muted' : '')) +
+      (isNextClient ? ' next-client-row' : '');
+
+    if (isEmptySlot && !IS_ADMIN) {
+      row.style.cursor = 'default';
+    } else {
+      row.onclick = () => openVisitModalForItem(item, dayIsoDate);
+    }
+
+    const stBadgeHtml = (!isDayOff && !isTraining && !isEmptySlot) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+    const nextTagHtml = isNextClient ? '<span class="next-client-tag">Следующая</span>' : '';
+    const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
+    let rightHtml = '';
+    if (isTraining) {
+      rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
+    } else if (isEmptySlot) {
+      rightHtml = IS_ADMIN ? `<div class="slot-right-col"><span class="sum-add-pill">+ Запись</span></div>` : '';
+    } else if (!isDayOff) {
+      if (isRemoteAdminOnly) {
+        if (item.sumLocked) {
+          rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill paid">✓ Оплачено</span></div>`;
+        } else if (dayIsoDate <= todayIso) {
+          rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill unpaid">Нет оплаты</span></div>`;
+        } else {
+          rightHtml = `<div class="slot-right-col" style="color:var(--ios-dim); font-size:16px;">›</div>`;
+        }
+      } else {
+        rightHtml = `
+          <div class="slot-right-col">
+            ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+            ${item.sumLocked
+              ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
+              : `<span class="sum-add-pill">+ Сумма</span>`
+            }
+          </div>
+        `;
+      }
+    }
+
+    row.innerHTML = `
+      <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
+      <div class="slot-main-col">
+        <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}${stBadgeHtml}${nextTagHtml}</div>
+        ${item.comment && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
+      </div>
+      ${rightHtml}
+    `;
+    return row;
+  }
+
   function renderFeed(todayIso) {
+    const tIso = todayIso || lastFeedTodayIso || getTodayIsoMskLocal();
+    lastFeedTodayIso = tIso;
     const container = document.getElementById('feedContainer');
     container.innerHTML = '';
 
-    if (feedDays.length === 0) {
-      container.innerHTML = '<div style="text-align:center; padding:36px; color:var(--ios-muted); font-size:14px;">Записей нет</div>';
+    // Обновляем подсветку переключателя «Выбранный день | Вся лента»
+    const bDay = document.getElementById('btnSchedModeDay');
+    const bFeed = document.getElementById('btnSchedModeFeed');
+    const bPast = document.getElementById('togglePastBtn');
+    if (bDay) bDay.classList.toggle('active', scheduleListMode === 'day');
+    if (bFeed) bFeed.classList.toggle('active', scheduleListMode === 'feed');
+    if (bPast) bPast.style.display = (currentViewMode === 'schedule' && scheduleListMode === 'feed') ? 'inline-flex' : 'none';
+
+    if (scheduleListMode === 'day') {
+      renderSelectedDayFocus(tIso);
       return;
     }
 
-    const currentYearNum = Number(todayIso.split('-')[0]);
+    // Режим «Вся лента»: показываем от сегодня и вперёд (или весь год, если включён Архив)
+    const visibleDays = showPastDays ? feedDays : feedDays.filter(d => d.isoDate >= tIso);
+    if (visibleDays.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:32px; color:var(--ios-muted); font-size:14px;">Предстоящих записей нет</div>';
+      return;
+    }
 
-    feedDays.forEach((dayObj, dIdx) => {
+    const currentYearNum = Number(tIso.split('-')[0]);
+    let highlightedNextOnce = false;
+
+    visibleDays.forEach((dayObj) => {
       const parts = dayObj.isoDate.split('-');
       const yr = Number(parts[0]);
       const dt = new Date(yr, Number(parts[1]) - 1, Number(parts[2]));
       const wDay = WEEKDAYS_RU[dt.getDay()];
       const yearSuffix = (yr !== currentYearNum) ? ` ${yr}` : '';
       const dayTitleHuman = `${Number(parts[2])} ${MONTHS_GEN_RU[Number(parts[1])]}${yearSuffix}, ${wDay}`;
-      const isToday = dayObj.isoDate === todayIso;
+      const isToday = dayObj.isoDate === tIso;
 
       const section = document.createElement('div');
       section.className = 'day-section';
+      section.dataset.iso = dayObj.isoDate;
 
       const titleRow = document.createElement('div');
       titleRow.className = 'day-title-row';
@@ -2987,57 +4142,117 @@
           <span>${dayTitleHuman}</span>
           ${isToday ? '<span class="today-pill">Сегодня</span>' : ''}
         </div>
-        ${dayObj.totalSum > 0 ? `<div class="day-total-text">${dayObj.totalSum.toLocaleString('ru-RU')} ₽</div>` : ''}
+        ${(!(IS_ADMIN && !IS_OWNER) && dayObj.totalSum > 0) ? `<div class="day-total-text">${dayObj.totalSum.toLocaleString('ru-RU')} ₽</div>` : ''}
       `;
       section.appendChild(titleRow);
 
       const group = document.createElement('div');
       group.className = 'ios-list-group';
 
-      dayObj.items.forEach((item, iIdx) => {
-        const isDayOff = !!item.isDayOff || item.comment.toLowerCase().indexOf('вых') !== -1;
-        const isTraining = !!item.isTraining;
-        const isEmptySlot = !isDayOff && !isTraining && !item.client;
-
-        const row = document.createElement('div');
-        row.className = 'ios-slot-row' + (isTraining ? ' training-row' : ((isDayOff || isEmptySlot) ? ' muted' : ''));
-        if (isEmptySlot && !IS_ADMIN) {
-          row.style.cursor = 'default';
-        } else {
-          row.onclick = () => openVisitModal(dIdx, iIdx);
-        }
-
-        let rightHtml = '';
-        if (isTraining) {
-          rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
-        } else if (isEmptySlot) {
-          rightHtml = IS_ADMIN ? `<div class="slot-right-col"><span class="sum-add-pill">+ Запись</span></div>` : '';
-        } else if (!isDayOff) {
-          rightHtml = `
-            <div class="slot-right-col">
-              ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
-              ${item.sumLocked
-                ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
-                : `<span class="sum-add-pill">+ Сумма</span>`
-              }
-            </div>
-          `;
-        }
-
-        row.innerHTML = `
-          <div class="slot-time-col">${item.time}</div>
-          <div class="slot-main-col">
-            <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}</div>
-            ${item.comment && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
-          </div>
-          ${rightHtml}
-        `;
-        group.appendChild(row);
+      dayObj.items.forEach((item) => {
+        const isClientSlot = !item.isDayOff && !item.isTraining && !!item.client;
+        const isNextClient = (isToday && !highlightedNextOnce && isClientSlot && !item.sumLocked);
+        if (isNextClient) highlightedNextOnce = true;
+        group.appendChild(buildScheduleSlotRowEl(item, dayObj.isoDate, tIso, isNextClient));
       });
 
       section.appendChild(group);
       container.appendChild(section);
     });
+  }
+
+  function renderSelectedDayFocus(todayIso) {
+    const container = document.getElementById('feedContainer');
+    const selIso = scheduleSelectedIso || todayIso;
+    const pts = selIso.split('-');
+    const yr = Number(pts[0]), mo = Number(pts[1]), dy = Number(pts[2]);
+    const dt = new Date(yr, mo - 1, dy);
+    const wDay = WEEKDAYS_RU[dt.getDay()];
+    const curYr = Number(todayIso.split('-')[0]);
+    const yrSuffix = (yr !== curYr) ? ` ${yr}` : '';
+
+    const tPts = todayIso.split('-');
+    const tmrIso = new Date(Date.UTC(Number(tPts[0]), Number(tPts[1]) - 1, Number(tPts[2]) + 1)).toISOString().slice(0, 10);
+    const dayPill = (selIso === todayIso)
+      ? '<span class="today-pill">Сегодня</span>'
+      : (selIso === tmrIso ? '<span class="today-pill" style="background:var(--ios-orange); color:#000;">Завтра</span>' : '');
+
+    const dayObj = feedDays.find(d => d.isoDate === selIso);
+    const busyInfo = calendarBusyMap[selIso] || { isDayOff: false, hasTraining: false, slots: [] };
+    const items = dayObj ? (dayObj.items || []) : [];
+    const clientItems = items.filter(it => !it.isDayOff && !it.isTraining && !!it.client);
+    const paidCount = clientItems.filter(it => it.sumLocked).length;
+
+    let metaText = '';
+    if (clientItems.length > 0) {
+      if (!(IS_ADMIN && !IS_OWNER) && dayObj && dayObj.totalSum > 0) {
+        metaText = `${clientItems.length} виз. · ${dayObj.totalSum.toLocaleString('ru-RU')} ₽`;
+      } else {
+        metaText = `${clientItems.length} виз. · опл. ${paidCount}/${clientItems.length}`;
+      }
+    }
+
+    const hdr = document.createElement('div');
+    hdr.className = 'focus-day-header';
+    hdr.innerHTML = `
+      <div class="focus-day-left">
+        <button type="button" class="focus-day-nav" onclick="shiftSelectedScheduleDay(-1)">◀</button>
+        <div class="focus-day-title">
+          <span>${dy} ${MONTHS_GEN_RU[mo]}${yrSuffix}, ${wDay}</span>
+          ${dayPill}
+        </div>
+        <button type="button" class="focus-day-nav" onclick="shiftSelectedScheduleDay(1)">▶</button>
+      </div>
+      ${metaText ? `<div class="focus-day-meta">${escapeHtmlText(metaText)}</div>` : ''}
+    `;
+    container.appendChild(hdr);
+
+    // Если день пустой (или выходной без клиентов)
+    const realVisibleItems = items.filter(it => !it.isDayOff);
+    if (realVisibleItems.length === 0) {
+      const isOff = busyInfo.isDayOff || items.some(it => it.isDayOff);
+      const emptyCard = document.createElement('div');
+      emptyCard.className = 'focus-empty-card' + (isOff ? ' is-off' : '');
+      const curSheet = document.getElementById('sheetSelect').value;
+      emptyCard.innerHTML = `
+        <div style="font-weight:600; margin-bottom:${IS_ADMIN ? '10px' : '0'};">${isOff ? 'Выходной день' : 'Записей на этот день нет'}</div>
+      `;
+      if (IS_ADMIN) {
+        const addHereBtn = document.createElement('button');
+        addHereBtn.type = 'button';
+        addHereBtn.className = 'ios-btn-small';
+        addHereBtn.textContent = `＋ Записать на ${dy} ${MONTHS_GEN_RU[mo]}`;
+        addHereBtn.onclick = () => openNewBookingModalPreset(curSheet, selIso, '', '');
+        emptyCard.appendChild(addHereBtn);
+      }
+      container.appendChild(emptyCard);
+      return;
+    }
+
+    const group = document.createElement('div');
+    group.className = 'ios-list-group';
+
+    let highlightedNextOnce = false;
+    realVisibleItems.forEach(item => {
+      const isClientSlot = !item.isDayOff && !item.isTraining && !!item.client;
+      const isNextClient = (selIso === todayIso && !highlightedNextOnce && isClientSlot && !item.sumLocked);
+      if (isNextClient) highlightedNextOnce = true;
+      group.appendChild(buildScheduleSlotRowEl(item, selIso, todayIso, isNextClient));
+    });
+    container.appendChild(group);
+
+    // Для Лиды/Админа — удобная компактная кнопка «＋ Записать на этот день» прямо под списком
+    if (IS_ADMIN) {
+      const addBar = document.createElement('button');
+      addBar.type = 'button';
+      addBar.className = 'ios-primary-bar';
+      addBar.style.marginTop = '10px';
+      addBar.style.padding = '10px';
+      addBar.style.fontSize = '14px';
+      addBar.textContent = `＋ Записать на ${dy} ${MONTHS_GEN_RU[mo]}`;
+      addBar.onclick = () => openNewBookingModalPreset(document.getElementById('sheetSelect').value, selIso, '', '');
+      container.appendChild(addBar);
+    }
   }
 
   // === ОПЛАТА + СКИДКА ОТ СТУДИИ + МК ===
@@ -3080,14 +4295,22 @@
 
   function openVisitModal(dIdx, iIdx) {
     const dayObj = feedDays[dIdx];
-    activeItem = dayObj.items[iIdx];
+    const item = dayObj.items[iIdx];
+    if (!item.isoDate) item.isoDate = dayObj.isoDate;
+    openVisitModalForItem(item, dayObj.isoDate);
+  }
+
+  function openVisitModalForItem(item, dayIsoDate) {
+    activeItem = item;
+    if (!activeItem.isoDate && dayIsoDate) activeItem.isoDate = dayIsoDate;
     pendingPaymentActive = false;
+
     if (activeItem.rowNumber < 1) {
       alert('Эта запись только что добавлена и ещё сохраняется в таблицу (1–2 сек). Попробуйте открыть чуть позже.');
       return;
     }
 
-    if (activeItem.isDayOff || activeItem.comment.toLowerCase().indexOf('вых') !== -1) return;
+    if (activeItem.isDayOff || (activeItem.comment || '').toLowerCase().indexOf('вых') !== -1) return;
 
     if (activeItem.isTraining) {
       if (IS_ADMIN) {
@@ -3098,29 +4321,35 @@
 
     if (!activeItem.client) {
       if (!IS_ADMIN) return;
-      newBookingFromPoteryashka = null;
-      document.getElementById('newBookingModalTitle').textContent = 'Новая запись';
-      const curSheet = document.getElementById('sheetSelect').value;
-      document.getElementById('newBookMasterSelect').value = curSheet;
-      newBookBusyMap = calendarBusyMap;
-      const pts = dayObj.isoDate.split('-');
-      initPickerCalendar('newBook', parseInt(pts[0], 10), parseInt(pts[1], 10), dayObj.isoDate);
-      const tMatch = activeItem.time.match(/^(\d{2}):(\d{2})$/);
-      if (tMatch) {
-        document.getElementById('newBookHour').value = tMatch[1];
-        refreshAvailableMinutes('newBook');
-        document.getElementById('newBookMin').value = tMatch[2];
-      }
-      document.getElementById('newBookClient').value = '';
-      if (IS_ADMIN) document.getElementById('newBookContact').value = '';
-      document.getElementById('newBookComment').value = activeItem.comment || '';
-      syncServiceCodeChips('newBookComment');
-      setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
-      document.getElementById('newBookingModal').classList.add('active');
+      const curSheet = activeItem.sheetName || document.getElementById('sheetSelect').value;
+      openNewBookingModalPreset(curSheet, dayIsoDate || activeItem.isoDate || '', activeItem.time || '', activeItem.comment || '');
       return;
     }
 
+    const itemSheet = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const masterBase = activeItem.masterName || itemSheet.replace(/^\d+\s+/, '');
+    const isItemLida = masterBase.toLowerCase().indexOf('лид') === 0;
+    const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
+    const todayMskIso = getTodayIsoMskLocal();
+
     document.getElementById('modalClientTitle').textContent = `${activeItem.client} (${activeItem.colBText})`;
+    document.getElementById('modalMasterSub').textContent = 'Мастер: ' + masterBase + (activeItem.comment ? (' · ' + activeItem.comment) : '');
+
+    // Админские инструменты (Статусы + Мессенджеры + Перенос/Изменить/Удалить)
+    const toolsBlock = document.getElementById('adminVisitToolsBlock');
+    const manageRow = document.getElementById('adminManageRow');
+    if (IS_ADMIN) {
+      toolsBlock.style.display = 'block';
+      manageRow.style.display = 'grid';
+      refreshActiveVisitAdminToolsUI();
+      setBtnState(document.getElementById('btnDeleteVisit'), 'idle', 'Удалить');
+      document.getElementById('btnOpenReschedule').disabled = !!activeItem.sumLocked;
+      document.getElementById('btnOpenReschedule').style.opacity = activeItem.sumLocked ? '0.45' : '1';
+    } else {
+      toolsBlock.style.display = 'none';
+      manageRow.style.display = 'none';
+    }
+
     const cleanBaseComment = (activeItem.comment || '')
       .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
       .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
@@ -3133,53 +4362,77 @@
     // Сброс переключателя МК (для Лиды скрыт, для остальных мастеров доступен)
     isMasterCardSelected = false;
     document.getElementById('mkToggleRow').classList.remove('active');
-    document.getElementById('mkSectionWrap').style.display = isCurrentMasterLida ? 'none' : 'block';
+    document.getElementById('mkSectionWrap').style.display = isItemLida ? 'none' : 'block';
 
-    // Встроенная рулетка — активна до 01.01.2027 прямо внутри карточки клиента
-    const rouletteSection = document.getElementById('inlineRouletteSection');
-    if (ROULETTE_ENABLED) {
-      rouletteSection.style.display = 'block';
-      if (activeItem.roulettePrize && activeItem.roulettePrize.title) {
-        activeVisitWonPrize = {
-          title: activeItem.roulettePrize.title,
-          condition: activeItem.roulettePrize.condition || ''
-        };
-        isSpinning = false;
-        document.getElementById('spinBtn').disabled = true;
-        document.getElementById('inlinePrizeTitle').textContent = activeItem.roulettePrize.title;
-        document.getElementById('inlinePrizeCond').textContent = activeItem.roulettePrize.condition || '';
-        document.getElementById('inlinePrizeHint').textContent = activeItem.roulettePrize.applied
-          ? ('✓ Прикреплено к визиту в январе: ' + (activeItem.roulettePrize.appliedInfo || 'январь'))
-          : '✓ Подарок сохранён — прикрепится автоматически при записи на январь';
-        document.getElementById('inlineWheelWrap').style.display = 'none';
-        document.getElementById('inlinePrizeBanner').style.display = 'block';
+    // Блок оплаты: для Жени (remote admin) показываем ТОЛЬКО статус (внесла мастер сумму или нет), без рублей и без ввода
+    const adminPayBar = document.getElementById('adminPayStatusBar');
+    if (isRemoteAdminOnly) {
+      document.getElementById('sumInputBlock').style.display = 'none';
+      document.getElementById('sumLockedBlock').style.display = 'none';
+      if (activeItem.sumLocked) {
+        adminPayBar.style.display = 'block';
+        adminPayBar.className = 'admin-pay-status-bar paid';
+        adminPayBar.textContent = '✓ Оплата внесена мастером';
+      } else if ((activeItem.isoDate || '') <= todayMskIso) {
+        adminPayBar.style.display = 'block';
+        adminPayBar.className = 'admin-pay-status-bar unpaid';
+        adminPayBar.textContent = 'Оплата ещё не внесена мастером';
       } else {
-        resetInlineRouletteUI();
+        adminPayBar.style.display = 'none';
       }
     } else {
+      adminPayBar.style.display = 'none';
+      if (activeItem.sumLocked) {
+        document.getElementById('sumInputBlock').style.display = 'none';
+        const lockedEl = document.getElementById('sumLockedBlock');
+        lockedEl.style.display = 'block';
+        lockedEl.textContent = `Сумма ${activeItem.sum || activeItem.masterPay} ₽ зафиксирована` + (activeItem.mkAmount > 0 ? ' (МК)' : '');
+      } else {
+        document.getElementById('sumInputBlock').style.display = 'block';
+        document.getElementById('sumLockedBlock').style.display = 'none';
+        document.getElementById('visitSumInput').value = '';
+        document.getElementById('visitFullPriceInput').value = '';
+      }
+    }
+
+    // Встроенная рулетка и «Следующая запись» — для мастеров и Лиды; у удалённого админа Жени скрыты для чистоты карточки
+    const rouletteSection = document.getElementById('inlineRouletteSection');
+    const rebookWrap = document.getElementById('rebookSectionWrap');
+    if (isRemoteAdminOnly) {
       rouletteSection.style.display = 'none';
+      rebookWrap.style.display = 'none';
       activeVisitWonPrize = null;
-    }
-
-    // Календарь следующего месяца без синего выделения
-    initPickerCalendar('rebook', nextMonthDefaultObj.year, nextMonthDefaultObj.month, '');
-
-    if (activeItem.sumLocked) {
-      document.getElementById('sumInputBlock').style.display = 'none';
-      const lockedEl = document.getElementById('sumLockedBlock');
-      lockedEl.style.display = 'block';
-      lockedEl.textContent = `Сумма ${activeItem.sum || activeItem.masterPay} ₽ зафиксирована` + (activeItem.mkAmount > 0 ? ' (МК)' : '');
     } else {
-      document.getElementById('sumInputBlock').style.display = 'block';
-      document.getElementById('sumLockedBlock').style.display = 'none';
-      document.getElementById('visitSumInput').value = '';
-      document.getElementById('visitFullPriceInput').value = '';
-    }
+      rebookWrap.style.display = 'block';
+      if (ROULETTE_ENABLED) {
+        rouletteSection.style.display = 'block';
+        if (activeItem.roulettePrize && activeItem.roulettePrize.title) {
+          activeVisitWonPrize = {
+            title: activeItem.roulettePrize.title,
+            condition: activeItem.roulettePrize.condition || ''
+          };
+          isSpinning = false;
+          document.getElementById('spinBtn').disabled = true;
+          document.getElementById('inlinePrizeTitle').textContent = activeItem.roulettePrize.title;
+          document.getElementById('inlinePrizeCond').textContent = activeItem.roulettePrize.condition || '';
+          document.getElementById('inlinePrizeHint').textContent = activeItem.roulettePrize.applied
+            ? ('✓ Прикреплено к визиту в январе: ' + (activeItem.roulettePrize.appliedInfo || 'январь'))
+            : '✓ Подарок сохранён — прикрепится автоматически при записи на январь';
+          document.getElementById('inlineWheelWrap').style.display = 'none';
+          document.getElementById('inlinePrizeBanner').style.display = 'block';
+        } else {
+          resetInlineRouletteUI();
+        }
+      } else {
+        rouletteSection.style.display = 'none';
+        activeVisitWonPrize = null;
+      }
 
-    const delWrap = document.getElementById('adminDeleteVisitWrap');
-    if (delWrap) {
-      delWrap.style.display = IS_ADMIN ? 'block' : 'none';
-      setBtnState(document.getElementById('btnDeleteVisit'), 'idle', 'Удалить запись');
+      // Календарь следующего месяца без синего выделения (подгружаем карту занятости этого мастера)
+      if (busyMapCacheBySheet[itemSheet]) {
+        calendarBusyMap = busyMapCacheBySheet[itemSheet];
+      }
+      initPickerCalendar('rebook', nextMonthDefaultObj.year, nextMonthDefaultObj.month, '');
     }
 
     setBtnState(document.getElementById('btnSaveSum'), 'idle', 'Внести сумму');
@@ -3226,7 +4479,11 @@
     });
     dayObj.items.sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
 
-    const curTodayIso = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+    if (calendarBusyMap[targetIsoDate]) {
+      calendarBusyMap[targetIsoDate].clientCount = (calendarBusyMap[targetIsoDate].clientCount || 0) + 1;
+    }
+    const curTodayIso = getTodayIsoMskLocal();
+    renderMasterCalendar();
     renderFeed(curTodayIso);
   }
 
@@ -3328,7 +4585,7 @@
           .withFailureHandler(fail)
           .saveVisitSumOnce(targetSheetName, rowNum, sumVal, fullVal, mkFlag);
       },
-      () => loadFeed(true)
+      () => syncActiveViewAfterMutation()
     );
   }
 
@@ -3386,7 +4643,7 @@
           .withFailureHandler(fail)
           .rebookExistingClientChronological(sourceSheetName, rowNum, targetDate, timeStr, comm, prizeTitle, prizeCond, IS_ADMIN);
       },
-      () => loadFeed(true)
+      () => syncActiveViewAfterMutation()
     );
   }
 
@@ -3420,7 +4677,7 @@
           .withFailureHandler(fail)
           .markVisitClientBookLater(sourceSheetName, rowNum, comm, prizeTitle, prizeCond);
       },
-      () => loadFeed(true)
+      () => syncActiveViewAfterMutation()
     );
   }
 
@@ -3436,11 +4693,13 @@
     const colBText = activeItem.colBText;
     const sheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
     const rowNum = activeItem.rowNumber;
-    const sumText = activeItem.sumLocked ? (activeItem.sum || activeItem.masterPay) : '';
-
-    const confirmText = sumText
-      ? `Внимание: по этому визиту уже внесена сумма (${sumText} ₽)!\nТочно удалить запись: ${clientName} (${colBText})?`
-      : `Удалить запись: ${clientName} (${colBText})?`;
+    const sumText = (IS_OWNER && activeItem.sumLocked) ? (activeItem.sum || activeItem.masterPay) : '';
+    let confirmText = `Удалить запись: ${clientName} (${colBText})?`;
+    if (sumText) {
+      confirmText = `Внимание: по этому визиту уже внесена сумма (${sumText} ₽)!\nТочно удалить запись: ${clientName} (${colBText})?`;
+    } else if (activeItem.sumLocked) {
+      confirmText = `Внимание: по этому визиту мастер уже внесла оплату!\nТочно удалить запись: ${clientName} (${colBText})?`;
+    }
     if (!confirm(confirmText)) return;
 
     const btn = document.getElementById('btnDeleteVisit');
@@ -3448,7 +4707,7 @@
     activeVisitWonPrize = null;
     setBtnState(btn, 'saved', '✓ Удалено');
 
-    // Мгновенно убираем запись из локальной ленты и карты занятости
+    // Мгновенно убираем запись из локальной ленты, студии и карты занятости
     for (let d = feedDays.length - 1; d >= 0; d--) {
       const idx = feedDays[d].items.indexOf(activeItem);
       if (idx !== -1) {
@@ -3457,7 +4716,6 @@
         if (paidNum > 0) feedDays[d].totalSum = Math.max(0, (feedDays[d].totalSum || 0) - paidNum);
         feedDays[d].items.splice(idx, 1);
         if (feedDays[d].items.length === 0) feedDays.splice(d, 1);
-
         if (calendarBusyMap[dayIso] && calendarBusyMap[dayIso].slots) {
           calendarBusyMap[dayIso].slots = calendarBusyMap[dayIso].slots.filter(
             s => !(s.time === activeItem.time && s.client === clientName)
@@ -3466,16 +4724,24 @@
         break;
       }
     }
+    if (studioDataCache && studioDataCache.byDate && activeItem.isoDate) {
+      const mBase = activeItem.masterName || sheetName.replace(/^\d+\s+/, '');
+      const dayBucket = studioDataCache.byDate[activeItem.isoDate] && studioDataCache.byDate[activeItem.isoDate][mBase];
+      if (dayBucket && dayBucket.items) {
+        dayBucket.items = dayBucket.items.filter(x => !(x.rowNumber === rowNum && x.client === clientName && x.colBText === colBText));
+      }
+    }
     delete feedCacheBySheet[sheetName + '::0'];
     delete feedCacheBySheet[sheetName + '::1'];
     delete busyMapCacheBySheet[sheetName];
 
-    const curTodayIso = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
-    renderFeed(curTodayIso);
+    const curTodayIso = getTodayIsoMskLocal();
+    if (currentViewMode === 'studio') renderStudioView();
+    else { renderMasterCalendar(); renderFeed(curTodayIso); }
 
     setTimeout(() => {
       closeModal('visitModal');
-      setBtnState(btn, 'idle', 'Удалить запись');
+      setBtnState(btn, 'idle', 'Удалить');
     }, 320);
 
     enqueueBgSync(
@@ -3485,7 +4751,7 @@
           .withFailureHandler(fail)
           .deleteBookingByAdmin(sheetName, rowNum, clientName, colBText, IS_ADMIN);
       },
-      () => loadFeed(true)
+      () => syncActiveViewAfterMutation()
     );
   }
 
@@ -3612,11 +4878,45 @@
 
     if (sheetName === document.getElementById('sheetSelect').value) {
       applyOptimisticBookingLocal(targetDate, timeStr, client, comm);
-    } else if (busyMapCacheBySheet[sheetName]) {
+    }
+    if (busyMapCacheBySheet[sheetName]) {
       if (!busyMapCacheBySheet[sheetName][targetDate]) {
         busyMapCacheBySheet[sheetName][targetDate] = { isDayOff: false, hasTraining: false, slots: [] };
       }
       busyMapCacheBySheet[sheetName][targetDate].slots.push({ time: timeStr, client: client, comment: comm || '', isTraining: false });
+    }
+    if (studioDataCache && studioDataCache.byDate) {
+      const mBase = sheetName.replace(/^\d+\s+/, '');
+      if (!studioDataCache.byDate[targetDate]) studioDataCache.byDate[targetDate] = {};
+      if (!studioDataCache.byDate[targetDate][mBase]) studioDataCache.byDate[targetDate][mBase] = { isDayOff: false, items: [] };
+      const pts = targetDate.split('-');
+      studioDataCache.byDate[targetDate][mBase].items.push({
+        sheetName: sheetName,
+        masterName: mBase,
+        isoDate: targetDate,
+        rowNumber: -1,
+        colBText: `${pts[2]}.${pts[1]}.${pts[0].slice(-2)} ${timeStr}`,
+        time: timeStr,
+        timeExact: timeStr,
+        comment: comm || '',
+        client: client,
+        contact: contact || '',
+        isDayOff: false,
+        isTraining: false,
+        sum: '',
+        mkAmount: 0,
+        masterPay: '',
+        sumLocked: false,
+        visitStatus: '',
+        roulettePrize: null
+      });
+      studioDataCache.byDate[targetDate][mBase].items.sort((a, b) => String(a.timeExact || a.time || '').localeCompare(String(b.timeExact || b.time || '')));
+      if (currentViewMode === 'studio') {
+        studioSelectedIso = targetDate;
+        studioCalYear = Number(pts[0]);
+        studioCalMonth = Number(pts[1]);
+        renderStudioView();
+      }
     }
     delete feedCacheBySheet[sheetName + '::0'];
     delete feedCacheBySheet[sheetName + '::1'];
@@ -3646,7 +4946,7 @@
           .createNewBookingChronological(sheetName, targetDate, timeStr, client, comm, contact, IS_ADMIN);
       },
       () => {
-        loadFeed(true);
+        syncActiveViewAfterMutation();
         if (fromPot || currentViewMode === 'poteryashki') {
           poteryashkiDataCache = null;
           loadPoteryashkiAdmin(true);
@@ -3979,6 +5279,1393 @@
       if (frame < 110) requestAnimationFrame(render); else ctx.clearRect(0, 0, w, h);
     }
     render();
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.1: ОПЕРАТИВНЫЙ ЭКРАН «СТУДИЯ», СТАТУСЫ, УМНЫЕ МЕССЕНДЖЕРЫ,
+  // ПЕРЕНОС, БЫСТРАЯ ПРАВКА И РЕДАКТИРУЕМЫЕ ШАБЛОНЫ СООБЩЕНИЙ
+  // =========================================================================
+
+  function getTodayIsoMskLocal() {
+    return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+  }
+
+  function showToast(msg, durationMs) {
+    const el = document.getElementById('toastBar');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastHideTimer) clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, durationMs || 2400);
+  }
+
+  function copyTextToClipboard(text) {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopyText(text));
+    }
+    return Promise.resolve(fallbackCopyText(text));
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderVisitStatusBadgeHtml(status) {
+    if (status === 'confirmed') return '<span class="st-badge confirmed" title="Подтвердила">✓</span>';
+    if (status === 'no_answer') return '<span class="st-badge no_answer" title="Не отвечает">⏳</span>';
+    return '';
+  }
+
+  // --- Умное извлечение имени и склонение мастера для персональных сообщений ---
+  function extractCleanFirstNameClientSide(rawName) {
+    const s = String(rawName || '')
+      .replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/@[a-zA-Z0-9_.-]+/g, ' ')
+      .replace(/[+0-9().,;:/\\|!?_"'\u00AB\u00BB]+/g, ' ')
+      .trim();
+    const noise = new Set(['вацап','ватсап','вотсап','whatsapp','wa','тг','tg','телеграм','телеграмм','вк','vk','макс','max','инст','инста','директ','новая','новый','новенькая','клиент','клиентка','подруга','мама','дочь','дочка','сестра','серт','сертификат','модель']);
+    const tokens = s.split(/\s+/).filter(w => w.length >= 2 && !noise.has(w.toLowerCase().replace(/ё/g, 'е')));
+    if (tokens.length === 0) return 'Здравствуйте';
+    // Если первое слово похоже на фамилию, а второе — имя, берём второе
+    const surnameRe = /(ова|ева|ина|ына|ская|цкая|енко|чук|ук|ов|ев|ский|цкий)$/i;
+    let pick = tokens[0];
+    if (tokens.length >= 2 && surnameRe.test(tokens[0]) && !surnameRe.test(tokens[1])) {
+      pick = tokens[1];
+    }
+    return pick.charAt(0).toUpperCase() + pick.slice(1).toLowerCase();
+  }
+
+  function masterToDativeRu(masterName) {
+    const low = String(masterName || '').trim().replace(/^\d+\s+/, '').toLowerCase();
+    if (low.indexOf('лид') === 0) return 'Лиде';
+    if (low.indexOf('верон') === 0 || low === 'ника') return 'Веронике';
+    if (low.indexOf('люд') === 0) return 'Люде';
+    return String(masterName || '').trim().replace(/^\d+\s+/, '') || 'мастеру';
+  }
+
+  function formatFriendlyDateForMsg(isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+    const todayIso = getTodayIsoMskLocal();
+    const tParts = todayIso.split('-');
+    const tmrDt = new Date(Date.UTC(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]) + 1));
+    const tmrIso = tmrDt.toISOString().slice(0, 10);
+    const pts = isoDate.split('-');
+    const dayHuman = `${Number(pts[2])} ${MONTHS_GEN_RU[Number(pts[1])]}`;
+    if (isoDate === todayIso) return 'сегодня, ' + dayHuman;
+    if (isoDate === tmrIso) return 'завтра, ' + dayHuman;
+    return dayHuman;
+  }
+
+  function buildReminderMessageText(item) {
+    const tpl = (messageTemplates && messageTemplates.reminder) ? messageTemplates.reminder : DEFAULT_MSG_TEMPLATES.reminder;
+    const firstName = extractCleanFirstNameClientSide(item.client);
+    const dateHuman = formatFriendlyDateForMsg(item.isoDate || '');
+    const timeStr = item.timeExact || item.time || '';
+    const masterDat = masterToDativeRu(item.masterName || item.sheetName || '');
+    const cleanSvc = String(item.comment || '')
+      .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
+      .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
+      .trim();
+
+    let out = tpl
+      .replace(/\{имя\}/gi, firstName)
+      .replace(/\{дата\}/gi, dateHuman)
+      .replace(/\{время\}/gi, timeStr)
+      .replace(/\{мастер\}/gi, masterDat)
+      .replace(/\{услуга\}/gi, cleanSvc);
+    return out.replace(/\s{2,}/g, ' ').trim();
+  }
+
+  function buildPoteryashkaMessageText(item) {
+    const tpl = (messageTemplates && messageTemplates.poteryashka) ? messageTemplates.poteryashka : DEFAULT_MSG_TEMPLATES.poteryashka;
+    const firstName = extractCleanFirstNameClientSide(item.client);
+    const masterDat = masterToDativeRu(item.master || '');
+    let prizeText = '';
+    const noteStr = String(item.note || '');
+    const mPrize = noteStr.match(/подарок рулетки\s*:\s*([^|]+)/i);
+    if (mPrize && mPrize[1]) {
+      prizeText = 'Напоминаем, у вас сохранён подарок из рулетки: ' + mPrize[1].trim() + '.';
+    }
+    let out = tpl
+      .replace(/\{имя\}/gi, firstName)
+      .replace(/\{мастер\}/gi, masterDat)
+      .replace(/\{подарок\}/gi, prizeText);
+    return out.replace(/\s{2,}/g, ' ').trim();
+  }
+
+  // --- Умный парсер кривых контактов: телефоны с тире/скобками, ТГ по номеру или @нику, ВК, WA, MAX, пустые/мусор ---
+  function parseClientContactSmart(clientName, rawContact) {
+    const nameStr = String(clientName || '');
+    const contStr = String(rawContact || '').trim();
+    const combined = (contStr + ' ' + nameStr).trim();
+    const lowAll = combined.toLowerCase();
+
+    // Определяем подсказку приоритетного канала из имени или контакта
+    let preferred = '';
+    if (/(^|[\s,(])(тг|tg|телеграм|telegram)([\s,).:]|$)/i.test(combined) || /t\.me|telegram\.me|@/i.test(contStr)) {
+      preferred = 'tg';
+    } else if (/(^|[\s,(])(вацап|ватсап|вотсап|whatsapp|wa)([\s,).:]|$)/i.test(combined) || /wa\.me|whatsapp/i.test(contStr)) {
+      preferred = 'wa';
+    } else if (/(^|[\s,(])(вк|vk)([\s,).:]|$)/i.test(combined) || /vk\.com|vk\.me|vk\.ru/i.test(contStr)) {
+      preferred = 'vk';
+    } else if (/(^|[\s,(])(макс|max)([\s,).:]|$)/i.test(combined) || /max\.ru/i.test(contStr)) {
+      preferred = 'max';
+    }
+
+    // 1. Извлекаем VK-хэндл (исправляем m.vk.com, vk.ru, обрезаем ?параметры)
+    let vkHandle = '';
+    const vkUrlM = combined.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:vk\.com|vk\.me|vk\.ru)\/([a-zA-Z0-9._-]+)/i);
+    if (vkUrlM) {
+      vkHandle = vkUrlM[1].replace(/[/?#.,;)]+$/, '');
+    } else {
+      const vkIdM = contStr.match(/\b(id\d{5,})\b/i);
+      if (vkIdM) vkHandle = vkIdM[1];
+    }
+
+    // 2. Извлекаем Telegram @username / t.me/...
+    let tgUser = '';
+    const tgUrlM = combined.match(/(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/([a-zA-Z0-9_]{3,})/i);
+    if (tgUrlM && tgUrlM[1].toLowerCase() !== 'joinchat') {
+      tgUser = tgUrlM[1];
+    } else {
+      const atM = combined.match(/(?:^|[\s,(])@([a-zA-Z0-9_]{3,})/);
+      if (atM) tgUser = atM[1];
+    }
+
+    // 3. Извлекаем MAX-ссылку (если указана явно)
+    let maxUrl = '';
+    const maxM = combined.match(/(?:https?:\/\/)?(?:www\.)?(max\.ru\/[^\s,)]+)/i);
+    if (maxM) maxUrl = 'https://' + maxM[1];
+
+    // 4. Извлекаем телефон (любые тире, скобки, пробелы, точки, 8/7/+7/10 цифр)
+    let phoneClean = ''; // формат 79991234567
+    let phoneDisplay = '';
+    // Сначала пробуем из wa.me/7999... или phone=7999...
+    const waPhoneM = combined.match(/(?:wa\.me\/|phone=)\+?(\d{10,15})/i);
+    const phoneSource = waPhoneM ? waPhoneM[1] : contStr;
+    // Вырезаем даты и VK id перед поиском цифр телефона
+    const cleanedForDigits = phoneSource
+      .replace(/id\d{4,}/gi, ' ')
+      .replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, ' ')
+      .replace(/https?:\/\/\S+/gi, ' ');
+    const phoneCandidates = cleanedForDigits.match(/(?:\+?\d[\d\s\-().]{8,}\d)/g) || [];
+    let rawDigits = '';
+    for (let i = 0; i < phoneCandidates.length; i++) {
+      const d = phoneCandidates[i].replace(/\D/g, '');
+      if (d.length >= 10 && d.length <= 15) {
+        rawDigits = d;
+        break;
+      }
+    }
+    if (!rawDigits && !vkHandle && !tgUser) {
+      // Фоллбэк: пробуем достать телефон из имени клиента (если вбили номер в столбец D)
+      const nameCand = nameStr.replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, ' ').match(/(?:\+?\d[\d\s\-().]{8,}\d)/);
+      if (nameCand) {
+        const d2 = nameCand[0].replace(/\D/g, '');
+        if (d2.length >= 10 && d2.length <= 15) rawDigits = d2;
+      }
+    }
+
+    if (rawDigits) {
+      if (rawDigits.length === 11 && rawDigits[0] === '8') {
+        phoneClean = '7' + rawDigits.slice(1);
+      } else if (rawDigits.length === 10 && rawDigits[0] === '9') {
+        phoneClean = '7' + rawDigits;
+      } else {
+        phoneClean = rawDigits;
+      }
+      if (phoneClean.length === 11 && phoneClean[0] === '7') {
+        phoneDisplay = `+7 ${phoneClean.slice(1,4)} ${phoneClean.slice(4,7)}-${phoneClean.slice(7,9)}-${phoneClean.slice(9,11)}`;
+      } else {
+        phoneDisplay = '+' + phoneClean;
+      }
+    }
+
+    const hasRecognized = !!(phoneClean || tgUser || vkHandle || maxUrl);
+    return {
+      raw: contStr,
+      phoneClean: phoneClean,
+      phoneDisplay: phoneDisplay,
+      tgUser: tgUser,
+      vkHandle: vkHandle,
+      maxUrl: maxUrl,
+      preferred: preferred,
+      hasRecognized: hasRecognized
+    };
+  }
+
+  function renderMessengerButtonsInto(container, clientName, rawContact, messageText, opts) {
+    const options = opts || {};
+    container.innerHTML = '';
+    const parsed = parseClientContactSmart(clientName, rawContact);
+    const encText = encodeURIComponent(messageText || '');
+    const buttons = [];
+
+    // Telegram (по @нику ИЛИ по номеру телефона t.me/+7...)
+    if (parsed.tgUser || parsed.phoneClean) {
+      const tgTarget = parsed.tgUser ? parsed.tgUser : ('+' + parsed.phoneClean);
+      buttons.push({
+        key: 'tg',
+        label: 'Telegram',
+        cls: 'tg',
+        priority: parsed.preferred === 'tg' ? 0 : (parsed.tgUser ? 1 : 3),
+        onClick: () => {
+          copyTextToClipboard(messageText);
+          showToast(parsed.tgUser ? 'Открываю Telegram (текст готов)' : 'Текст скопирован · открываю Telegram по номеру');
+          window.open(`https://t.me/${tgTarget}?text=${encText}`, '_blank');
+        }
+      });
+    }
+
+    // WhatsApp (по номеру телефона)
+    if (parsed.phoneClean) {
+      buttons.push({
+        key: 'wa',
+        label: 'WhatsApp',
+        cls: 'wa',
+        priority: parsed.preferred === 'wa' ? 0 : 2,
+        onClick: () => {
+          copyTextToClipboard(messageText);
+          showToast('Открываю WhatsApp (текст готов)');
+          window.open(`https://wa.me/${parsed.phoneClean}?text=${encText}`, '_blank');
+        }
+      });
+    }
+
+    // VK (автозамена vk.com -> vk.me + копирование текста в буфер)
+    if (parsed.vkHandle) {
+      buttons.push({
+        key: 'vk',
+        label: 'VK',
+        cls: 'vk',
+        priority: parsed.preferred === 'vk' ? 0 : 1,
+        onClick: () => {
+          copyTextToClipboard(messageText);
+          showToast('Текст скопирован · открываю диалог VK');
+          window.open(`https://vk.me/${parsed.vkHandle}`, '_blank');
+        }
+      });
+    }
+
+    // MAX (если есть прямая ссылка max.ru — открывает её + копирует текст; если телефон — копирует текст для вставки в MAX)
+    if (parsed.maxUrl || (parsed.phoneClean && (parsed.preferred === 'max' || !options.compact))) {
+      buttons.push({
+        key: 'max',
+        label: 'MAX',
+        cls: 'max',
+        priority: parsed.preferred === 'max' ? 0 : 4,
+        onClick: () => {
+          copyTextToClipboard(messageText);
+          if (parsed.maxUrl) {
+            showToast('Текст скопирован · открываю MAX');
+            window.open(parsed.maxUrl, '_blank');
+          } else {
+            showToast('Текст для MAX скопирован — вставьте в чат');
+          }
+        }
+      });
+    }
+
+    // Звонок
+    if (parsed.phoneClean) {
+      buttons.push({
+        key: 'tel',
+        label: '📞',
+        cls: 'tel',
+        priority: 5,
+        onClick: () => {
+          window.location.href = `tel:+${parsed.phoneClean}`;
+        }
+      });
+    }
+
+    buttons.sort((a, b) => a.priority - b.priority);
+
+    buttons.forEach((b, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'msg-ch-btn ' + b.cls + (idx === 0 && parsed.preferred === b.key ? ' primary' : '');
+      btn.textContent = b.label;
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        b.onClick();
+      };
+      container.appendChild(btn);
+    });
+
+    // Кнопка «Скопировать номер» (удобно для MAX или закрытого ТГ)
+    if (parsed.phoneClean && !options.compact) {
+      const btnNum = document.createElement('button');
+      btnNum.type = 'button';
+      btnNum.className = 'msg-ch-btn copy';
+      btnNum.textContent = 'Номер';
+      btnNum.onclick = (e) => {
+        e.stopPropagation();
+        copyTextToClipboard('+' + parsed.phoneClean);
+        showToast('✓ Номер скопирован: ' + parsed.phoneDisplay);
+      };
+      container.appendChild(btnNum);
+    }
+
+    // Кнопка «Копировать текст» — доступна ВСЕГДА, даже если контакт пустой или нестандартный!
+    const btnCopy = document.createElement('button');
+    btnCopy.type = 'button';
+    btnCopy.className = 'msg-ch-btn copy' + (!parsed.hasRecognized ? ' primary' : '');
+    btnCopy.textContent = parsed.hasRecognized ? '📋 Текст' : '📋 Скопировать текст';
+    btnCopy.onclick = (e) => {
+      e.stopPropagation();
+      copyTextToClipboard(messageText);
+      showToast('✓ Текст сообщения скопирован');
+    };
+    container.appendChild(btnCopy);
+
+    if (!parsed.hasRecognized && !options.compact && typeof options.onAddContact === 'function') {
+      const btnAddC = document.createElement('button');
+      btnAddC.type = 'button';
+      btnAddC.className = 'msg-ch-btn';
+      btnAddC.style.color = 'var(--ios-blue)';
+      btnAddC.textContent = '＋ Контакт';
+      btnAddC.onclick = (e) => {
+        e.stopPropagation();
+        options.onAddContact();
+      };
+      container.appendChild(btnAddC);
+    }
+  }
+
+  function refreshActiveVisitAdminToolsUI() {
+    if (!activeItem || !IS_ADMIN) return;
+    const st = activeItem.visitStatus || '';
+    const btnC = document.getElementById('btnStatusConfirmed');
+    const btnN = document.getElementById('btnStatusNoAnswer');
+    btnC.className = 'status-pill-btn' + (st === 'confirmed' ? ' active-confirmed' : '');
+    btnN.className = 'status-pill-btn' + (st === 'no_answer' ? ' active-no_answer' : '');
+
+    const parsed = parseClientContactSmart(activeItem.client, activeItem.contact);
+    const contDisp = document.getElementById('visitContactDisplay');
+    if (parsed.phoneDisplay) {
+      contDisp.textContent = parsed.phoneDisplay + (parsed.tgUser ? (' · @' + parsed.tgUser) : '');
+    } else if (parsed.tgUser) {
+      contDisp.textContent = '@' + parsed.tgUser;
+    } else if (parsed.vkHandle) {
+      contDisp.textContent = 'vk.com/' + parsed.vkHandle;
+    } else if (parsed.raw) {
+      contDisp.textContent = 'Контакт: ' + parsed.raw;
+    } else {
+      contDisp.textContent = 'Контакт не указан';
+    }
+
+    const msgText = buildReminderMessageText(activeItem);
+    const rowEl = document.getElementById('visitMessengerRow');
+    renderMessengerButtonsInto(rowEl, activeItem.client, activeItem.contact, msgText, {
+      compact: false,
+      onAddContact: () => openEditVisitModal(true)
+    });
+  }
+
+  function toggleVisitStatusAction(targetStatus) {
+    if (!IS_ADMIN || !activeItem) return;
+    const newSt = (activeItem.visitStatus === targetStatus) ? '' : targetStatus;
+    activeItem.visitStatus = newSt;
+    refreshActiveVisitAdminToolsUI();
+
+    const sheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const isoDate = activeItem.isoDate || '';
+    const timeStr = activeItem.timeExact || activeItem.time || '';
+    const clientName = activeItem.client || '';
+
+    // Мгновенно синхронизируем статус в локальной ленте и студии
+    if (studioDataCache && studioDataCache.byDate && isoDate) {
+      const mBase = activeItem.masterName || sheetName.replace(/^\d+\s+/, '');
+      const dayBucket = studioDataCache.byDate[isoDate] && studioDataCache.byDate[isoDate][mBase];
+      if (dayBucket && dayBucket.items) {
+        dayBucket.items.forEach(it => {
+          if (it.rowNumber === activeItem.rowNumber && it.client === clientName) it.visitStatus = newSt;
+        });
+      }
+    }
+    feedDays.forEach(d => {
+      if (d.isoDate === isoDate) {
+        d.items.forEach(it => {
+          if (it.rowNumber === activeItem.rowNumber && it.client === clientName) it.visitStatus = newSt;
+        });
+      }
+    });
+
+    if (currentViewMode === 'studio') renderStudioView();
+    else renderFeed(getTodayIsoMskLocal());
+
+    showToast(
+      newSt === 'confirmed' ? '✓ Статус: Подтвердила'
+      : (newSt === 'no_answer' ? '⏳ Статус: Не отвечает' : 'Статус сброшен')
+    );
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .setVisitConfirmationStatus(sheetName, isoDate, timeStr, clientName, newSt);
+      },
+      null
+    );
+  }
+
+  // --- ОПЕРАТИВНЫЙ ЭКРАН «СТУДИЯ» (ВСЕ 3 МАСТЕРА НА ОДНОМ ЭКРАНЕ + ПОИСК + ПОДСКАЗКА ОКОН ОТ 1.5 Ч) ---
+  function loadStudioOverview(silentBackground) {
+    if (!IS_ADMIN) return;
+    const refreshBtn = document.getElementById('btnRefreshFeed');
+    const stEl = document.getElementById('studioStatusMsg');
+    if (refreshBtn) refreshBtn.classList.add('is-spinning');
+
+    if (studioDataCache) {
+      renderStudioView();
+    } else if (!silentBackground) {
+      stEl.style.display = 'block';
+      stEl.textContent = 'Загрузка студии...';
+      document.getElementById('studioDayContainer').innerHTML = '';
+    }
+
+    const needDir = (clientDirectory.length === 0);
+    google.script.run
+      .withSuccessHandler(data => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        stEl.style.display = 'none';
+        studioDataCache = data;
+        if (data.messageTemplates) {
+          messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...data.messageTemplates };
+        }
+        if (data.clientDirectory && data.clientDirectory.length > 0) {
+          clientDirectory = data.clientDirectory;
+        }
+        if (data.nextMonthDefault) nextMonthDefaultObj = data.nextMonthDefault;
+        ROULETTE_ENABLED = !!data.rouletteEnabled;
+        if (typeof data.poteryashkiNeedCount === 'number') {
+          updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
+        }
+        if (data.busyMapsBySheet) {
+          Object.keys(data.busyMapsBySheet).forEach(sk => {
+            busyMapCacheBySheet[sk] = data.busyMapsBySheet[sk];
+          });
+        }
+        if (!studioSelectedIso) {
+          studioSelectedIso = data.todayIso || getTodayIsoMskLocal();
+          const pts = studioSelectedIso.split('-');
+          studioCalYear = Number(pts[0]);
+          studioCalMonth = Number(pts[1]);
+        }
+        renderStudioView();
+      })
+      .withFailureHandler(err => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        if (!studioDataCache) {
+          stEl.style.display = 'block';
+          stEl.textContent = 'Ошибка: ' + (err && err.message ? err.message : String(err));
+        }
+      })
+      .getStudioOverviewFeed(needDir);
+  }
+
+  function shiftStudioCalMonth(delta) {
+    studioCalMonth += delta;
+    if (studioCalMonth > 12) { studioCalMonth = 1; studioCalYear++; }
+    if (studioCalMonth < 1) { studioCalMonth = 12; studioCalYear--; }
+    renderStudioView();
+  }
+
+  function selectStudioDate(isoDate) {
+    studioSelectedIso = isoDate;
+    const pts = isoDate.split('-');
+    studioCalYear = Number(pts[0]);
+    studioCalMonth = Number(pts[1]);
+    renderStudioView();
+  }
+
+  function jumpStudioToToday() {
+    const t = (studioDataCache && studioDataCache.todayIso) ? studioDataCache.todayIso : getTodayIsoMskLocal();
+    selectStudioDate(t);
+  }
+
+  function jumpStudioToTomorrow() {
+    let tmr = studioDataCache && studioDataCache.tomorrowIso;
+    if (!tmr) {
+      const p = getTodayIsoMskLocal().split('-');
+      tmr = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + 1)).toISOString().slice(0, 10);
+    }
+    selectStudioDate(tmr);
+  }
+
+  function timeStrToMinutes(tStr) {
+    const m = String(tStr || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return -1;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
+  function formatGapDurationRu(diffMin) {
+    const h = Math.floor(diffMin / 60);
+    const m = diffMin % 60;
+    if (m === 0) return `${h} ч`;
+    return `${h} ч ${m} мин`;
+  }
+
+  function renderStudioView() {
+    if (!studioDataCache) return;
+    const todayIso = studioDataCache.todayIso || getTodayIsoMskLocal();
+    const tomorrowIso = studioDataCache.tomorrowIso || '';
+    const masters = studioDataCache.masters || [];
+    const byDate = studioDataCache.byDate || {};
+
+    // Обновляем кнопки быстрого перехода «Сегодня» / «Завтра (подтв. X/Y)»
+    const btnToday = document.getElementById('btnStudioToday');
+    const btnTmr = document.getElementById('btnStudioTomorrow');
+    btnToday.classList.toggle('active', studioSelectedIso === todayIso);
+    btnTmr.classList.toggle('active', studioSelectedIso === tomorrowIso);
+
+    let tmrTotal = 0, tmrConf = 0;
+    if (tomorrowIso && byDate[tomorrowIso]) {
+      masters.forEach(m => {
+        const b = byDate[tomorrowIso][m.name];
+        if (b && b.items) {
+          b.items.forEach(it => {
+            if (!it.isTraining && it.client) {
+              tmrTotal++;
+              if (it.visitStatus === 'confirmed') tmrConf++;
+            }
+          });
+        }
+      });
+    }
+    btnTmr.textContent = tmrTotal > 0 ? `Завтра (${tmrConf}/${tmrTotal})` : 'Завтра';
+
+    // Рендер календаря с 3 индикаторами (Лида / Вероника / Люда)
+    document.getElementById('studioCalTitle').textContent = `${MONTH_NAMES_NOM[studioCalMonth]} ${studioCalYear}`;
+    const grid = document.getElementById('studioCalGrid');
+    grid.innerHTML = '';
+
+    const daysInMonth = new Date(studioCalYear, studioCalMonth, 0).getDate();
+    const firstWeekday = (new Date(studioCalYear, studioCalMonth - 1, 1).getDay() + 6) % 7;
+    const mPrefix = `${studioCalYear}-${String(studioCalMonth).padStart(2, '0')}`;
+
+    for (let e = 0; e < firstWeekday; e++) grid.appendChild(document.createElement('div'));
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${mPrefix}-${String(d).padStart(2, '0')}`;
+      const dayData = byDate[iso] || {};
+      let offCount = 0;
+      const dotsHtml = masters.map(m => {
+        const mb = dayData[m.name];
+        if (mb && mb.isDayOff) {
+          offCount++;
+          return '<span class="studio-m-dot off"></span>';
+        }
+        const cnt = (mb && mb.items) ? mb.items.filter(x => !x.isTraining).length : 0;
+        if (cnt >= 4) return '<span class="studio-m-dot busy"></span>';
+        if (cnt >= 1) return '<span class="studio-m-dot work"></span>';
+        return '<span class="studio-m-dot free"></span>';
+      }).join('');
+
+      const cell = document.createElement('div');
+      cell.className = 'studio-day-cell';
+      if (iso === todayIso) cell.classList.add('is-today');
+      if (iso === studioSelectedIso) cell.classList.add('active-date');
+      if (masters.length > 0 && offCount === masters.length) cell.classList.add('all-off');
+      cell.innerHTML = `<span>${d}</span><div class="studio-m-dots">${dotsHtml}</div>`;
+      cell.onclick = () => selectStudioDate(iso);
+      grid.appendChild(cell);
+    }
+
+    // Рендер выбранного дня по всем 3 мастерам
+    const container = document.getElementById('studioDayContainer');
+    container.innerHTML = '';
+    if (!studioSelectedIso) return;
+
+    const pts = studioSelectedIso.split('-');
+    const yr = Number(pts[0]), mo = Number(pts[1]), dy = Number(pts[2]);
+    const wDay = WEEKDAYS_RU[new Date(yr, mo - 1, dy).getDay()];
+    const curYr = Number(todayIso.split('-')[0]);
+    const yrSuffix = (yr !== curYr) ? ` ${yr}` : '';
+    const dayPill = (studioSelectedIso === todayIso)
+      ? '<span class="today-pill">Сегодня</span>'
+      : (studioSelectedIso === tomorrowIso ? '<span class="today-pill" style="background:var(--ios-orange); color:#000;">Завтра</span>' : '');
+
+    const hdr = document.createElement('div');
+    hdr.className = 'studio-day-heading';
+    hdr.innerHTML = `<div class="day-title-text"><span>${dy} ${MONTHS_GEN_RU[mo]}${yrSuffix}, ${wDay}</span>${dayPill}</div>`;
+    container.appendChild(hdr);
+
+    const dayMap = byDate[studioSelectedIso] || {};
+    const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
+
+    masters.forEach(m => {
+      const bucket = dayMap[m.name] || { isDayOff: false, items: [] };
+      const items = bucket.items || [];
+      const clientCount = items.filter(x => !x.isTraining).length;
+
+      const card = document.createElement('div');
+      card.className = 'studio-master-card';
+
+      const mHdr = document.createElement('div');
+      mHdr.className = 'studio-master-hdr';
+      const badgeHtml = bucket.isDayOff
+        ? '<span class="studio-count-pill off">Выходной</span>'
+        : `<span class="studio-count-pill">${clientCount}</span>`;
+      mHdr.innerHTML = `<div class="studio-master-name"><span>${escapeHtmlText(m.name)}</span>${badgeHtml}</div>`;
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'studio-add-btn';
+      addBtn.textContent = '＋ Записать';
+      addBtn.onclick = () => openNewBookingModalPreset(m.sheetName, studioSelectedIso, '', '');
+      mHdr.appendChild(addBtn);
+      card.appendChild(mHdr);
+
+      if (items.length === 0) {
+        const emp = document.createElement('div');
+        emp.className = 'studio-empty-row';
+        emp.textContent = bucket.isDayOff ? 'У мастера выходной' : 'Записей пока нет — день свободен';
+        card.appendChild(emp);
+      } else {
+        let prevMins = -1;
+        items.forEach(item => {
+          const curMins = timeStrToMinutes(item.timeExact || item.time);
+          // Подсказка окна от 1.5 часов (90 минут) между записями одного мастера
+          if (prevMins !== -1 && curMins !== -1 && (curMins - prevMins) >= 90) {
+            const gapDiv = document.createElement('div');
+            gapDiv.className = 'studio-gap-divider';
+            gapDiv.textContent = `··· ${formatGapDurationRu(curMins - prevMins)} между записями ···`;
+            card.appendChild(gapDiv);
+          }
+          if (curMins !== -1) prevMins = curMins;
+
+          const row = document.createElement('div');
+          row.className = 'ios-slot-row' + (item.isTraining ? ' training-row' : '');
+          row.onclick = () => openVisitModalForItem(item, studioSelectedIso);
+
+          const stBadgeHtml = !item.isTraining ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+          let rightHtml = '';
+          if (item.isTraining) {
+            rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
+          } else if (isRemoteAdminOnly) {
+            if (item.sumLocked) {
+              rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill paid">✓ Оплачено</span></div>`;
+            } else if (studioSelectedIso <= todayIso) {
+              rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill unpaid">Нет оплаты</span></div>`;
+            } else {
+              rightHtml = `<div class="slot-right-col" style="color:var(--ios-dim); font-size:16px;">›</div>`;
+            }
+          } else {
+            rightHtml = `
+              <div class="slot-right-col">
+                ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+                ${item.sumLocked
+                  ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
+                  : `<span class="sum-add-pill">+ Сумма</span>`
+                }
+              </div>
+            `;
+          }
+
+          row.innerHTML = `
+            <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
+            <div class="slot-main-col">
+              <div class="slot-client-name">${escapeHtmlText(item.client)}${stBadgeHtml}</div>
+              ${item.comment && !item.isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
+            </div>
+            ${rightHtml}
+          `;
+          card.appendChild(row);
+        });
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  // --- Мгновенный глобальный поиск по студии (записи + база клиентов) ---
+  function clearStudioSearch() {
+    document.getElementById('studioSearchInput').value = '';
+    document.getElementById('studioSearchClearBtn').style.display = 'none';
+    document.getElementById('studioSearchResults').style.display = 'none';
+  }
+
+  function onStudioSearchInput() {
+    const inp = document.getElementById('studioSearchInput');
+    const clearBtn = document.getElementById('studioSearchClearBtn');
+    const resBox = document.getElementById('studioSearchResults');
+    const q = inp.value.trim().toLowerCase();
+    clearBtn.style.display = q ? 'flex' : 'none';
+
+    if (q.length < 2) {
+      resBox.style.display = 'none';
+      return;
+    }
+
+    const qDigits = q.replace(/\D/g, '');
+    const todayIso = (studioDataCache && studioDataCache.todayIso) ? studioDataCache.todayIso : getTodayIsoMskLocal();
+    const matchedVisits = [];
+
+    if (studioDataCache && studioDataCache.byDate) {
+      const dates = Object.keys(studioDataCache.byDate).sort();
+      dates.forEach(iso => {
+        if (iso < todayIso) return;
+        const mMap = studioDataCache.byDate[iso];
+        Object.keys(mMap).forEach(mName => {
+          (mMap[mName].items || []).forEach(it => {
+            if (it.isTraining || !it.client) return;
+            const hitName = it.client.toLowerCase().indexOf(q) !== -1;
+            const hitCont = it.contact && (
+              it.contact.toLowerCase().indexOf(q) !== -1 ||
+              (qDigits.length >= 3 && it.contact.replace(/\D/g, '').indexOf(qDigits) !== -1)
+            );
+            if (hitName || hitCont) matchedVisits.push(it);
+          });
+        });
+      });
+    }
+
+    const matchedClients = (clientDirectory || []).filter(c => {
+      const hitName = c.name.toLowerCase().indexOf(q) !== -1;
+      const hitCont = c.contact && (
+        c.contact.toLowerCase().indexOf(q) !== -1 ||
+        (qDigits.length >= 3 && c.contact.replace(/\D/g, '').indexOf(qDigits) !== -1)
+      );
+      return hitName || hitCont;
+    }).slice(0, 6);
+
+    resBox.innerHTML = '';
+    if (matchedVisits.length === 0 && matchedClients.length === 0) {
+      resBox.innerHTML = '<div style="padding:14px; text-align:center; color:var(--ios-muted); font-size:13px;">Ничего не найдено</div>';
+      resBox.style.display = 'block';
+      return;
+    }
+
+    if (matchedVisits.length > 0) {
+      const h1 = document.createElement('div');
+      h1.className = 'search-sec-hdr';
+      h1.textContent = 'Ближайшие записи (' + matchedVisits.length + ')';
+      resBox.appendChild(h1);
+
+      matchedVisits.slice(0, 8).forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'search-res-row';
+        row.innerHTML = `
+          <div class="search-res-main">
+            <div class="search-res-title">${escapeHtmlText(it.client)}${renderVisitStatusBadgeHtml(it.visitStatus)}</div>
+            <div class="search-res-sub">${escapeHtmlText(formatFriendlyDateForMsg(it.isoDate))} · ${escapeHtmlText(it.time)} · ${escapeHtmlText(it.masterName)}${it.comment ? (' (' + escapeHtmlText(it.comment) + ')') : ''}</div>
+          </div>
+          <span class="search-res-tag">Открыть ›</span>
+        `;
+        row.onclick = () => {
+          selectStudioDate(it.isoDate);
+          clearStudioSearch();
+          openVisitModalForItem(it, it.isoDate);
+        };
+        resBox.appendChild(row);
+      });
+    }
+
+    if (matchedClients.length > 0) {
+      const h2 = document.createElement('div');
+      h2.className = 'search-sec-hdr';
+      h2.textContent = 'База клиентов';
+      resBox.appendChild(h2);
+
+      matchedClients.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'search-res-row';
+        row.innerHTML = `
+          <div class="search-res-main">
+            <div class="search-res-title">${escapeHtmlText(c.name)}</div>
+            <div class="search-res-sub">${escapeHtmlText(c.contact || 'Без контакта')}</div>
+          </div>
+          <span class="search-res-tag">＋ Записать</span>
+        `;
+        row.onclick = () => {
+          clearStudioSearch();
+          const defSheet = document.getElementById('newBookMasterSelect').value || document.getElementById('sheetSelect').value;
+          openNewBookingModalPreset(defSheet, studioSelectedIso || '', '', '', c.name, c.contact || '');
+        };
+        resBox.appendChild(row);
+      });
+    }
+
+    resBox.style.display = 'block';
+  }
+
+  function openNewBookingModalPreset(sheetName, isoDate, timeStr, commentStr, presetClient, presetContact) {
+    if (!IS_ADMIN) return;
+    newBookingFromPoteryashka = null;
+    document.getElementById('newBookingModalTitle').textContent = presetClient ? ('Запись · ' + presetClient) : 'Новая запись';
+    const sel = document.getElementById('newBookMasterSelect');
+    if (sheetName) {
+      const matched = findMasterSheetOptionByName(sheetName.replace(/^\d+\s+/, ''));
+      sel.value = matched || sheetName;
+    }
+    const chosenSheet = sel.value;
+    const targetIso = isoDate || '';
+    const nowMsk = new Date(Date.now() + 3 * 3600000);
+    const initY = targetIso ? parseInt(targetIso.split('-')[0], 10) : nowMsk.getUTCFullYear();
+    const initM = targetIso ? parseInt(targetIso.split('-')[1], 10) : (nowMsk.getUTCMonth() + 1);
+
+    if (busyMapCacheBySheet[chosenSheet]) {
+      newBookBusyMap = busyMapCacheBySheet[chosenSheet];
+    } else if (chosenSheet === document.getElementById('sheetSelect').value) {
+      newBookBusyMap = calendarBusyMap;
+    } else {
+      newBookBusyMap = {};
+    }
+
+    initPickerCalendar('newBook', initY, initM, targetIso);
+    if (!busyMapCacheBySheet[chosenSheet]) {
+      syncNewBookMasterBusyMap(chosenSheet);
+    }
+
+    const tMatch = String(timeStr || '').match(/^(\d{2}):(\d{2})$/);
+    if (tMatch) {
+      document.getElementById('newBookHour').value = tMatch[1];
+      refreshAvailableMinutes('newBook');
+      document.getElementById('newBookMin').value = tMatch[2];
+    }
+
+    document.getElementById('newBookClient').value = presetClient || '';
+    document.getElementById('newBookContact').value = presetContact || '';
+    document.getElementById('newBookComment').value = commentStr || '';
+    syncServiceCodeChips('newBookComment');
+    document.getElementById('clientAcDropdown').style.display = 'none';
+    setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
+    document.getElementById('newBookingModal').classList.add('active');
+  }
+
+  // --- ПЕРЕНОС ЗАПИСИ (RESCHEDULE) ---
+  function openRescheduleModal() {
+    if (!IS_ADMIN || !activeItem) return;
+    if (activeItem.sumLocked) {
+      alert('По этому визиту уже внесена оплата — перенос недоступен.');
+      return;
+    }
+    const srcSheet = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const masterBase = activeItem.masterName || srcSheet.replace(/^\d+\s+/, '');
+    document.getElementById('rescheduleModalTitle').textContent = 'Перенос · ' + activeItem.client;
+    document.getElementById('rescheduleFromInfo').textContent = `Сейчас: ${activeItem.colBText} · ${masterBase}`;
+
+    const rSel = document.getElementById('rescheduleMasterSelect');
+    const matchedOpt = findMasterSheetOptionByName(masterBase);
+    rSel.value = matchedOpt || srcSheet;
+
+    const chosenSheet = rSel.value;
+    if (busyMapCacheBySheet[chosenSheet]) {
+      rescheduleBusyMap = busyMapCacheBySheet[chosenSheet];
+    } else if (chosenSheet === document.getElementById('sheetSelect').value) {
+      rescheduleBusyMap = calendarBusyMap;
+    } else {
+      rescheduleBusyMap = {};
+      syncRescheduleMasterBusyMap(chosenSheet);
+    }
+
+    const baseIso = activeItem.isoDate || getTodayIsoMskLocal();
+    const pts = baseIso.split('-');
+    initPickerCalendar('reschedule', parseInt(pts[0], 10), parseInt(pts[1], 10), '');
+
+    const cleanComm = (activeItem.comment || '')
+      .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
+      .replace(/^[\s\/|]+|[\s\/|]+$/g, '')
+      .trim();
+    document.getElementById('rescheduleCommentInput').value = cleanComm;
+    syncServiceCodeChips('rescheduleCommentInput');
+    setBtnState(document.getElementById('btnConfirmReschedule'), 'idle', 'Перенести запись');
+    document.getElementById('rescheduleModal').classList.add('active');
+  }
+
+  function syncRescheduleMasterBusyMap(sheetName) {
+    if (busyMapCacheBySheet[sheetName]) {
+      rescheduleBusyMap = busyMapCacheBySheet[sheetName];
+      renderPickerCalendar('reschedule');
+      refreshAvailableHoursAndMinutes('reschedule');
+      return;
+    }
+    rescheduleBusyMap = {};
+    renderPickerCalendar('reschedule');
+    refreshAvailableHoursAndMinutes('reschedule');
+    google.script.run
+      .withSuccessHandler(res => {
+        if (res && res.sheetName) {
+          busyMapCacheBySheet[res.sheetName] = res.calendarBusyMap || {};
+          if (document.getElementById('rescheduleMasterSelect').value === res.sheetName) {
+            rescheduleBusyMap = busyMapCacheBySheet[res.sheetName];
+            renderPickerCalendar('reschedule');
+            refreshAvailableHoursAndMinutes('reschedule');
+          }
+        }
+      })
+      .getCalendarBusyMapForMaster(sheetName);
+  }
+
+  function onRescheduleMasterChange() {
+    const chosen = document.getElementById('rescheduleMasterSelect').value;
+    if (chosen) syncRescheduleMasterBusyMap(chosen);
+  }
+
+  function submitRescheduleAction() {
+    if (!IS_ADMIN || isSavingInProgress || !activeItem) return;
+    const targetSheet = document.getElementById('rescheduleMasterSelect').value;
+    const targetDate = document.getElementById('rescheduleDateInput').value;
+    const hh = document.getElementById('rescheduleHourSelect').value;
+    const mm = document.getElementById('rescheduleMinSelect').value || '00';
+    const comm = document.getElementById('rescheduleCommentInput').value.trim();
+
+    if (!targetDate) {
+      alert('Выберите новую дату в календаре.');
+      return;
+    }
+    if (!hh) return;
+
+    const timeStr = `${hh}:${mm}`;
+    const clash = hasExactTimeClashLocal(targetDate, timeStr, 'reschedule');
+    const isSameExactSlot = (
+      targetSheet.replace(/^\d+\s+/, '').toLowerCase() === (activeItem.masterName || (activeItem.sheetName || '').replace(/^\d+\s+/, '')).toLowerCase() &&
+      targetDate === activeItem.isoDate &&
+      timeStr === (activeItem.timeExact || activeItem.time)
+    );
+    if (clash && !isSameExactSlot) {
+      alert('На ' + timeStr + ' уже записано: ' + clash.client);
+      return;
+    }
+
+    const srcSheet = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const expClient = activeItem.client;
+    const expColB = activeItem.colBText;
+
+    const btn = document.getElementById('btnConfirmReschedule');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Переношу...', 0, 'Перенести запись');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Перенесено');
+        Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+        Object.keys(busyMapCacheBySheet).forEach(k => delete busyMapCacheBySheet[k]);
+        showToast('✓ Запись перенесена на ' + formatFriendlyDateForMsg(targetDate) + ' ' + timeStr);
+        setTimeout(() => {
+          closeModal('rescheduleModal');
+          closeModal('visitModal');
+          setBtnState(btn, 'idle', 'Перенести запись');
+          if (currentViewMode === 'studio') {
+            studioSelectedIso = targetDate;
+            const pts = targetDate.split('-');
+            studioCalYear = Number(pts[0]);
+            studioCalMonth = Number(pts[1]);
+          }
+          syncActiveViewAfterMutation();
+        }, 380);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Перенести запись');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .rescheduleBookingByAdmin(srcSheet, rowNum, expClient, expColB, targetSheet, targetDate, timeStr, comm, IS_ADMIN);
+  }
+
+  // --- БЫСТРАЯ ПРАВКА КАРТОЧКИ ЗАПИСИ (ИМЯ / КОНТАКТ / УСЛУГА) ---
+  function openEditVisitModal(focusContact) {
+    if (!IS_ADMIN || !activeItem) return;
+    document.getElementById('editVisitModalTitle').textContent = 'Изменить · ' + activeItem.colBText;
+    document.getElementById('editVisitClientInput').value = activeItem.client || '';
+    document.getElementById('editVisitContactInput').value = activeItem.contact || '';
+    document.getElementById('editVisitCommentInput').value = activeItem.comment || '';
+    syncServiceCodeChips('editVisitCommentInput');
+    setBtnState(document.getElementById('btnSaveVisitEdit'), 'idle', 'Сохранить');
+    document.getElementById('editVisitModal').classList.add('active');
+    if (focusContact) {
+      setTimeout(() => document.getElementById('editVisitContactInput').focus(), 80);
+    }
+  }
+
+  function submitEditVisitAction() {
+    if (!IS_ADMIN || isSavingInProgress || !activeItem) return;
+    const newClient = document.getElementById('editVisitClientInput').value.trim();
+    const newContact = document.getElementById('editVisitContactInput').value.trim();
+    const newComm = document.getElementById('editVisitCommentInput').value.trim();
+    if (!newClient) {
+      alert('Укажите имя клиента.');
+      return;
+    }
+
+    const sheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
+    const rowNum = activeItem.rowNumber;
+    const expClient = activeItem.client;
+    const expColB = activeItem.colBText;
+
+    const btn = document.getElementById('btnSaveVisitEdit');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, 'Сохранить');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        activeItem.client = newClient;
+        activeItem.contact = newContact;
+        activeItem.comment = newComm;
+
+        const masterBase = activeItem.masterName || sheetName.replace(/^\d+\s+/, '');
+        document.getElementById('modalClientTitle').textContent = `${activeItem.client} (${activeItem.colBText})`;
+        document.getElementById('modalMasterSub').textContent = 'Мастер: ' + masterBase + (activeItem.comment ? (' · ' + activeItem.comment) : '');
+        refreshActiveVisitAdminToolsUI();
+
+        setBtnState(btn, 'saved', '✓ Сохранено');
+        showToast('✓ Изменения сохранены');
+        Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+
+        setTimeout(() => {
+          closeModal('editVisitModal');
+          setBtnState(btn, 'idle', 'Сохранить');
+          syncActiveViewAfterMutation();
+        }, 350);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Сохранить');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .editBookingDetailsByAdmin(sheetName, rowNum, expClient, expColB, newClient, newContact, newComm, IS_ADMIN);
+  }
+
+  // --- РЕДАКТОР ШАБЛОНОВ СООБЩЕНИЙ ---
+  function openTemplatesModal() {
+    if (!IS_ADMIN) return;
+    document.getElementById('tplReminderInput').value = (messageTemplates && messageTemplates.reminder) || DEFAULT_MSG_TEMPLATES.reminder;
+    document.getElementById('tplPoteryashkaInput').value = (messageTemplates && messageTemplates.poteryashka) || DEFAULT_MSG_TEMPLATES.poteryashka;
+    setBtnState(document.getElementById('btnSaveTemplates'), 'idle', 'Сохранить шаблоны');
+    updateTemplatePreviews();
+    document.getElementById('templatesModal').classList.add('active');
+  }
+
+  function insertTemplateTag(textareaId, tagText) {
+    const ta = document.getElementById(textareaId);
+    if (!ta) return;
+    const start = ta.selectionStart || ta.value.length;
+    const end = ta.selectionEnd || ta.value.length;
+    const before = ta.value.slice(0, start);
+    const after = ta.value.slice(end);
+    const padBefore = (before && !/\s$/.test(before)) ? ' ' : '';
+    ta.value = before + padBefore + tagText + after;
+    const newPos = (before + padBefore + tagText).length;
+    ta.focus();
+    ta.setSelectionRange(newPos, newPos);
+    updateTemplatePreviews();
+  }
+
+  function updateTemplatePreviews() {
+    const rTpl = document.getElementById('tplReminderInput').value || '';
+    const pTpl = document.getElementById('tplPoteryashkaInput').value || '';
+
+    const rSample = rTpl
+      .replace(/\{имя\}/gi, 'Анна')
+      .replace(/\{дата\}/gi, 'завтра, 15 декабря')
+      .replace(/\{время\}/gi, '14:00')
+      .replace(/\{мастер\}/gi, 'Веронике')
+      .replace(/\{услуга\}/gi, 'Мип');
+
+    const pSample = pTpl
+      .replace(/\{имя\}/gi, 'Анна')
+      .replace(/\{мастер\}/gi, 'Веронике')
+      .replace(/\{подарок\}/gi, 'Напоминаем, у вас сохранён подарок из рулетки: ЗИМНИЙ SPA-УХОД.');
+
+    document.getElementById('tplReminderPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(rSample.replace(/\s{2,}/g, ' ').trim());
+    document.getElementById('tplPoteryashkaPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(pSample.replace(/\s{2,}/g, ' ').trim());
+  }
+
+  function resetDefaultTemplatesInModal() {
+    document.getElementById('tplReminderInput').value = DEFAULT_MSG_TEMPLATES.reminder;
+    document.getElementById('tplPoteryashkaInput').value = DEFAULT_MSG_TEMPLATES.poteryashka;
+    updateTemplatePreviews();
+  }
+
+  function saveMessageTemplatesAction() {
+    if (!IS_ADMIN || isSavingInProgress) return;
+    const newTpls = {
+      reminder: document.getElementById('tplReminderInput').value.trim() || DEFAULT_MSG_TEMPLATES.reminder,
+      poteryashka: document.getElementById('tplPoteryashkaInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashka
+    };
+    const btn = document.getElementById('btnSaveTemplates');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, 'Сохранить шаблоны');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        messageTemplates = newTpls;
+        setBtnState(btn, 'saved', '✓ Сохранено');
+        showToast('✓ Шаблоны обновлены для всей студии');
+        if (activeItem && document.getElementById('visitModal').classList.contains('active')) {
+          refreshActiveVisitAdminToolsUI();
+        }
+        if (currentViewMode === 'poteryashki' && poteryashkiDataCache) {
+          renderPoteryashkiData(poteryashkiDataCache);
+        }
+        setTimeout(() => {
+          closeModal('templatesModal');
+          setBtnState(btn, 'idle', 'Сохранить шаблоны');
+        }, 420);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Сохранить шаблоны');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .saveMessageTemplatesServer(newTpls);
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.2: КОМПАКТНЫЕ ТАБЫ МАСТЕРОВ, СВОРАЧИВАЕМЫЕ ВЫПЛАТЫ,
+  // СВАЙПАЕМЫЙ КАЛЕНДАРЬ МАСТЕРА (МЕСЯЦ / НЕДЕЛЯ) И НАВИГАЦИЯ ПО ДНЯМ
+  // =========================================================================
+
+  function renderMasterSwitchPills(sheets) {
+    const group = document.getElementById('masterPillsGroup');
+    if (!group) return;
+    group.innerHTML = '';
+    const sel = document.getElementById('sheetSelect');
+    const curVal = sel.value;
+    (sheets || []).forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'master-pill-btn' + (s === curVal ? ' active' : '');
+      btn.textContent = s.replace(/^\d+\s+/, '');
+      btn.dataset.sheet = s;
+      btn.onclick = () => {
+        if (sel.value === s) return;
+        sel.value = s;
+        syncMasterPillsActiveState();
+        onMasterSheetChange();
+      };
+      group.appendChild(btn);
+    });
+  }
+
+  function syncMasterPillsActiveState() {
+    const curVal = document.getElementById('sheetSelect').value;
+    document.querySelectorAll('#masterPillsGroup .master-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sheet === curVal);
+    });
+  }
+
+  function togglePayoutCard() {
+    payoutExpanded = !payoutExpanded;
+    const card = document.getElementById('payoutCardWrap');
+    if (card) card.classList.toggle('expanded', payoutExpanded);
+  }
+
+  function bindHorizontalSwipe(el, onSwipeLeft, onSwipeRight) {
+    if (!el) return;
+    let startX = 0, startY = 0, tracking = false;
+    el.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        if (dx < 0 && typeof onSwipeLeft === 'function') onSwipeLeft();
+        else if (dx > 0 && typeof onSwipeRight === 'function') onSwipeRight();
+      }
+    }, { passive: true });
+  }
+
+  function setScheduleListMode(mode) {
+    scheduleListMode = (mode === 'feed') ? 'feed' : 'day';
+    renderFeed(lastFeedTodayIso || getTodayIsoMskLocal());
+  }
+
+  function toggleMasterCalMode() {
+    scheduleCalMode = (scheduleCalMode === 'month') ? 'week' : 'month';
+    renderMasterCalendar();
+  }
+
+  function ensurePastLoadedIfNeeded(isoDateOrMonthPrefix) {
+    if (showPastDays) return;
+    const todayIso = lastFeedTodayIso || getTodayIsoMskLocal();
+    const curMonthStart = todayIso.slice(0, 7) + '-01';
+    if (isoDateOrMonthPrefix && isoDateOrMonthPrefix < curMonthStart) {
+      showPastDays = true;
+      const tBtn = document.getElementById('togglePastBtn');
+      if (tBtn) tBtn.textContent = 'Скрыть архив';
+      loadFeed(true);
+    }
+  }
+
+  function shiftMasterCal(delta) {
+    if (scheduleCalMode === 'week') {
+      shiftSelectedScheduleDay(delta * 7);
+      return;
+    }
+    scheduleCalMonth += delta;
+    if (scheduleCalMonth > 12) { scheduleCalMonth = 1; scheduleCalYear++; }
+    if (scheduleCalMonth < 1) { scheduleCalMonth = 12; scheduleCalYear--; }
+    const mPrefix = `${scheduleCalYear}-${String(scheduleCalMonth).padStart(2, '0')}-01`;
+    ensurePastLoadedIfNeeded(mPrefix);
+    renderMasterCalendar();
+  }
+
+  function shiftSelectedScheduleDay(deltaDays) {
+    const baseIso = scheduleSelectedIso || lastFeedTodayIso || getTodayIsoMskLocal();
+    const p = baseIso.split('-');
+    const dt = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + deltaDays));
+    const nextIso = dt.toISOString().slice(0, 10);
+    selectMasterCalDate(nextIso);
+  }
+
+  function jumpMasterCalToday() {
+    const tIso = lastFeedTodayIso || getTodayIsoMskLocal();
+    selectMasterCalDate(tIso);
+  }
+
+  function selectMasterCalDate(isoDate) {
+    scheduleSelectedIso = isoDate;
+    const pts = isoDate.split('-');
+    scheduleCalYear = Number(pts[0]);
+    scheduleCalMonth = Number(pts[1]);
+    ensurePastLoadedIfNeeded(isoDate);
+    renderMasterCalendar();
+
+    if (scheduleListMode === 'feed') {
+      const targetSec = document.querySelector(`#feedContainer .day-section[data-iso="${isoDate}"]`);
+      if (targetSec) {
+        targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      // Если в ленте этой даты нет (например, прошлый день или пустой день) — открываем её в режиме «Выбранный день»
+      scheduleListMode = 'day';
+    }
+    renderFeed(lastFeedTodayIso || getTodayIsoMskLocal());
+  }
+
+  function getMasterDayBusyStats(isoDate) {
+    const b = calendarBusyMap[isoDate];
+    const dayObj = feedDays.find(d => d.isoDate === isoDate);
+    let isOff = !!(b && b.isDayOff);
+    let hasTr = !!(b && b.hasTraining);
+    let count = 0;
+
+    if (b) {
+      if (typeof b.clientCount === 'number' && b.clientCount > 0) {
+        count = b.clientCount;
+      } else if (b.slots && b.slots.length > 0) {
+        count = b.slots.filter(s => !s.isTraining).length;
+      }
+    }
+    if (dayObj && dayObj.items) {
+      const realC = dayObj.items.filter(it => !it.isDayOff && !it.isTraining && !!it.client).length;
+      if (realC > count) count = realC;
+      if (dayObj.items.some(it => it.isDayOff)) isOff = true;
+      if (dayObj.items.some(it => it.isTraining)) hasTr = true;
+    }
+    return { isOff: isOff, hasTr: hasTr, count: count };
+  }
+
+  function renderMasterCalendar() {
+    const card = document.getElementById('masterCalCard');
+    const grid = document.getElementById('masterCalGrid');
+    const titleEl = document.getElementById('masterCalTitle');
+    const modeBtn = document.getElementById('btnMasterCalMode');
+    const todayBtn = document.getElementById('btnMasterCalToday');
+    const trLegend = document.getElementById('masterCalLegendTr');
+    if (!card || !grid) return;
+
+    const todayIso = lastFeedTodayIso || getTodayIsoMskLocal();
+    const selIso = scheduleSelectedIso || todayIso;
+
+    card.classList.toggle('week-mode', scheduleCalMode === 'week');
+    if (modeBtn) modeBtn.textContent = (scheduleCalMode === 'month') ? 'Неделя' : 'Месяц';
+    if (trLegend) trLegend.style.display = isCurrentMasterLida ? 'inline' : 'none';
+
+    const curMonthPrefix = todayIso.slice(0, 7);
+    const viewMonthPrefix = `${scheduleCalYear}-${String(scheduleCalMonth).padStart(2, '0')}`;
+    if (todayBtn) {
+      todayBtn.style.display = (selIso !== todayIso || viewMonthPrefix !== curMonthPrefix) ? 'inline-block' : 'none';
+    }
+
+    grid.innerHTML = '';
+
+    function createCalCell(iso, dayNum) {
+      const st = getMasterDayBusyStats(iso);
+      const cell = document.createElement('div');
+      cell.className = 'mcal-cell';
+      if (iso < todayIso) cell.classList.add('is-past');
+      if (st.isOff) cell.classList.add('is-dayoff');
+      if (iso === todayIso) cell.classList.add('is-today');
+      if (iso === selIso) cell.classList.add('is-selected');
+
+      let subHtml = '';
+      if (st.count > 0) {
+        subHtml = `<span class="mcal-cnt${st.count >= 4 ? ' busy' : ''}">${st.count}</span>`;
+      } else if (st.isOff) {
+        subHtml = '<span class="mcal-off-txt">вых</span>';
+      }
+
+      const trDot = st.hasTr ? '<span class="mcal-tr-dot"></span>' : '';
+      cell.innerHTML = `${trDot}<span class="mcal-num">${dayNum}</span><span class="mcal-sub">${subHtml}</span>`;
+      cell.onclick = () => selectMasterCalDate(iso);
+      return cell;
+    }
+
+    if (scheduleCalMode === 'week') {
+      const sp = selIso.split('-');
+      const selDt = new Date(Date.UTC(Number(sp[0]), Number(sp[1]) - 1, Number(sp[2])));
+      const wd = (selDt.getUTCDay() + 6) % 7; // 0=Пн .. 6=Вс
+      const monDt = new Date(Date.UTC(Number(sp[0]), Number(sp[1]) - 1, Number(sp[2]) - wd));
+      const sunDt = new Date(Date.UTC(monDt.getUTCFullYear(), monDt.getUTCMonth(), monDt.getUTCDate() + 6));
+      const m1 = monDt.getUTCMonth() + 1;
+      const m2 = sunDt.getUTCMonth() + 1;
+      titleEl.textContent = (m1 === m2)
+        ? `${MONTH_NAMES_NOM[m1]} ${monDt.getUTCFullYear()}`
+        : `${MONTH_NAMES_NOM[m1].slice(0, 3)}–${MONTH_NAMES_NOM[m2].slice(0, 3)} ${sunDt.getUTCFullYear()}`;
+
+      for (let i = 0; i < 7; i++) {
+        const dCur = new Date(Date.UTC(monDt.getUTCFullYear(), monDt.getUTCMonth(), monDt.getUTCDate() + i));
+        const iso = dCur.toISOString().slice(0, 10);
+        grid.appendChild(createCalCell(iso, dCur.getUTCDate()));
+      }
+      return;
+    }
+
+    // Полный месяц
+    titleEl.textContent = `${MONTH_NAMES_NOM[scheduleCalMonth]} ${scheduleCalYear}`;
+    const daysInMonth = new Date(scheduleCalYear, scheduleCalMonth, 0).getDate();
+    const firstWeekday = (new Date(scheduleCalYear, scheduleCalMonth - 1, 1).getDay() + 6) % 7;
+
+    for (let e = 0; e < firstWeekday; e++) {
+      grid.appendChild(document.createElement('div'));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${viewMonthPrefix}-${String(d).padStart(2, '0')}`;
+      grid.appendChild(createCalCell(iso, d));
+    }
   }
 
   window.addEventListener('DOMContentLoaded', initApp);
