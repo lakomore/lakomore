@@ -245,9 +245,9 @@
   }
 
   .ios-btn-small {
-    background: var(--ios-card);
-    border: 1px solid var(--ios-separator);
-    color: var(--ios-blue);
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #FFFFFF;
     padding: 7px 11px;
     border-radius: 9px;
     font-size: 13px;
@@ -328,11 +328,11 @@
     user-select: none;
   }
   .code-chip.active {
-    background: rgba(10, 132, 255, 0.24);
-    border-color: var(--ios-blue);
+    background: #3A3A3C;
+    border-color: rgba(255, 255, 255, 0.42);
     color: #fff;
   }
-  .code-chip:active { background: var(--ios-blue); color: #fff; }
+  .code-chip:active { background: #48484A; color: #fff; }
 
   /* Карточка выплат */
   .payout-card {
@@ -371,13 +371,13 @@
     width: 100%;
     padding: 13px;
     border-radius: 12px;
-    background: var(--ios-card);
-    color: var(--ios-blue);
+    background: var(--ios-elevated);
+    color: #FFFFFF;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     margin-bottom: 18px;
-    border: 1px solid var(--ios-separator);
+    border: 1px solid rgba(255, 255, 255, 0.13);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -409,7 +409,7 @@
   .ios-slot-row.training-row .slot-time-col { color: var(--ios-purple); }
   .ios-slot-row.training-row .slot-client-name { color: #e5b8ff; font-weight: 600; }
   .tr-mini-pill { background: rgba(191, 90, 242, 0.22); border: 1px solid rgba(191, 90, 242, 0.45); color: #e5b8ff; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; }
-  .sum-add-pill { background: var(--ios-elevated); color: var(--ios-blue); padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  .sum-add-pill { background: var(--ios-elevated); border: 1px solid rgba(255, 255, 255, 0.12); color: #FFFFFF; padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 
   /* Календарь выходных */
   .daysoff-view, .poteryashki-view { display: none; }
@@ -419,7 +419,7 @@
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11.5px; color: var(--ios-muted); font-weight: 600; margin-bottom: 6px; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .cal-day-btn { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--ios-separator); background: var(--ios-elevated); color: var(--ios-text); font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; user-select: none; }
-  .cal-day-btn.selected-off { background: rgba(48, 209, 88, 0.24); border-color: var(--ios-green); color: var(--ios-green); font-weight: 700; }
+  .cal-day-btn.selected-off { background: rgba(255, 69, 58, 0.22); border-color: var(--ios-red); color: #ff6961; font-weight: 700; }
   .cal-day-btn.active-tr-date {
     border-color: var(--ios-purple);
     box-shadow: 0 0 0 1.5px var(--ios-purple);
@@ -434,7 +434,7 @@
     position: absolute;
     bottom: 4px;
   }
-  .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ios-blue); }
+  .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ios-green); }
   .cal-dot-tr { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--ios-purple); }
 
   /* Переключатель Выходные / Тренировки (только для Лиды) */
@@ -458,12 +458,12 @@
     cursor: pointer;
   }
   .lida-cal-switch-btn.active-off {
-    background: rgba(48, 209, 88, 0.22);
-    color: var(--ios-green);
+    background: #3A3A3C;
+    color: #FFFFFF;
   }
   .lida-cal-switch-btn.active-tr {
-    background: rgba(191, 90, 242, 0.26);
-    color: #e5b8ff;
+    background: #3A3A3C;
+    color: #FFFFFF;
   }
   .cal-legend-row {
     display: flex;
@@ -539,7 +539,7 @@
     margin: 2px 4px 2px 0;
     cursor: pointer;
   }
-  .ios-btn-purple { background: var(--ios-purple); color: #fff; font-weight: 700; }
+  .ios-btn-purple { background: #3A3A3C; border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 700; }
   .admin-off-status.tr-badge { background: rgba(191, 90, 242, 0.2); color: #e5b8ff; }
 
   /* Карточки мастеров во вкладке Выходные у Админа / Лиды */
@@ -576,37 +576,115 @@
     line-height: 1.35;
   }
 
-  /* Потеряшки */
+  /* Потеряшки — компактный минималистичный список с раскрытием по нажатию */
   .pot-group-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--ios-muted);
-    margin: 14px 2px 8px;
-  }
-  .pot-group-title:first-child { margin-top: 0; }
-  .pot-card {
-    background: var(--ios-card);
-    border: 1px solid var(--ios-separator);
-    border-radius: 14px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-  }
-  .pot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
-  .pot-name { font-size: 15.5px; font-weight: 700; color: var(--ios-text); }
-  .pot-badge {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 7px;
-    background: rgba(255, 69, 58, 0.18);
-    color: #ff6961;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ios-muted);
+    margin: 14px 4px 7px;
+  }
+  .pot-group-title:first-child { margin-top: 2px; }
+  .pot-item {
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .pot-item:last-child { border-bottom: none; }
+  .pot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.14s ease;
+  }
+  .pot-row:active { background: var(--ios-elevated); }
+  .pot-item.expanded .pot-row { background: rgba(255, 255, 255, 0.03); }
+  .pot-row-main { min-width: 0; flex: 1; }
+  .pot-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ios-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pot-sub {
+    font-size: 12px;
+    color: var(--ios-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pot-row-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .pot-days {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ios-muted);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .pot-badge.done { background: rgba(10, 132, 255, 0.18); color: var(--ios-blue); }
-  .pot-meta { font-size: 13px; color: var(--ios-muted); line-height: 1.48; margin-bottom: 10px; }
-  .pot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pot-days.warn { color: var(--ios-orange); }
+  .pot-chev {
+    font-size: 11px;
+    color: var(--ios-dim);
+    transition: transform 0.18s ease;
+  }
+  .pot-item.expanded .pot-chev { transform: rotate(180deg); color: var(--ios-muted); }
+
+  .pot-drawer {
+    display: none;
+    padding: 10px 14px 13px;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .pot-item.expanded .pot-drawer { display: block; }
+  .pot-drawer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ios-muted);
+    margin-bottom: 9px;
+  }
+  .pot-drawer-contact {
+    color: #EBEBF0;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pot-drawer-note {
+    font-size: 12px;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 8px;
+    padding: 6px 9px;
+    margin-bottom: 9px;
+    line-height: 1.35;
+  }
+  .pot-actions-primary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .pot-actions-secondary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
   .pot-btn {
     border: none;
     border-radius: 9px;
@@ -621,22 +699,32 @@
     transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
   }
   .pot-btn:active:not(:disabled) { transform: scale(0.97); opacity: 0.8; }
-  .pot-btn:disabled { opacity: 0.6; cursor: default; }
-  .pot-btn.is-saved { background: #248A3D !important; color: #FFFFFF !important; opacity: 1 !important; }
-  .pot-click-area { cursor: pointer; border-radius: 10px; transition: opacity 0.14s ease; }
-  .pot-click-area:active { opacity: 0.72; }
-  .pot-book-cue { font-size: 12px; font-weight: 600; color: var(--ios-blue); margin-top: 2px; }
-  .pot-btn-book { background: var(--ios-blue); color: #fff; }
-  .pot-btn-msg { background: rgba(10, 132, 255, 0.18); color: var(--ios-blue); }
-  .pot-btn-later { background: rgba(255, 159, 10, 0.18); color: var(--ios-orange); }
-  .pot-btn-stop { background: rgba(255, 69, 58, 0.16); color: #ff6961; }
-  .pot-badge.postponed { background: rgba(255, 159, 10, 0.18); color: var(--ios-orange); }
+  .pot-btn:disabled { opacity: 0.55; cursor: default; }
+  .pot-btn.is-saved { background: #248A3D !important; color: #FFFFFF !important; border-color: transparent !important; opacity: 1 !important; }
+  .pot-btn-primary { background: #3A3A3C; border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 700; }
+  .pot-btn-neutral { background: #2C2C2E; border: 1px solid rgba(255, 255, 255, 0.11); color: #FFFFFF; }
+  .pot-btn-quiet {
+    background: #242426;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #EBEBF0;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .pot-btn-quiet-danger {
+    background: #242426;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #FF6961;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
   .pot-postponed-toggle {
     width: 100%;
     background: var(--ios-card);
     border: 1px solid var(--ios-separator);
     color: var(--ios-muted);
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
@@ -644,7 +732,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 14px;
+    margin-top: 12px;
   }
   .pot-postponed-toggle:active { background: var(--ios-elevated); }
 
@@ -690,7 +778,8 @@
   .picker-day-cell.day-off-cell { background: rgba(255, 69, 58, 0.14); color: #ff6961; }
   .picker-day-cell.tr-day-cell { }
   .picker-busy-dots { display: flex; gap: 2px; position: absolute; bottom: 3px; }
-  .picker-busy-dots span { width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--ios-orange); }
+  .picker-busy-dots span { width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--ios-green); }
+  .picker-busy-dots span.busy-dot { background: var(--ios-orange); }
   .picker-busy-dots span.tr-dot { background: var(--ios-purple); }
   .picker-day-cell.active-date .picker-busy-dots span { background: #fff; }
   .day-busy-preview { background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12px; line-height: 1.4; color: var(--ios-muted); }
@@ -791,11 +880,11 @@
     color: #FFFFFF !important;
     opacity: 1 !important;
   }
-  .ios-btn-blue { background: var(--ios-blue); }
-  .ios-btn-green { background: var(--ios-green); color: #000; font-weight: 700; }
-  .ios-btn-orange { background: var(--ios-orange); color: #000; font-weight: 700; }
-  .ios-btn-ghost { background: var(--ios-elevated); color: var(--ios-muted); margin-bottom: 0; }
-  .ios-btn-danger-soft { background: rgba(255, 69, 58, 0.14); color: #ff6961; border: 1px solid rgba(255, 69, 58, 0.28); }
+  .ios-btn-blue { background: #3A3A3C; border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 700; }
+  .ios-btn-green { background: #3A3A3C; border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 700; }
+  .ios-btn-orange { background: #3A3A3C; border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 700; }
+  .ios-btn-ghost { background: #242426; border: 1px solid rgba(255, 255, 255, 0.09); color: #D1D1D6; margin-bottom: 0; }
+  .ios-btn-danger-soft { background: #242426; border: 1px solid rgba(255, 255, 255, 0.09); color: #FF6961; }
 
   .locked-sum-bar { background: rgba(48, 209, 88, 0.12); color: var(--ios-green); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 12px; text-align: center; }
   .rebook-section { border-top: 1px solid var(--ios-separator); padding-top: 12px; margin-top: 10px; margin-bottom: 10px; }
@@ -1030,9 +1119,9 @@
   }
   .studio-quick-pill:active { transform: scale(0.96); }
   .studio-quick-pill.active {
-    background: rgba(10, 132, 255, 0.22);
-    border-color: var(--ios-blue);
-    color: #fff;
+    background: #3A3A3C;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
   }
 
   .studio-cal-card {
@@ -1125,16 +1214,16 @@
   }
   .studio-count-pill.off { background: rgba(255, 69, 58, 0.16); color: #ff6961; }
   .studio-add-btn {
-    background: rgba(10, 132, 255, 0.16);
-    border: 1px solid rgba(10, 132, 255, 0.35);
-    color: var(--ios-blue);
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
     padding: 5px 10px;
     border-radius: 8px;
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
   }
-  .studio-add-btn:active { background: var(--ios-blue); color: #fff; }
+  .studio-add-btn:active { background: #3A3A3C; color: #FFFFFF; }
   .studio-empty-row {
     padding: 13px 15px;
     font-size: 13px;
@@ -1207,9 +1296,9 @@
     margin-bottom: 10px;
   }
   .status-pill-btn {
-    border: 1px solid var(--ios-separator);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     background: var(--ios-elevated);
-    color: var(--ios-muted);
+    color: #EBEBF0;
     padding: 9px 8px;
     border-radius: 10px;
     font-size: 13px;
@@ -1219,14 +1308,14 @@
   }
   .status-pill-btn:active { transform: scale(0.97); }
   .status-pill-btn.active-confirmed {
-    background: rgba(48, 209, 88, 0.22);
+    background: #323236;
     border-color: var(--ios-green);
-    color: var(--ios-green);
+    color: #FFFFFF;
   }
   .status-pill-btn.active-no_answer {
-    background: rgba(255, 159, 10, 0.22);
+    background: #323236;
     border-color: var(--ios-orange);
-    color: var(--ios-orange);
+    color: #FFFFFF;
   }
 
   .contact-info-line {
@@ -1251,9 +1340,9 @@
     gap: 6px;
   }
   .msg-ch-btn {
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.09);
     background: var(--ios-elevated);
-    color: #fff;
+    color: #EBEBF0;
     padding: 7px 10px;
     border-radius: 9px;
     font-size: 12.5px;
@@ -1261,17 +1350,27 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    transition: transform 0.1s ease, opacity 0.15s ease;
+    gap: 6px;
+    transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
   }
   .msg-ch-btn:active { transform: scale(0.95); opacity: 0.8; }
-  .msg-ch-btn.primary { border-color: var(--ios-blue); background: rgba(10, 132, 255, 0.24); }
-  .msg-ch-btn.tg { color: #54c5ff; }
-  .msg-ch-btn.wa { color: #58e382; }
-  .msg-ch-btn.vk { color: #69a9ff; }
-  .msg-ch-btn.max { color: #c78aff; }
-  .msg-ch-btn.tel { color: #ffd080; }
-  .msg-ch-btn.copy { color: var(--ios-text); }
+  .msg-ch-btn.primary { border-color: rgba(255,255,255,0.26); background: #3A3A3C; color: #fff; }
+  .msg-ch-btn.tg::before,
+  .msg-ch-btn.wa::before,
+  .msg-ch-btn.vk::before,
+  .msg-ch-btn.max::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .msg-ch-btn.tg::before { background: #32ADE6; }
+  .msg-ch-btn.wa::before { background: #30D158; }
+  .msg-ch-btn.vk::before { background: #4D9BFF; }
+  .msg-ch-btn.max::before { background: #BF5AF2; }
+  .msg-ch-btn.tel { color: #EBEBF0; padding: 7px 9px; }
+  .msg-ch-btn.copy { color: #FFFFFF; }
 
   .admin-manage-row {
     display: grid;
@@ -1281,9 +1380,9 @@
     margin-bottom: 10px;
   }
   .admin-manage-btn {
-    border: 1px solid var(--ios-separator);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     background: var(--ios-elevated);
-    color: var(--ios-text);
+    color: #FFFFFF;
     padding: 10px 6px;
     border-radius: 10px;
     font-size: 13px;
@@ -1292,8 +1391,8 @@
     text-align: center;
   }
   .admin-manage-btn:active { transform: scale(0.97); opacity: 0.85; }
-  .admin-manage-btn.move { color: var(--ios-blue); border-color: rgba(10, 132, 255, 0.32); background: rgba(10, 132, 255, 0.12); }
-  .admin-manage-btn.del { color: #ff6961; border-color: rgba(255, 69, 58, 0.3); background: rgba(255, 69, 58, 0.12); }
+  .admin-manage-btn.move { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.16); background: var(--ios-elevated); }
+  .admin-manage-btn.del { color: #FF6961; border-color: rgba(255, 255, 255, 0.10); background: #242426; }
 
   /* Модалка шаблонов сообщений */
   .tpl-textarea {
@@ -1312,16 +1411,16 @@
   .tpl-textarea:focus { border-color: var(--ios-blue); }
   .tpl-tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; margin-bottom: 6px; }
   .tpl-tag-chip {
-    background: rgba(10, 132, 255, 0.16);
-    border: 1px solid rgba(10, 132, 255, 0.35);
-    color: #7cc0ff;
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #FFFFFF;
     padding: 4px 8px;
     border-radius: 7px;
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
   }
-  .tpl-tag-chip:active { background: var(--ios-blue); color: #fff; }
+  .tpl-tag-chip:active { background: #3A3A3C; color: #FFFFFF; }
   .tpl-preview-box {
     background: rgba(0, 0, 0, 0.35);
     border-radius: 10px;
@@ -1398,10 +1497,10 @@
     color: #fff;
   }
   .master-quick-add-btn {
-    background: var(--ios-blue);
-    border: none;
-    color: #fff;
-    padding: 8px 12px;
+    background: #3A3A3C;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    padding: 7px 12px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
@@ -1501,8 +1600,8 @@
   }
   .mcal-mini-btn {
     background: var(--ios-elevated);
-    border: 1px solid var(--ios-separator);
-    color: var(--ios-muted);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #FFFFFF;
     padding: 4px 8px;
     border-radius: 7px;
     font-size: 11.5px;
@@ -1510,7 +1609,7 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .mcal-mini-btn.today-jump { color: var(--ios-blue); border-color: rgba(10, 132, 255, 0.35); background: rgba(10, 132, 255, 0.12); }
+  .mcal-mini-btn.today-jump { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.26); background: #3A3A3C; }
   .mcal-mini-btn:active { opacity: 0.75; transform: scale(0.95); }
 
   .mcal-grid {
@@ -1537,8 +1636,8 @@
   .mcal-cell:active { transform: scale(0.92); }
   .mcal-cell.is-past { opacity: 0.68; }
   .mcal-cell.is-dayoff {
-    background: rgba(48, 209, 88, 0.15);
-    color: #7ee898;
+    background: rgba(255, 69, 58, 0.14);
+    color: #ff8e88;
   }
   .mcal-cell.is-today {
     border-color: var(--ios-blue);
@@ -1566,9 +1665,9 @@
     justify-content: center;
     gap: 2px;
   }
-  .mcal-cnt { color: #64b5ff; }
+  .mcal-cnt { color: var(--ios-green); }
   .mcal-cnt.busy { color: var(--ios-orange); }
-  .mcal-off-txt { color: var(--ios-green); font-size: 8.5px; font-weight: 700; letter-spacing: -0.2px; }
+  .mcal-off-txt { color: #ff6961; font-size: 8.5px; font-weight: 700; letter-spacing: -0.2px; }
   .mcal-tr-tag {
     color: rgba(191, 90, 242, 0.68);
     font-size: 8px;
@@ -1696,9 +1795,9 @@
     font-size: 13.5px;
   }
   .focus-empty-card.is-off {
-    background: rgba(48, 209, 88, 0.08);
-    border-color: rgba(48, 209, 88, 0.25);
-    color: #7ee898;
+    background: rgba(255, 69, 58, 0.08);
+    border-color: rgba(255, 69, 58, 0.25);
+    color: #ff8e88;
   }
 
 </style>
@@ -1747,10 +1846,10 @@
     <div class="nav-bar-row">
       <div class="app-title">Лакоморье <span id="subHeaderTitle"></span></div>
       <div style="display:flex; gap:5px; align-items:center;">
-        <button class="ios-btn-small" id="btnAdminRouletteCfgTop" style="display:none; color:var(--gold-light); padding:6px 8px; font-size:12px;" onclick="openRouletteSettingsModal()">Рулетка</button>
-        <button class="ios-btn-small" id="btnTemplatesTop" style="display:none; color:var(--ios-text); padding:6px 8px; font-size:12px;" onclick="openTemplatesModal()">Шаблоны</button>
+        <button class="ios-btn-small" id="btnAdminRouletteCfgTop" style="display:none; padding:6px 8px; font-size:12px;" onclick="openRouletteSettingsModal()">Рулетка</button>
+        <button class="ios-btn-small" id="btnTemplatesTop" style="display:none; padding:6px 8px; font-size:12px;" onclick="openTemplatesModal()">Шаблоны</button>
         <button class="ios-btn-small" id="btnRefreshFeed" style="padding:6px 9px;" onclick="refreshActiveView()"><span class="refresh-ico">↻</span></button>
-        <button class="ios-btn-small" id="btnPwaLogout" style="color:var(--ios-muted); padding:6px 8px; font-size:12px;" onclick="logoutPwa()" title="Выйти и сменить PIN">Выйти</button>
+        <button class="ios-btn-small" id="btnPwaLogout" style="background:#242426; color:#D1D1D6; padding:6px 8px; font-size:12px;" onclick="logoutPwa()" title="Выйти и сменить PIN">Выйти</button>
       </div>
     </div>
 
@@ -1780,7 +1879,7 @@
     <div class="studio-quick-bar">
       <button type="button" class="studio-quick-pill" id="btnStudioToday" onclick="jumpStudioToToday()">Сегодня</button>
       <button type="button" class="studio-quick-pill" id="btnStudioTomorrow" onclick="jumpStudioToTomorrow()">Завтра</button>
-      <button type="button" class="studio-quick-pill" id="btnStudioToFeed" style="display:none; flex:0.65; color:var(--ios-blue);" onclick="switchMainView('schedule')">Лента</button>
+      <button type="button" class="studio-quick-pill" id="btnStudioToFeed" style="display:none; flex:0.65;" onclick="switchMainView('schedule')">Лента</button>
     </div>
 
     <div class="studio-cal-card" id="studioCalCard">
@@ -1794,9 +1893,10 @@
       </div>
       <div class="cal-grid" id="studioCalGrid"></div>
       <div class="studio-cal-legend">
-        <span><span class="legend-dot" style="background:var(--ios-green);"></span>1–3 записи</span>
-        <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+ плотно</span>
-        <span><span class="legend-dot" style="background:rgba(255,69,58,0.65);"></span>Вых</span>
+        <span><span class="legend-dot" style="background:var(--ios-green);"></span>1–3</span>
+        <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+</span>
+        <span><span class="legend-dot" style="background:#ff6961;"></span>Вых</span>
+        <span><span class="legend-dot" style="background:rgba(255,255,255,0.28);"></span>Свободно</span>
       </div>
     </div>
 
@@ -1862,9 +1962,10 @@
       </div>
       <div class="mcal-grid" id="masterCalGrid"></div>
       <div class="mcal-legend" id="masterCalLegend">
-        <span><span class="legend-dot" style="background:#64b5ff;"></span>1–3</span>
+        <span><span class="legend-dot" style="background:var(--ios-green);"></span>1–3</span>
         <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+</span>
-        <span><span class="legend-dot" style="background:var(--ios-green);"></span>Вых</span>
+        <span><span class="legend-dot" style="background:#ff6961;"></span>Вых</span>
+        <span><span class="legend-dot" style="background:rgba(255,255,255,0.28);"></span>Свободно</span>
         <span id="masterCalLegendTr" style="display:none;"><span style="color:rgba(191,90,242,0.82); font-weight:700; margin-right:3px;">тр</span>тренировка</span>
       </div>
     </div>
@@ -1894,7 +1995,7 @@
             <option value="current">Текущий месяц</option>
           </select>
         </div>
-        <div style="font-size:13px; color:var(--ios-muted); margin-bottom:12px;">Нажмите на дни отдыха (зелёные — выходные):</div>
+        <div style="font-size:13px; color:var(--ios-muted); margin-bottom:12px;">Нажмите на дни отдыха (красные — выходные):</div>
         <div class="cal-weekdays">
           <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
         </div>
@@ -1931,9 +2032,9 @@
         </div>
 
         <div id="lidaCalLegend" class="cal-legend-row" style="display:none;">
-          <span><span class="legend-dot" style="background:var(--ios-green);"></span>Выходной</span>
+          <span><span class="legend-dot" style="background:#ff6961;"></span>Выходной</span>
           <span><span class="legend-dot" style="background:var(--ios-purple);"></span>Тренировка</span>
-          <span><span class="legend-dot" style="background:var(--ios-blue);"></span>Записи</span>
+          <span><span class="legend-dot" style="background:var(--ios-green);"></span>Записи</span>
         </div>
 
         <div id="adminOtherMasterWarn" class="other-master-warn" style="display:none;"></div>
@@ -1966,7 +2067,7 @@
         <!-- Сводка тренировок Лиды за месяц -->
         <div id="lidaMonthTrainingsSummary" class="tr-month-summary" style="display:none;"></div>
 
-        <button type="button" class="ios-btn ios-btn-ghost" id="btnUnlockOtherMasterOff" style="display:none; color:var(--ios-orange);" onclick="unlockOtherMasterEditing()">Изменить выходные мастера</button>
+        <button type="button" class="ios-btn ios-btn-ghost" id="btnUnlockOtherMasterOff" style="display:none; color:#FFFFFF;" onclick="unlockOtherMasterEditing()">Изменить выходные мастера</button>
         <button type="button" class="ios-btn ios-btn-green" id="btnSaveAdminSelOff" style="display:none;" onclick="submitAdminSelectedMasterDaysOff()">Сохранить выходные</button>
       </div>
     </div>
@@ -1999,7 +2100,7 @@
       </div>
       <div class="contact-info-line">
         <span id="visitContactDisplay" class="contact-info-val">Контакт не указан</span>
-        <button type="button" class="ios-btn-small" style="padding:3px 8px; font-size:11.5px; color:var(--ios-muted);" onclick="openTemplatesModal()">Шаблон</button>
+        <button type="button" class="ios-btn-small" style="padding:4px 8px; font-size:11.5px;" onclick="openTemplatesModal()">Шаблон</button>
       </div>
       <div id="visitMessengerRow" class="msg-channels-row"></div>
     </div>
@@ -2047,7 +2148,7 @@
       <div class="inline-roulette-card">
         <div class="inline-roulette-top">
           <span class="inline-roulette-title">Новогодняя рулетка</span>
-          <button type="button" class="ios-btn-small" id="btnInlineRouletteSettings" style="display:none; padding:4px 8px; font-size:11.5px; color:var(--gold-light);" onclick="openRouletteSettingsModal()">Настройки</button>
+          <button type="button" class="ios-btn-small" id="btnInlineRouletteSettings" style="display:none; padding:4px 8px; font-size:11.5px;" onclick="openRouletteSettingsModal()">Настройки</button>
         </div>
         <div class="inline-roulette-rule" id="inlineRouletteRule">Подарок активируется при записи на январь</div>
 
@@ -2100,7 +2201,7 @@
         <div class="code-chips-row" data-target="rebookCommentInput"></div>
       </div>
       <button class="ios-btn ios-btn-blue" id="btnRebook" onclick="rebookSameClientAction()">Записать</button>
-      <button class="ios-btn ios-btn-ghost" id="btnBookLater" style="margin-bottom:8px; color:var(--ios-orange);" onclick="markActiveClientBookLaterAction()">Запишется позже</button>
+      <button class="ios-btn ios-btn-ghost" id="btnBookLater" style="margin-bottom:8px; color:#FFFFFF;" onclick="markActiveClientBookLaterAction()">Запишется позже</button>
     </div>
 
     <button class="ios-btn ios-btn-ghost" onclick="closeVisitModalAction()">Закрыть</button>
@@ -2273,7 +2374,17 @@
       <div class="tpl-preview-box" id="tplPoteryashkaPreview"></div>
     </div>
 
-    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:var(--ios-orange);" onclick="resetDefaultTemplatesInModal()">Сбросить на стандартные</button>
+    <div class="tpl-preview-box" style="margin-bottom:10px; font-size:11.5px; line-height:1.45;">
+      <b>Подсказка по тегам:</b><br>
+      <b>{имя}</b> — официальное имя (Ирка → Ирина, Юлька / Julia → Юлия; если ник непонятный — убирает обращение)<br>
+      <b>{дата}</b> — дата записи («завтра, 15 декабря»)<br>
+      <b>{время}</b> — время визита («14:00»)<br>
+      <b>{мастер}</b> — имя мастера в дательном падеже («к мастеру Веронике»)<br>
+      <b>{услуга}</b> — комментарий из таблицы (если там коды вроде «Мип», лучше не вставлять)<br>
+      <b>{подарок}</b> — подарок из новогодней рулетки (если подарка нет — тег просто исчезает)
+    </div>
+
+    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:#FFFFFF;" onclick="resetDefaultTemplatesInModal()">Сбросить на стандартные</button>
     <button type="button" class="ios-btn ios-btn-green" id="btnSaveTemplates" onclick="saveMessageTemplatesAction()">Сохранить шаблоны</button>
   </div>
 </div>
@@ -2424,6 +2535,7 @@
   const adminDaysOffCacheByMode = {};
   let poteryashkiDataCache = null;
   let potPostponedExpanded = false;
+  let expandedPotRowNumber = null;
   const btnResetTimers = new WeakMap();
 
   function updatePoteryashkiTabBadge(count) {
@@ -2682,6 +2794,7 @@
     rescheduleBusyMap = {};
     clientDirectory = [];
     poteryashkiDataCache = null;
+    expandedPotRowNumber = null;
     adminDaysOffCache = null;
     adminSelectedMasterIdx = -1;
     reminderShownOnce = false;
@@ -2958,7 +3071,9 @@
 
       let dotsHtml = '';
       if (dayInfo.slots && dayInfo.slots.length > 0) {
-        const dotsParts = dayInfo.slots.slice(0, 4).map(s => s.isTraining ? '<span class="tr-dot"></span>' : '<span></span>');
+        const clientSlotsCnt = dayInfo.slots.filter(s => !s.isTraining).length;
+        const dotCls = clientSlotsCnt >= 4 ? 'busy-dot' : '';
+        const dotsParts = dayInfo.slots.slice(0, 4).map(s => s.isTraining ? '<span class="tr-dot"></span>' : `<span class="${dotCls}"></span>`);
         dotsHtml = `<div class="picker-busy-dots">${dotsParts.join('')}</div>`;
       }
 
@@ -3415,7 +3530,7 @@
       badgeEl.textContent = 'Просмотр';
       badgeEl.className = 'admin-off-status ok';
       warnEl.style.display = 'none';
-      hintEl.textContent = 'Зелёным отмечены выходные мастера ' + mObj.master + ' (синяя точка — есть записи):';
+      hintEl.textContent = 'Красным отмечены выходные мастера ' + mObj.master + ' (зелёная точка — есть записи):';
       unlockBtn.style.display = 'inline-flex';
       unlockBtn.textContent = 'Изменить выходные мастера ' + mObj.master;
       saveBtn.style.display = 'none';
@@ -3647,7 +3762,32 @@
       .saveMasterDaysOff(mObj.sheetName, arr, adminDaysOffCache.label, adminDaysOffCache.monthKey);
   }
 
-  // === ВКЛАДКА «ПОТЕРЯШКИ» (ЗАПИСЬ В 1 КЛИК + «НАПИСАЛА» + «ЧЕРЕЗ МЕСЯЦ» + «ОТКАЗ») ===
+  // === ВКЛАДКА «ПОТЕРЯШКИ» (КОМПАКТНЫЙ МИНИМАЛИСТИЧНЫЙ СПИСОК + РАСКРЫТИЕ ПО НАЖАТИЮ) ===
+  function cleanPoteryashkaNote(rawNote) {
+    let s = String(rawNote || '').trim();
+    if (!s) return '';
+    // Вырезаем очевидные системные шаблонные приписки
+    s = s
+      .replace(/прош[её]л\s+месяц[^|]*/gi, '')
+      .replace(/30\s*дн(?:ей|я)?\s+с\s+последнего\s+визита[^|]*/gi, '')
+      .replace(/нет\s+новой\s+записи[^|]*/gi, '')
+      .replace(/запишется\s+позже/gi, '')
+      .replace(/отложено\s+\d{2}\.\d{2}[^|]*/gi, '')
+      .replace(/\s*\|\s*/g, ' · ')
+      .replace(/^[\s·,.;:-]+|[\s·,.;:-]+$/g, '')
+      .trim();
+    return s;
+  }
+
+  function formatPotShortDate(lastSession, isoDate) {
+    const s = String(lastSession || '').trim();
+    const mRu = s.match(/(\d{1,2})\.(\d{1,2})/);
+    if (mRu) return `${mRu[1].padStart(2, '0')}.${mRu[2].padStart(2, '0')}`;
+    const mIso = String(isoDate || '').match(/^\d{4}-(\d{2})-(\d{2})$/);
+    if (mIso) return `${mIso[2]}.${mIso[1]}`;
+    return '';
+  }
+
   function renderPoteryashkiData(data) {
     const box = document.getElementById('poteryashkiContainer');
     box.innerHTML = '';
@@ -3665,7 +3805,7 @@
 
     if (activeList.length === 0) {
       const emptyActive = document.createElement('div');
-      emptyActive.style.cssText = 'text-align:center; padding:26px 12px 10px; color:var(--ios-muted); font-size:14px;';
+      emptyActive.style.cssText = 'text-align:center; padding:24px 12px 8px; color:var(--ios-muted); font-size:14px;';
       emptyActive.textContent = 'На сегодня все потеряшки разобраны';
       box.appendChild(emptyActive);
     }
@@ -3673,17 +3813,23 @@
     if (needWrite.length > 0) {
       const h1 = document.createElement('div');
       h1.className = 'pot-group-title';
-      h1.textContent = 'Надо написать (' + needWrite.length + ')';
+      h1.textContent = 'Надо написать · ' + needWrite.length;
       box.appendChild(h1);
-      needWrite.forEach(item => box.appendChild(buildPoteryashkaCard(item)));
+      const grp1 = document.createElement('div');
+      grp1.className = 'ios-list-group';
+      needWrite.forEach(item => grp1.appendChild(buildPoteryashkaRow(item)));
+      box.appendChild(grp1);
     }
 
     if (waitingReply.length > 0) {
       const h2 = document.createElement('div');
       h2.className = 'pot-group-title';
-      h2.textContent = 'Написала — ждём ответа (' + waitingReply.length + ')';
+      h2.textContent = 'Ждём ответа · ' + waitingReply.length;
       box.appendChild(h2);
-      waitingReply.forEach(item => box.appendChild(buildPoteryashkaCard(item)));
+      const grp2 = document.createElement('div');
+      grp2.className = 'ios-list-group';
+      waitingReply.forEach(item => grp2.appendChild(buildPoteryashkaRow(item)));
+      box.appendChild(grp2);
     }
 
     if (postponedList.length > 0) {
@@ -3698,10 +3844,11 @@
       box.appendChild(toggleBtn);
 
       if (potPostponedExpanded) {
-        const wrap = document.createElement('div');
-        wrap.style.marginTop = '8px';
-        postponedList.forEach(item => wrap.appendChild(buildPoteryashkaCard(item)));
-        box.appendChild(wrap);
+        const grp3 = document.createElement('div');
+        grp3.className = 'ios-list-group';
+        grp3.style.marginTop = '8px';
+        postponedList.forEach(item => grp3.appendChild(buildPoteryashkaRow(item)));
+        box.appendChild(grp3);
       }
     }
   }
@@ -3727,73 +3874,146 @@
       .getPoteryashkiDataForAdmin();
   }
 
-  function buildPoteryashkaCard(item) {
-    const card = document.createElement('div');
-    card.className = 'pot-card';
+  function buildPoteryashkaRow(item) {
+    const isExpanded = (expandedPotRowNumber === item.rowNumber);
+    const wrap = document.createElement('div');
+    wrap.className = 'pot-item' + (isExpanded ? ' expanded' : '');
 
-    const badgeClass = item.isPostponed ? 'postponed' : (item.isContacted ? 'done' : '');
-    const badgeText = item.isPostponed
-      ? item.status
-      : (item.daysPassed + ' дн. · ' + item.status);
+    const cleanNote = cleanPoteryashkaNote(item.note);
+    const hasGift = /подарок рулетки/i.test(cleanNote);
+    const shortDate = formatPotShortDate(item.lastSession, item.isoDate);
+    const subParts = [];
+    if (item.master) subParts.push(item.master);
+    if (shortDate) subParts.push(shortDate);
+    if (item.service) subParts.push(item.service);
 
-    const clickArea = document.createElement('div');
-    clickArea.className = 'pot-click-area';
-    clickArea.title = 'Нажмите, чтобы сразу записать клиента';
-    clickArea.onclick = () => openBookingFromPoteryashka(item);
-    clickArea.innerHTML = `
-      <div class="pot-top">
-        <div class="pot-name">${escapeHtmlText(item.client)}</div>
-        <span class="pot-badge ${badgeClass}">${escapeHtmlText(badgeText)}</span>
+    let rightLabel = '';
+    let isWarnRight = false;
+    if (item.isPostponed) {
+      rightLabel = item.remindDateRu ? ('до ' + item.remindDateRu) : item.status;
+    } else if (item.isContacted) {
+      const mSent = String(item.status || '').match(/(\d{2}\.\d{2})/);
+      rightLabel = mSent ? ('писали ' + mSent[1]) : 'написали';
+    } else {
+      const stLow = String(item.status || '').toLowerCase();
+      if (stLow.indexOf('повтор') !== -1) {
+        rightLabel = item.daysPassed + ' дн. · повтор';
+        isWarnRight = true;
+      } else if (stLow.indexOf('финал') !== -1) {
+        rightLabel = item.daysPassed + ' дн. · финал';
+        isWarnRight = true;
+      } else {
+        rightLabel = item.daysPassed + ' дн.';
+      }
+    }
+
+    const row = document.createElement('div');
+    row.className = 'pot-row';
+    row.onclick = () => {
+      expandedPotRowNumber = (expandedPotRowNumber === item.rowNumber) ? null : item.rowNumber;
+      renderPoteryashkiData(poteryashkiDataCache);
+    };
+    row.innerHTML = `
+      <div class="pot-row-main">
+        <div class="pot-name">${escapeHtmlText(item.client)}${hasGift ? ' 🎁' : ''}</div>
+        <div class="pot-sub">${escapeHtmlText(subParts.join(' · ') || '—')}</div>
       </div>
-      <div class="pot-meta" style="margin-bottom:10px;">
-        ${item.contact ? `Контакт: <b style="color:#fff;">${escapeHtmlText(item.contact)}</b><br>` : ''}
-        Последний визит: ${escapeHtmlText(item.lastSession || item.isoDate)}${item.service ? ' (' + escapeHtmlText(item.service) + ')' : ''}<br>
-        Мастер: ${escapeHtmlText(item.master || '—')}
-        ${item.note && item.note.indexOf('30 дней') === -1 ? `<br>${escapeHtmlText(item.note)}` : ''}
+      <div class="pot-row-right">
+        <span class="pot-days${isWarnRight ? ' warn' : ''}">${escapeHtmlText(rightLabel)}</span>
+        <span class="pot-chev">▾</span>
       </div>
     `;
-    card.appendChild(clickArea);
+    wrap.appendChild(row);
 
-    if (!item.isPostponed) {
-      const msgStrip = document.createElement('div');
-      msgStrip.className = 'msg-channels-row';
-      msgStrip.style.marginBottom = '10px';
-      const potMsgText = buildPoteryashkaMessageText(item);
-      renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, { compact: true });
-      card.appendChild(msgStrip);
+    const drawer = document.createElement('div');
+    drawer.className = 'pot-drawer';
+
+    if (isExpanded) {
+      const parsedCont = parseClientContactSmart(item.client, item.contact);
+      const contLabel = parsedCont.phoneDisplay || (parsedCont.tgUser ? ('@' + parsedCont.tgUser) : (parsedCont.vkHandle ? ('vk.com/' + parsedCont.vkHandle) : (parsedCont.raw || 'Контакт не указан')));
+
+      const infoLine = document.createElement('div');
+      infoLine.className = 'pot-drawer-info';
+      const contSpan = document.createElement('span');
+      contSpan.className = 'pot-drawer-contact';
+      contSpan.textContent = contLabel;
+      if (parsedCont.phoneClean || parsedCont.raw) {
+        contSpan.title = 'Нажмите, чтобы скопировать контакт';
+        contSpan.onclick = (e) => {
+          e.stopPropagation();
+          copyTextToClipboard(parsedCont.phoneClean ? ('+' + parsedCont.phoneClean) : parsedCont.raw);
+          showToast('✓ Контакт скопирован');
+        };
+      }
+      infoLine.appendChild(contSpan);
+      drawer.appendChild(infoLine);
+
+      if (cleanNote) {
+        const noteEl = document.createElement('div');
+        noteEl.className = 'pot-drawer-note';
+        noteEl.textContent = (hasGift ? '🎁 ' : '') + cleanNote;
+        drawer.appendChild(noteEl);
+      }
+
+      if (!item.isPostponed) {
+        const msgStrip = document.createElement('div');
+        msgStrip.className = 'msg-channels-row';
+        msgStrip.style.marginBottom = '10px';
+        const potMsgText = buildPoteryashkaMessageText(item);
+        renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, { compact: true });
+        drawer.appendChild(msgStrip);
+      }
+
+      const primaryRow = document.createElement('div');
+      primaryRow.className = 'pot-actions-primary';
+
+      const btnBook = document.createElement('button');
+      btnBook.type = 'button';
+      btnBook.className = 'pot-btn pot-btn-primary';
+      btnBook.textContent = 'Записать';
+      btnBook.onclick = (e) => { e.stopPropagation(); openBookingFromPoteryashka(item); };
+      primaryRow.appendChild(btnBook);
+
+      if (!item.isPostponed) {
+        const btnMsg = document.createElement('button');
+        btnMsg.type = 'button';
+        btnMsg.className = 'pot-btn pot-btn-neutral';
+        btnMsg.textContent = item.isContacted ? 'Написала снова' : 'Написала';
+        btnMsg.onclick = (e) => { e.stopPropagation(); potAction(btnMsg, item.rowNumber, 'contacted'); };
+        primaryRow.appendChild(btnMsg);
+        drawer.appendChild(primaryRow);
+
+        const secRow = document.createElement('div');
+        secRow.className = 'pot-actions-secondary';
+
+        const btnLater = document.createElement('button');
+        btnLater.type = 'button';
+        btnLater.className = 'pot-btn pot-btn-quiet';
+        btnLater.textContent = 'Через месяц';
+        btnLater.onclick = (e) => { e.stopPropagation(); potAction(btnLater, item.rowNumber, 'postpone'); };
+        secRow.appendChild(btnLater);
+
+        const btnStop = document.createElement('button');
+        btnStop.type = 'button';
+        btnStop.className = 'pot-btn pot-btn-quiet-danger';
+        btnStop.textContent = 'Отказ';
+        btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
+        secRow.appendChild(btnStop);
+
+        drawer.appendChild(secRow);
+      } else {
+        const btnStop = document.createElement('button');
+        btnStop.type = 'button';
+        btnStop.className = 'pot-btn pot-btn-quiet-danger';
+        btnStop.textContent = 'Отказ';
+        btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
+        primaryRow.appendChild(btnStop);
+        drawer.appendChild(primaryRow);
+      }
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'pot-actions';
-
-    const btnBook = document.createElement('button');
-    btnBook.className = 'pot-btn pot-btn-book';
-    btnBook.textContent = 'Записать';
-    btnBook.onclick = () => openBookingFromPoteryashka(item);
-    actions.appendChild(btnBook);
-
-    if (!item.isPostponed) {
-      const btnMsg = document.createElement('button');
-      btnMsg.className = 'pot-btn pot-btn-msg';
-      btnMsg.textContent = item.isContacted ? 'Написала снова' : 'Написала';
-      btnMsg.onclick = () => potAction(btnMsg, item.rowNumber, 'contacted');
-      actions.appendChild(btnMsg);
-
-      const btnLater = document.createElement('button');
-      btnLater.className = 'pot-btn pot-btn-later';
-      btnLater.textContent = 'Через месяц';
-      btnLater.onclick = () => potAction(btnLater, item.rowNumber, 'postpone');
-      actions.appendChild(btnLater);
-    }
-
-    const btnStop = document.createElement('button');
-    btnStop.className = 'pot-btn pot-btn-stop';
-    btnStop.textContent = 'Отказ';
-    btnStop.onclick = () => potAction(btnStop, item.rowNumber, 'reject');
-    actions.appendChild(btnStop);
-
-    card.appendChild(actions);
-    return card;
+    wrap.appendChild(drawer);
+    return wrap;
   }
 
   function potAction(btnEl, rowNumber, actionType) {
@@ -3806,8 +4026,9 @@
       : (actionType === 'postpone' ? 'Откладываю...' : 'Сохраняю...');
     const savedText = actionType === 'postpone' ? '✓ Через месяц' : '✓ Готово';
 
+    const drawerEl = btnEl ? btnEl.closest('.pot-drawer') : null;
     if (btnEl) {
-      const cardBtns = btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [btnEl];
+      const cardBtns = drawerEl ? drawerEl.querySelectorAll('button') : [btnEl];
       cardBtns.forEach(b => { b.disabled = true; });
       setBtnState(btnEl, 'loading', loadingText, 0, origText);
     }
@@ -3815,13 +4036,14 @@
       .withSuccessHandler(() => {
         isSavingInProgress = false;
         poteryashkiDataCache = null;
+        expandedPotRowNumber = null;
         if (btnEl) setBtnState(btnEl, 'saved', savedText);
-        setTimeout(() => loadPoteryashkiAdmin(true), 420);
+        setTimeout(() => loadPoteryashkiAdmin(true), 380);
       })
       .withFailureHandler(e => {
         isSavingInProgress = false;
         if (btnEl) {
-          const cardBtns = btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [btnEl];
+          const cardBtns = drawerEl ? drawerEl.querySelectorAll('button') : [btnEl];
           cardBtns.forEach(b => { b.disabled = false; });
           setBtnState(btnEl, 'idle', origText);
         }
@@ -3839,6 +4061,7 @@
       .withSuccessHandler(() => {
         isSavingInProgress = false;
         poteryashkiDataCache = null;
+        expandedPotRowNumber = null;
         setBtnState(btn, 'saved', '✓ Обновлено', 1800, 'Обновить');
         loadPoteryashkiAdmin(true);
       })
@@ -5331,23 +5554,214 @@
     return '';
   }
 
-  // --- Умное извлечение имени и склонение мастера для персональных сообщений ---
+  // --- Умное приведение имени к официальной русской форме (Ирка -> Ирина, Юлька / Julia / Джули -> Юлия) ---
+  const FORMAL_NAME_GROUPS = [
+    ['Ирина', 'ирина ира ирка иришка ирочка иринка ируся ирусик ирчик irina ira irka irishka irochka irinka'],
+    ['Юлия', 'юлия юля юлька юлечка юляша юляшка юленька юльчик джули джулия julia julie yulia yuliya yulya yulka dzhuli dzhuliya'],
+    ['Анна', 'анна аня анька анюта анечка аннушка анютик анютка нюта нюша anna anya anka anyuta anechka anne ann'],
+    ['Анастасия', 'анастасия настя настька настенька настюша настюха настена настюшка стася anastasia anastasiya nastya nastyusha nastena stacy'],
+    ['Екатерина', 'екатерина катя катька катюша катюха катюшка катенька катерина катена ekaterina katerina katya kate katy katyusha kathy catherine'],
+    ['Елена', 'елена лена ленка леночка ленуся ленусик ленчик elena helen helena lena lenochka elen'],
+    ['Ольга', 'ольга оля олька олечка олюшка ольчик олюня олюся olga olya olechka olka'],
+    ['Светлана', 'светлана света светка светуля светочка светусик светланка светик svetlana sveta svetik svetka'],
+    ['Татьяна', 'татьяна таня танька танюша танюшка танюха танечка татьянка tatiana tatyana tanya tanyusha tanka'],
+    ['Наталья', 'наталья наталия наташа наташка натусик натка натали ната наташенька натуля natalia natalya natasha natalie nataly nata'],
+    ['Мария', 'мария маша машка машенька маруся машуля машутка маня манька maria mariya mary masha marie mashka'],
+    ['Дарья', 'дарья даша дашка дашенька дашуля дашутка дашуня дарьюшка daria darya dasha dashka'],
+    ['Виктория', 'виктория вика викуля викуся виктошка виктори викусик вичка victoria viktoria viktoriya vika vicky'],
+    ['Ксения', 'ксения ксюша ксюха ксю ксюшка ксенька ксенечка ксюня ксюшенька ksenia kseniya ksyusha ksyu xenia ksenya'],
+    ['Марина', 'марина маришка маринка мариночка мариша marina marishka marinka'],
+    ['Алина', 'алина алинка алиночка алиша алька alina alinka alinochka'],
+    ['Полина', 'полина поля полька полинка полюшка полиночка polina polya polinka'],
+    ['Валерия', 'валерия лера лерка лерочка леруся лерчик valeria valeriya lera lerka'],
+    ['Елизавета', 'елизавета лиза лизка лизочка лизуля лизок лизуня лизавета elizaveta liza lisa liz elizabeth'],
+    ['Евгения', 'евгения женя женька женечка женюся evgenia evgeniya zhenya jenya eugenia'],
+    ['Александра', 'александра саша сашка сашенька сашуля сашуня шура alexandra aleksandra sasha'],
+    ['Кристина', 'кристина крис кристи кристинка кристиночка кристишка kristina christina kris kristy christy'],
+    ['Вероника', 'вероника вероничка вероникуля ника veronika veronica nika'],
+    ['Яна', 'яна янка яночка януля януся yana jana yanochka'],
+    ['Диана', 'диана дианка дианочка diana dianka'],
+    ['Карина', 'карина каринка кариша кариночка karina carina karinka'],
+    ['Алёна', 'алена аленка аленушка аленочка alena alyona alenka'],
+    ['Олеся', 'олеся олеська олесечка леся леська olesya olesia lesya'],
+    ['Оксана', 'оксана оксанка оксаночка ксана oksana oxana oksanka'],
+    ['Маргарита', 'маргарита рита ритка ритуля риточка ритуся марго margarita rita margo margot'],
+    ['Людмила', 'людмила люда людка люся людочка людок lyudmila ludmila luda lyuda'],
+    ['Лидия', 'лидия лида лидка лидочка лидуся lidia lidiya lida lydia'],
+    ['Надежда', 'надежда надя надька надюша наденька надюшка nadezhda nadya nadia'],
+    ['Любовь', 'любовь люба любка любаша любочка любаня lyubov lubov lyuba luba'],
+    ['Галина', 'галина галя галька галочка галюся галюня galina galya'],
+    ['Валентина', 'валентина валя валька валюша валечка валюшка valentina valya'],
+    ['Вера', 'вера верка верочка веруня веруся vera verochka'],
+    ['Нина', 'нина нинка ниночка нинуля нинуся nina ninochka'],
+    ['Лариса', 'лариса лариска лара лора ларочка larisa lara lora'],
+    ['Инна', 'инна инка инночка иннуся inna innochka'],
+    ['Алла', 'алла алка аллочка аллуся alla allochka'],
+    ['Жанна', 'жанна жанка жанночка жаннуля zhanna janna jeanne'],
+    ['Арина', 'арина аришка ариша аринка ариночка arina arisha arinka'],
+    ['Варвара', 'варвара варя варька варенька варюша варюшка varvara varya'],
+    ['Ульяна', 'ульяна уля улька ульянка ульяночка улечка ulyana uliana ulya'],
+    ['София', 'софия софья соня сонька сонечка софа софка софи софийка sofia sofiya sofya sonya sophia sophie sofi'],
+    ['Алиса', 'алиса алиска алисочка алисонька alisa alice aliska'],
+    ['Ева', 'ева евка евочка евушка eva eve'],
+    ['Кира', 'кира кирка кирочка кируся kira'],
+    ['Злата', 'злата златка златочка zlata'],
+    ['Милана', 'милана миланка миланочка milana'],
+    ['Милена', 'милена миленка milena'],
+    ['Лилия', 'лилия лиля лилька лилечка лилюша lilia liliya lily lilya'],
+    ['Регина', 'регина регинка региночка regina'],
+    ['Снежана', 'снежана снежка снежанка snezhana'],
+    ['Ангелина', 'ангелина ангелинка геля гелька angelina'],
+    ['Анжелика', 'анжелика анжеличка anzhelika angelica'],
+    ['Анжела', 'анжела анжелка анжелочка anzhela angela'],
+    ['Василиса', 'василиса василиска вася васька vasilisa'],
+    ['Таисия', 'таисия таисья тася таська таиска taisia taisiya tasya'],
+    ['Тамара', 'тамара тома томка томочка томуля tamara toma'],
+    ['Антонина', 'антонина тоня тонька тонечка тонюша antonina tonya'],
+    ['Зинаида', 'зинаида зина зинка зиночка зинуля zinaida zina'],
+    ['Альбина', 'альбина альбинка альбиночка albina'],
+    ['Эльвира', 'эльвира эля элька элечка эльвирка elvira elya'],
+    ['Эвелина', 'эвелина эвелинка эвелиночка evelina'],
+    ['Камила', 'камила камилла камилка камиллочка kamila kamilla camilla'],
+    ['Раиса', 'раиса рая райка раечка raisa raya'],
+    ['Зоя', 'зоя зойка зоечка zoya'],
+    ['Виолетта', 'виолетта виола виолка violetta viola'],
+    ['Амина', 'амина аминка amina'],
+    ['Мадина', 'мадина мадинка madina'],
+    ['Сабина', 'сабина сабинка sabina'],
+    ['Лейла', 'лейла leyla leila'],
+    ['Динара', 'динара динарка dinara'],
+    ['Гульнара', 'гульнара гуля гулька gulnara'],
+    ['Самира', 'самира samira'],
+    ['Дарина', 'дарина даринка darina'],
+    ['Дина', 'дина динка dina'],
+    ['Дана', 'дана данка dana'],
+    ['Инга', 'инга ингуся inga'],
+    ['Илона', 'илона илонка ilona'],
+    ['Инесса', 'инесса инеска inessa'],
+    ['Элина', 'элина элинка elina'],
+    ['Эльмира', 'эльмира эльмирка elmira'],
+    ['Эмма', 'эмма эмка emma'],
+    ['Лада', 'лада ладка lada'],
+    ['Влада', 'влада владка vlada'],
+    ['Ася', 'ася аська asya'],
+    ['Ярослава', 'ярослава ярославка яся яська yaroslava'],
+    ['Нонна', 'нонна нонка nonna'],
+    ['Майя', 'майя майка maya mayya'],
+    ['Нелли', 'нелли неля нелька nelli nelly'],
+    ['Стефания', 'стефания стеша стешка stefania'],
+    ['Есения', 'есения еся есенька esenia'],
+    ['Алевтина', 'алевтина алевтинка alevtina'],
+    ['Клавдия', 'клавдия клава клавка klavdia'],
+    ['Серафима', 'серафима сима симочка serafima'],
+    ['Земфира', 'земфира земфирка zemfira'],
+    ['Дмитрий', 'дмитрий дима димка димон dmitry dmitriy dima'],
+    ['Александр', 'александр санек саня санька alexander aleksandr'],
+    ['Алексей', 'алексей леша лешка леха alexey aleksey lesha'],
+    ['Сергей', 'сергей сережа серега sergey sergei'],
+    ['Андрей', 'андрей андрюха андрюша andrey andrei'],
+    ['Максим', 'максим максимка максон maxim maksim'],
+    ['Артём', 'артем артемка тема artem artyom'],
+    ['Иван', 'иван ваня ванька ванюша ivan vanya'],
+    ['Владимир', 'владимир вова вовка вован vladimir vova'],
+    ['Владислав', 'владислав влад владик vladislav vlad'],
+    ['Павел', 'павел паша пашка pavel pasha'],
+    ['Михаил', 'михаил миша мишка миха mikhail misha'],
+    ['Денис', 'денис дениска denis'],
+    ['Роман', 'роман рома ромка roman roma'],
+    ['Антон', 'антон антоха антошка anton'],
+    ['Кирилл', 'кирилл кирюха кирюша kirill'],
+    ['Никита', 'никита никитка никитос nikita'],
+    ['Илья', 'илья илюха илюша ilya'],
+    ['Николай', 'николай коля колька колян nikolay nikolai kolya'],
+    ['Виктор', 'виктор витя витька viktor victor'],
+    ['Виталий', 'виталий виталя виталик vitaly vitaliy'],
+    ['Юрий', 'юрий юра юрка юрик yuri yuriy'],
+    ['Константин', 'константин костя костик konstantin'],
+    ['Станислав', 'станислав стас стасик stanislav stas'],
+    ['Олег', 'олег олежка oleg'],
+    ['Игорь', 'игорь игорек igor'],
+    ['Егор', 'егор егорка egor'],
+    ['Фёдор', 'федор федя федька fedor'],
+    ['Степан', 'степан степа степка stepan'],
+    ['Григорий', 'григорий гриша гришка grigory'],
+    ['Борис', 'борис боря борька boris'],
+    ['Вячеслав', 'вячеслав слава славик vyacheslav slava']
+  ];
+
+  const FORMAL_NAME_MAP = (() => {
+    const map = Object.create(null);
+    FORMAL_NAME_GROUPS.forEach(([formal, variantsStr]) => {
+      variantsStr.split(' ').forEach(v => {
+        if (v) map[v] = formal;
+      });
+    });
+    return map;
+  })();
+
   function extractCleanFirstNameClientSide(rawName) {
-    const s = String(rawName || '')
+    const rawStr = String(rawName || '')
       .replace(/https?:\/\/\S+/gi, ' ')
-      .replace(/@[a-zA-Z0-9_.-]+/g, ' ')
-      .replace(/[+0-9().,;:/\\|!?_"'\u00AB\u00BB]+/g, ' ')
+      // Разделяем camelCase в никах вроде JuliaMsk -> Julia Msk и цифры Julia92 -> Julia 92
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/([a-zA-Zа-яА-ЯёЁ])(\d)/g, '$1 $2')
+      .replace(/(\d)([a-zA-Zа-яА-ЯёЁ])/g, '$1 $2')
+      .replace(/[@+0-9().,;:/\\|!?_"'\u00AB\u00BB_-]+/g, ' ')
       .trim();
-    const noise = new Set(['вацап','ватсап','вотсап','whatsapp','wa','тг','tg','телеграм','телеграмм','вк','vk','макс','max','инст','инста','директ','новая','новый','новенькая','клиент','клиентка','подруга','мама','дочь','дочка','сестра','серт','сертификат','модель']);
-    const tokens = s.split(/\s+/).filter(w => w.length >= 2 && !noise.has(w.toLowerCase().replace(/ё/g, 'е')));
-    if (tokens.length === 0) return 'Здравствуйте';
-    // Если первое слово похоже на фамилию, а второе — имя, берём второе
-    const surnameRe = /(ова|ева|ина|ына|ская|цкая|енко|чук|ук|ов|ев|ский|цкий)$/i;
-    let pick = tokens[0];
-    if (tokens.length >= 2 && surnameRe.test(tokens[0]) && !surnameRe.test(tokens[1])) {
-      pick = tokens[1];
+
+    const noise = new Set([
+      'вацап','ватсап','вотсап','whatsapp','wa','тг','tg','телеграм','телеграмм','telegram',
+      'вк','vk','макс','max','инст','инста','директ','новая','новый','новенькая','клиент','клиентка',
+      'подруга','мама','дочь','дочка','сестра','серт','сертификат','модель','авито','avito','nails','nail','msk','klin','клин'
+    ]);
+
+    const tokens = rawStr.split(/\s+/).filter(w => {
+      const low = w.toLowerCase().replace(/ё/g, 'е');
+      return low.length >= 2 && !noise.has(low);
+    });
+    if (tokens.length === 0) return '';
+
+    // 1. Сначала ищем точное совпадение в словаре официальных имён (сработает и для «Иванова Ирка», и для «Julia_nails», и для «Джули»)
+    for (let i = 0; i < tokens.length; i++) {
+      const low = tokens[i].toLowerCase().replace(/ё/g, 'е');
+      if (FORMAL_NAME_MAP[low]) return FORMAL_NAME_MAP[low];
     }
-    return pick.charAt(0).toUpperCase() + pick.slice(1).toLowerCase();
+
+    // 2. Если имя редкое (не в словаре), берём кириллическое слово, не похожее на фамилию
+    const surnameRe = /(ова|ева|ина|ына|ская|цкая|енко|чук|ук|юк|швили|дзе|ович|евич|овна|евна|ов|ев|ский|цкий)$/i;
+    const cyrTokens = tokens.filter(w => /^[а-яА-ЯёЁ-]+$/.test(w));
+    if (cyrTokens.length > 0) {
+      let pick = cyrTokens.find(w => !surnameRe.test(w)) || (cyrTokens.length === 1 && !surnameRe.test(cyrTokens[0]) ? cyrTokens[0] : '');
+      if (!pick && cyrTokens.length >= 2) pick = cyrTokens[1];
+      if (pick) return pick.charAt(0).toUpperCase() + pick.slice(1).toLowerCase();
+    }
+
+    // 3. Нераспознанный латинский ник вроде «sweet_kitty» — лучше не позориться, вернём пустую строку (будет просто «Здравствуйте!»)
+    return '';
+  }
+
+  function applyTemplateWithSmartName(tpl, firstName, replacementsMap) {
+    let out = String(tpl || '');
+    if (firstName) {
+      out = out.replace(/\{имя\}/gi, firstName);
+    } else {
+      // Аккуратно убираем «{имя}, здравствуйте!» -> «Здравствуйте!» и «Добрый день, {имя}!» -> «Добрый день!»
+      out = out
+        .replace(/^\s*\{имя\}\s*[,!.:;—–-]?\s*/i, '')
+        .replace(/[,;]\s*\{имя\}(?=\s*[!?.]|$)/gi, '')
+        .replace(/\{имя\}/gi, '');
+    }
+    Object.keys(replacementsMap || {}).forEach(tag => {
+      out = out.split(tag).join(replacementsMap[tag] || '');
+    });
+    out = out
+      .replace(/\s+([,.!?])/g, '$1')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (!firstName && out) {
+      out = out.charAt(0).toUpperCase() + out.slice(1);
+    }
+    return out;
   }
 
   function masterToDativeRu(masterName) {
@@ -5382,13 +5796,12 @@
       .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
       .trim();
 
-    let out = tpl
-      .replace(/\{имя\}/gi, firstName)
-      .replace(/\{дата\}/gi, dateHuman)
-      .replace(/\{время\}/gi, timeStr)
-      .replace(/\{мастер\}/gi, masterDat)
-      .replace(/\{услуга\}/gi, cleanSvc);
-    return out.replace(/\s{2,}/g, ' ').trim();
+    return applyTemplateWithSmartName(tpl, firstName, {
+      '{дата}': dateHuman,
+      '{время}': timeStr,
+      '{мастер}': masterDat,
+      '{услуга}': cleanSvc
+    });
   }
 
   function buildPoteryashkaMessageText(item) {
@@ -5401,11 +5814,10 @@
     if (mPrize && mPrize[1]) {
       prizeText = 'Напоминаем, у вас сохранён подарок из рулетки: ' + mPrize[1].trim() + '.';
     }
-    let out = tpl
-      .replace(/\{имя\}/gi, firstName)
-      .replace(/\{мастер\}/gi, masterDat)
-      .replace(/\{подарок\}/gi, prizeText);
-    return out.replace(/\s{2,}/g, ' ').trim();
+    return applyTemplateWithSmartName(tpl, firstName, {
+      '{мастер}': masterDat,
+      '{подарок}': prizeText
+    });
   }
 
   // --- Умный парсер кривых контактов: телефоны с тире/скобками, ТГ по номеру или @нику, ВК, WA, MAX, пустые/мусор ---
@@ -5658,7 +6070,7 @@
     const btnCopy = document.createElement('button');
     btnCopy.type = 'button';
     btnCopy.className = 'msg-ch-btn copy' + (!parsed.hasRecognized ? ' primary' : '');
-    btnCopy.textContent = parsed.hasRecognized ? '📋 Текст' : '📋 Скопировать текст';
+    btnCopy.textContent = parsed.hasRecognized ? 'Текст' : 'Скопировать текст';
     btnCopy.onclick = (e) => {
       e.stopPropagation();
       copyTextToClipboard(messageText);
@@ -5670,7 +6082,7 @@
       const btnAddC = document.createElement('button');
       btnAddC.type = 'button';
       btnAddC.className = 'msg-ch-btn';
-      btnAddC.style.color = 'var(--ios-blue)';
+      btnAddC.style.color = '#FFFFFF';
       btnAddC.textContent = '＋ Контакт';
       btnAddC.onclick = (e) => {
         e.stopPropagation();
