@@ -1569,19 +1569,17 @@
   .mcal-cnt { color: #64b5ff; }
   .mcal-cnt.busy { color: var(--ios-orange); }
   .mcal-off-txt { color: var(--ios-green); font-size: 8.5px; font-weight: 700; letter-spacing: -0.2px; }
+  .mcal-tr-tag {
+    color: rgba(191, 90, 242, 0.68);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    margin-left: 1px;
+  }
   .mcal-cell.is-selected .mcal-cnt,
   .mcal-cell.is-selected .mcal-cnt.busy,
-  .mcal-cell.is-selected .mcal-off-txt { color: rgba(255, 255, 255, 0.92); }
-  .mcal-tr-dot {
-    position: absolute;
-    top: 3px;
-    right: 4px;
-    width: 5.5px;
-    height: 5.5px;
-    border-radius: 50%;
-    background: var(--ios-purple);
-  }
-  .mcal-cell.is-selected .mcal-tr-dot { background: #f2d6ff; }
+  .mcal-cell.is-selected .mcal-off-txt,
+  .mcal-cell.is-selected .mcal-tr-tag { color: rgba(255, 255, 255, 0.92); }
 
   .mcal-legend {
     display: flex;
@@ -1867,7 +1865,7 @@
         <span><span class="legend-dot" style="background:#64b5ff;"></span>1–3</span>
         <span><span class="legend-dot" style="background:var(--ios-orange);"></span>4+</span>
         <span><span class="legend-dot" style="background:var(--ios-green);"></span>Вых</span>
-        <span id="masterCalLegendTr" style="display:none;"><span class="legend-dot" style="background:var(--ios-purple);"></span>Трен.</span>
+        <span id="masterCalLegendTr" style="display:none;"><span style="color:rgba(191,90,242,0.82); font-weight:700; margin-right:3px;">тр</span>тренировка</span>
       </div>
     </div>
 
@@ -5511,6 +5509,24 @@
     };
   }
 
+  function openMessengerAppDirect(nativeUrl, webUrl, androidIntentUrl) {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+
+    if (isAndroid) {
+      // На Android открываем нативную схему (tg://, whatsapp://) или intent:// напрямую — без Chrome Custom Tab и без белого экрана с крестиком
+      window.location.href = androidIntentUrl || nativeUrl || webUrl;
+      return;
+    }
+    if (isIOS && nativeUrl) {
+      // На iOS открываем приложение напрямую по нативной схеме — без SFSafariViewController и без белой заглушки с крестиком
+      window.location.href = nativeUrl;
+      return;
+    }
+    window.open(webUrl, '_blank', 'noopener');
+  }
+
   function renderMessengerButtonsInto(container, clientName, rawContact, messageText, opts) {
     const options = opts || {};
     container.innerHTML = '';
@@ -5518,9 +5534,13 @@
     const encText = encodeURIComponent(messageText || '');
     const buttons = [];
 
-    // Telegram (по @нику ИЛИ по номеру телефона t.me/+7...)
+    // Telegram (нативно через tg:// без белой веб-заглушки; на ПК — https://t.me/...)
     if (parsed.tgUser || parsed.phoneClean) {
       const tgTarget = parsed.tgUser ? parsed.tgUser : ('+' + parsed.phoneClean);
+      const tgWebUrl = `https://t.me/${tgTarget}?text=${encText}`;
+      const tgNativeUrl = parsed.tgUser
+        ? `tg://resolve?domain=${encodeURIComponent(parsed.tgUser)}&text=${encText}`
+        : `tg://resolve?phone=${encodeURIComponent(parsed.phoneClean)}&text=${encText}`;
       buttons.push({
         key: 'tg',
         label: 'Telegram',
@@ -5529,13 +5549,15 @@
         onClick: () => {
           copyTextToClipboard(messageText);
           showToast(parsed.tgUser ? 'Открываю Telegram (текст готов)' : 'Текст скопирован · открываю Telegram по номеру');
-          window.open(`https://t.me/${tgTarget}?text=${encText}`, '_blank');
+          openMessengerAppDirect(tgNativeUrl, tgWebUrl, tgNativeUrl);
         }
       });
     }
 
-    // WhatsApp (по номеру телефона)
+    // WhatsApp (нативно через whatsapp:// без белой заглушки; на ПК — https://wa.me/...)
     if (parsed.phoneClean) {
+      const waWebUrl = `https://wa.me/${parsed.phoneClean}?text=${encText}`;
+      const waNativeUrl = `whatsapp://send?phone=${encodeURIComponent(parsed.phoneClean)}&text=${encText}`;
       buttons.push({
         key: 'wa',
         label: 'WhatsApp',
@@ -5544,13 +5566,19 @@
         onClick: () => {
           copyTextToClipboard(messageText);
           showToast('Открываю WhatsApp (текст готов)');
-          window.open(`https://wa.me/${parsed.phoneClean}?text=${encText}`, '_blank');
+          openMessengerAppDirect(waNativeUrl, waWebUrl, waNativeUrl);
         }
       });
     }
 
-    // VK (автозамена vk.com -> vk.me + копирование текста в буфер)
+    // VK (нативно в приложение VK без белой веб-заглушки + копирование текста в буфер)
     if (parsed.vkHandle) {
+      const vkWebUrl = `https://vk.me/${parsed.vkHandle}`;
+      const vkIdMatch = parsed.vkHandle.match(/^id(\d+)$/i);
+      const vkNativeUrl = vkIdMatch
+        ? `vk://vk.com/write${vkIdMatch[1]}`
+        : `vk://vk.me/${encodeURIComponent(parsed.vkHandle)}`;
+      const vkAndroidIntent = `intent://vk.me/${encodeURIComponent(parsed.vkHandle)}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(vkWebUrl)};end`;
       buttons.push({
         key: 'vk',
         label: 'VK',
@@ -5559,12 +5587,12 @@
         onClick: () => {
           copyTextToClipboard(messageText);
           showToast('Текст скопирован · открываю диалог VK');
-          window.open(`https://vk.me/${parsed.vkHandle}`, '_blank');
+          openMessengerAppDirect(vkNativeUrl, vkWebUrl, vkAndroidIntent);
         }
       });
     }
 
-    // MAX (если есть прямая ссылка max.ru — открывает её + копирует текст; если телефон — копирует текст для вставки в MAX)
+    // MAX (если есть прямая ссылка max.ru — открывает её без лишней заглушки на Android + копирует текст)
     if (parsed.maxUrl || (parsed.phoneClean && (parsed.preferred === 'max' || !options.compact))) {
       buttons.push({
         key: 'max',
@@ -5575,7 +5603,9 @@
           copyTextToClipboard(messageText);
           if (parsed.maxUrl) {
             showToast('Текст скопирован · открываю MAX');
-            window.open(parsed.maxUrl, '_blank');
+            const maxPath = parsed.maxUrl.replace(/^https?:\/\//i, '');
+            const maxAndroidIntent = `intent://${maxPath}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(parsed.maxUrl)};end`;
+            openMessengerAppDirect('', parsed.maxUrl, maxAndroidIntent);
           } else {
             showToast('Текст для MAX скопирован — вставьте в чат');
           }
@@ -5945,11 +5975,12 @@
         let prevMins = -1;
         items.forEach(item => {
           const curMins = timeStrToMinutes(item.timeExact || item.time);
-          // Подсказка окна от 1.5 часов (90 минут) между записями одного мастера
-          if (prevMins !== -1 && curMins !== -1 && (curMins - prevMins) >= 90) {
+          // Подсказка свободного окна: вычитаем средний сеанс (2 часа = 120 мин) и показываем только реальное окно от 1 ч 30 мин
+          const freeWindowMin = (prevMins !== -1 && curMins !== -1) ? ((curMins - prevMins) - 120) : 0;
+          if (freeWindowMin >= 90) {
             const gapDiv = document.createElement('div');
             gapDiv.className = 'studio-gap-divider';
-            gapDiv.textContent = `··· ${formatGapDurationRu(curMins - prevMins)} между записями ···`;
+            gapDiv.textContent = `··· окно ~${formatGapDurationRu(freeWindowMin)} ···`;
             card.appendChild(gapDiv);
           }
           if (curMins !== -1) prevMins = curMins;
@@ -6623,13 +6654,15 @@
 
       let subHtml = '';
       if (st.count > 0) {
-        subHtml = `<span class="mcal-cnt${st.count >= 4 ? ' busy' : ''}">${st.count}</span>`;
+        subHtml = `<span class="mcal-cnt${st.count >= 4 ? ' busy' : ''}">${st.count}</span>` +
+                  (st.hasTr ? '<span class="mcal-tr-tag">тр</span>' : '');
       } else if (st.isOff) {
         subHtml = '<span class="mcal-off-txt">вых</span>';
+      } else if (st.hasTr) {
+        subHtml = '<span class="mcal-tr-tag">тр</span>';
       }
 
-      const trDot = st.hasTr ? '<span class="mcal-tr-dot"></span>' : '';
-      cell.innerHTML = `${trDot}<span class="mcal-num">${dayNum}</span><span class="mcal-sub">${subHtml}</span>`;
+      cell.innerHTML = `<span class="mcal-num">${dayNum}</span><span class="mcal-sub">${subHtml}</span>`;
       cell.onclick = () => selectMasterCalDate(iso);
       return cell;
     }
