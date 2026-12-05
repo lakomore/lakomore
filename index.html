@@ -2076,7 +2076,7 @@
   <!-- ЭКРАН 3: ПОТЕРЯШКИ (ТОЛЬКО АДМИН / ЛИДА) -->
   <div id="poteryashkiView" class="poteryashki-view">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <div style="font-size:13px; color:var(--ios-muted);">Клиенты без визита 30+ дней</div>
+      <div style="font-size:13px; color:var(--ios-muted);">Клиенты без визита 40+ дней</div>
       <button class="ios-btn-small" id="btnScanPot" onclick="triggerManualRetentionScan()">Обновить</button>
     </div>
     <div id="poteryashkiContainer"></div>
@@ -3769,7 +3769,7 @@
     // Вырезаем очевидные системные шаблонные приписки
     s = s
       .replace(/прош[её]л\s+месяц[^|]*/gi, '')
-      .replace(/30\s*дн(?:ей|я)?\s+с\s+последнего\s+визита[^|]*/gi, '')
+      .replace(/\d+\s*дн(?:ей|я)?\s+с\s+последнего\s+визита[^|]*/gi, '')
       .replace(/нет\s+новой\s+записи[^|]*/gi, '')
       .replace(/запишется\s+позже/gi, '')
       .replace(/отложено\s+\d{2}\.\d{2}[^|]*/gi, '')
