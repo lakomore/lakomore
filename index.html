@@ -2573,6 +2573,101 @@
   .slot-msg-btn.vk { border-color: rgba(77, 155, 255, 0.45); }
   .slot-msg-btn.max { border-color: rgba(191, 90, 242, 0.45); }
 
+
+  /* === ВЕРСИЯ 8.6: ПРОСМОТР ТОЧНЫХ ДАТ ВИЗИТОВ (СТАРАЯ БАЗА, ОТЗЫВЫ, КАРТОЧКА КЛИЕНТА) === */
+  .visit-hist-toggle {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #EBEBF0;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  .visit-hist-toggle:active { background: var(--ios-elevated); }
+  .visit-hist-box {
+    display: none;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    max-height: 210px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+  .visit-hist-box.open { display: block; }
+  .visit-hist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .visit-hist-row:last-child { border-bottom: none; }
+  .visit-hist-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+  }
+  .visit-hist-date {
+    color: #FFFFFF;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .visit-hist-master {
+    color: #8ec8ff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .visit-hist-raw {
+    color: var(--ios-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .visit-hist-sum {
+    color: var(--ios-green);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .visit-hist-empty {
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ios-muted);
+  }
+  .stats-visits-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stats-visits-btn:active { background: var(--ios-elevated); }
+  .review-visits-line {
+    font-size: 11.5px;
+    color: #d6b8ff;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
 </style>
 </head>
 <body>
@@ -2945,6 +3040,7 @@
     <h3 id="modalClientTitle" style="margin-bottom:4px;">Клиент</h3>
     <div id="modalMasterSub" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:10px;"></div>
     <div id="modalClientStatsLine" class="client-stats-line"></div>
+    <div id="modalVisitHistoryBox" class="visit-hist-box"></div>
 
     <!-- ДЛЯ АДМИНА ЖЕНИ (БЕЗ СУММ): ТОЛЬКО ФАКТ ВНЕСЕНИЯ ОПЛАТЫ МАСТЕРОМ -->
     <div id="adminPayStatusBar" class="admin-pay-status-bar"></div>
@@ -3339,6 +3435,8 @@
   let oldBaseSegmentFilter = 'all';
   let oldBaseContactedExpanded = false;
   let expandedOldBaseRowNumber = null;
+  let openOldBaseHistRowNumber = null;
+  const visitHistoryCache = {};
   let tomorrowConfirmedExpanded = false;
   let newBookingFromOldBase = null;
   let feedUnpaidAlerts = [];
@@ -3749,6 +3847,8 @@
     adminTasksCache = null;
     oldBaseDataCache = null;
     expandedOldBaseRowNumber = null;
+    openOldBaseHistRowNumber = null;
+    Object.keys(visitHistoryCache).forEach(k => delete visitHistoryCache[k]);
     tasksSubView = 'today';
     oldBaseSegmentFilter = 'all';
     oldBaseContactedExpanded = false;
@@ -5618,6 +5718,8 @@
 
     document.getElementById('modalClientTitle').textContent = `${activeItem.client} (${activeItem.colBText})`;
     document.getElementById('modalMasterSub').textContent = 'Мастер: ' + masterBase + (activeItem.comment ? (' · ' + activeItem.comment) : '');
+    const mHistBox = document.getElementById('modalVisitHistoryBox');
+    if (mHistBox) { mHistBox.classList.remove('open'); mHistBox.innerHTML = ''; }
 
     const statsLineEl = document.getElementById('modalClientStatsLine');
     if (statsLineEl) {
@@ -5626,7 +5728,11 @@
         ? activeItem.visitNumber
         : (activeItem.clientPastVisits || 0);
       if (shownVisits > 0) {
-        statParts.push(`<span>Визитов: <b style="color:#fff;">${shownVisits}</b></span>`);
+        if (IS_ADMIN) {
+          statParts.push(`<button type="button" class="stats-visits-btn" onclick="toggleActiveModalVisitHistory()">Визитов: <b>${shownVisits}</b> ▾</button>`);
+        } else {
+          statParts.push(`<span>Визитов: <b style="color:#fff;">${shownVisits}</b></span>`);
+        }
       }
       if (IS_OWNER && activeItem.clientTotalPaid > 0) {
         statParts.push(`<span>· Принесла: <b style="color:#fff;">${Math.round(activeItem.clientTotalPaid).toLocaleString('ru-RU')} ₽</b></span>`);
@@ -8792,9 +8898,14 @@
     const info = document.createElement('div');
     info.className = 'pipeline-info';
     info.style.cursor = 'default';
+    const vp = Array.isArray(item.visitsPreview) ? item.visitsPreview : [];
+    const vpText = vp.length > 0
+      ? vp.map((v, idx) => `${idx + 1}-й: ${v.dateRu}${v.master ? ' (' + v.master + ')' : ''}`).join(' · ')
+      : '';
     info.innerHTML = `
       <div class="pipeline-name">${escapeHtmlText(item.client)}</div>
-      <div class="pipeline-sub">${escapeHtmlText(item.master)} · 2-й визит (${escapeHtmlText(formatPotShortDate(item.colB, item.isoDate))})</div>
+      <div class="pipeline-sub">${escapeHtmlText(item.master)} · 2-й визит по студии</div>
+      ${vpText ? `<div class="review-visits-line">${escapeHtmlText(vpText)}</div>` : ''}
     `;
     top.appendChild(info);
 
@@ -8876,6 +8987,8 @@
         isSavingInProgress = false;
         oldBaseDataCache = null;
         adminTasksCache = null;
+        openOldBaseHistRowNumber = null;
+        Object.keys(visitHistoryCache).forEach(k => delete visitHistoryCache[k]);
         setBtnState(btn, 'saved', '✓ Обновлено', 2000, 'Обновить базу');
         showToast(`✓ База обновлена (клиентов: ${res && res.clientsTotal ? res.clientsTotal : '—'})`);
         loadOldBaseAdmin(true);
@@ -8974,6 +9087,61 @@
     }
   }
 
+  function renderVisitHistoryListInto(boxEl, histData) {
+    if (!boxEl) return;
+    const list = (histData && histData.visits) ? histData.visits : [];
+    if (list.length === 0) {
+      boxEl.innerHTML = '<div class="visit-hist-empty">Даты визитов не найдены — нажмите «Обновить базу»</div>';
+      return;
+    }
+    const rowsHtml = list.map(v => {
+      const sumPart = (IS_OWNER && v.paid > 0) ? `<span class="visit-hist-sum">${Math.round(v.paid).toLocaleString('ru-RU')} ₽</span>` : '';
+      return `
+        <div class="visit-hist-row">
+          <div class="visit-hist-left">
+            <span class="visit-hist-date">${escapeHtmlText(v.dateRu)}</span>
+            <span class="visit-hist-master">${escapeHtmlText(v.master || '—')}</span>
+            <span class="visit-hist-raw">${escapeHtmlText(v.rawName || '')}</span>
+          </div>
+          ${sumPart}
+        </div>
+      `;
+    }).join('');
+    boxEl.innerHTML = rowsHtml;
+  }
+
+  function loadAndRenderVisitHistoryInto(cacheKey, canonicalKey, clientName, contactStr, boxEl) {
+    if (!boxEl) return;
+    if (visitHistoryCache[cacheKey]) {
+      renderVisitHistoryListInto(boxEl, visitHistoryCache[cacheKey]);
+      return;
+    }
+    boxEl.innerHTML = '<div class="visit-hist-empty">Загрузка дат визитов...</div>';
+    google.script.run
+      .withSuccessHandler(res => {
+        visitHistoryCache[cacheKey] = res || { visits: [], totalVisits: 0 };
+        renderVisitHistoryListInto(boxEl, visitHistoryCache[cacheKey]);
+      })
+      .withFailureHandler(err => {
+        boxEl.innerHTML = '<div class="visit-hist-empty" style="color:var(--ios-red);">' + escapeHtmlText(err && err.message ? err.message : String(err)) + '</div>';
+      })
+      .getClientVisitHistory(canonicalKey || '', clientName || '', contactStr || '');
+  }
+
+  function toggleActiveModalVisitHistory() {
+    if (!IS_ADMIN || !activeItem) return;
+    const box = document.getElementById('modalVisitHistoryBox');
+    if (!box) return;
+    if (box.classList.contains('open')) {
+      box.classList.remove('open');
+      return;
+    }
+    box.classList.add('open');
+    const cKey = activeItem.clientCanonicalKey || '';
+    const cacheKey = cKey || (activeItem.client + '|' + (activeItem.contact || ''));
+    loadAndRenderVisitHistoryInto(cacheKey, cKey, activeItem.client || '', activeItem.contact || '', box);
+  }
+
   function buildOldBaseRow(item, isAlreadyContacted) {
     const isExpanded = (expandedOldBaseRowNumber === item.rowNumber);
     const wrap = document.createElement('div');
@@ -9007,6 +9175,7 @@
     row.className = 'pot-row';
     row.onclick = () => {
       expandedOldBaseRowNumber = (expandedOldBaseRowNumber === item.rowNumber) ? null : item.rowNumber;
+      if (expandedOldBaseRowNumber !== openOldBaseHistRowNumber) openOldBaseHistRowNumber = null;
       renderOldBaseData(oldBaseDataCache);
     };
     row.innerHTML = `
@@ -9042,6 +9211,35 @@
       }
       infoLine.appendChild(contSpan);
       drawer.appendChild(infoLine);
+
+      const histCacheKey = item.canonicalKey || (item.client + '|' + (item.contact || ''));
+      const isHistOpen = (openOldBaseHistRowNumber === item.rowNumber);
+      const histBtn = document.createElement('button');
+      histBtn.type = 'button';
+      histBtn.className = 'visit-hist-toggle';
+      histBtn.innerHTML = `<span>Даты визитов (${item.visits})</span><span>${isHistOpen ? '▴' : '▾'}</span>`;
+
+      const histBox = document.createElement('div');
+      histBox.className = 'visit-hist-box' + (isHistOpen ? ' open' : '');
+
+      histBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (openOldBaseHistRowNumber === item.rowNumber) {
+          openOldBaseHistRowNumber = null;
+          histBox.classList.remove('open');
+          histBtn.querySelector('span:last-child').textContent = '▾';
+        } else {
+          openOldBaseHistRowNumber = item.rowNumber;
+          histBox.classList.add('open');
+          histBtn.querySelector('span:last-child').textContent = '▴';
+          loadAndRenderVisitHistoryInto(histCacheKey, item.canonicalKey || '', item.client, item.contact || '', histBox);
+        }
+      };
+      drawer.appendChild(histBtn);
+      drawer.appendChild(histBox);
+      if (isHistOpen) {
+        loadAndRenderVisitHistoryInto(histCacheKey, item.canonicalKey || '', item.client, item.contact || '', histBox);
+      }
 
       const msgStrip = document.createElement('div');
       msgStrip.className = 'msg-channels-row';
