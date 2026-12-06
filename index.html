@@ -2511,6 +2511,68 @@
     line-height: 1.4;
   }
 
+
+  /* === ВЕРСИЯ 8.5: БЫСТРАЯ КНОПКА СВЯЗИ В СТУДИИ И ФИОЛЕТОВАЯ КНОПКА «ПОПРОСИЛА» === */
+  .pipe-st-btn.review-accent {
+    background: rgba(191, 90, 242, 0.22);
+    border-color: rgba(191, 90, 242, 0.58);
+    color: #ebd0ff;
+    font-weight: 700;
+    padding: 6px 11px;
+  }
+  .pipe-st-btn.review-accent:active {
+    background: rgba(191, 90, 242, 0.36);
+  }
+  .studio-master-card .slot-time-col {
+    min-width: 48px;
+    font-size: 14.5px;
+  }
+  .studio-master-card .slot-main-col {
+    padding: 0 8px;
+  }
+  .slot-inline-status {
+    gap: 4px;
+  }
+  .slot-st-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .slot-msg-btn {
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+  .slot-msg-btn:active {
+    transform: scale(0.93);
+    opacity: 0.8;
+  }
+  .slot-msg-btn::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .slot-msg-btn.tg::before { background: #32ADE6; }
+  .slot-msg-btn.wa::before { background: #30D158; }
+  .slot-msg-btn.vk::before { background: #4D9BFF; }
+  .slot-msg-btn.max::before { background: #BF5AF2; }
+  .slot-msg-btn.tg { border-color: rgba(50, 173, 230, 0.42); }
+  .slot-msg-btn.wa { border-color: rgba(48, 209, 88, 0.42); }
+  .slot-msg-btn.vk { border-color: rgba(77, 155, 255, 0.45); }
+  .slot-msg-btn.max { border-color: rgba(191, 90, 242, 0.45); }
+
 </style>
 </head>
 <body>
@@ -6943,11 +7005,24 @@
       preferred = 'max';
     }
 
-    // 1. Извлекаем VK-хэндл (исправляем m.vk.com, vk.ru, обрезаем ?параметры)
+    // 1. Извлекаем VK-хэндл (учитываем ссылки диалогов ?sel=12345, gim...?sel=12345, /im/convo/12345)
     let vkHandle = '';
-    const vkUrlM = combined.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:vk\.com|vk\.me|vk\.ru)\/([a-zA-Z0-9._-]+)/i);
-    if (vkUrlM) {
-      vkHandle = vkUrlM[1].replace(/[/?#.,;)]+$/, '');
+    if (/(?:vk\.com|vk\.me|vk\.ru)/i.test(combined)) {
+      const selM = combined.match(/[?&]sel=(\d{4,})/);
+      const convoM = combined.match(/\/im\/convo\/(\d{4,})/i);
+      const writeM = combined.match(/\/write(\d{4,})/i);
+      if (selM) vkHandle = 'id' + selM[1];
+      else if (convoM) vkHandle = 'id' + convoM[1];
+      else if (writeM) vkHandle = 'id' + writeM[1];
+      else {
+        const vkUrlM = combined.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:vk\.com|vk\.me|vk\.ru)\/([a-zA-Z0-9._-]+)/i);
+        if (vkUrlM) {
+          const h = vkUrlM[1].replace(/[/?#.,;)]+$/, '');
+          const hLow = h.toLowerCase();
+          const isGen = (hLow === 'im' || hLow === 'mail' || hLow === 'feed' || hLow === 'write' || hLow === 'id' || hLow === 'lakomorye' || /^(?:gim|club|public|wall|app)\d+$/i.test(hLow));
+          if (!isGen && h.length >= 3) vkHandle = h;
+        }
+      }
     } else {
       const vkIdM = contStr.match(/\b(id\d{5,})\b/i);
       if (vkIdM) vkHandle = vkIdM[1];
@@ -7041,6 +7116,101 @@
       return;
     }
     window.open(webUrl, '_blank', 'noopener');
+  }
+
+  function buildQuickContactButtonForStudioRow(item) {
+    const parsed = parseClientContactSmart(item.client, item.contact);
+    if (!parsed.hasRecognized) return null;
+
+    const msgText = buildReminderMessageText(item);
+    const encText = encodeURIComponent(msgText || '');
+    const candidates = [];
+
+    if (parsed.tgUser || parsed.phoneClean) {
+      const tgTarget = parsed.tgUser ? parsed.tgUser : ('+' + parsed.phoneClean);
+      const tgWebUrl = `https://t.me/${tgTarget}?text=${encText}`;
+      const tgNativeUrl = parsed.tgUser
+        ? `tg://resolve?domain=${encodeURIComponent(parsed.tgUser)}&text=${encText}`
+        : `tg://resolve?phone=${encodeURIComponent(parsed.phoneClean)}&text=${encText}`;
+      candidates.push({
+        key: 'tg',
+        label: 'TG',
+        priority: parsed.preferred === 'tg' ? 0 : (parsed.tgUser ? 1 : 3),
+        run: () => {
+          copyTextToClipboard(msgText);
+          showToast(parsed.tgUser ? 'Открываю Telegram (текст готов)' : 'Текст скопирован · открываю Telegram');
+          openMessengerAppDirect(tgNativeUrl, tgWebUrl, tgNativeUrl);
+        }
+      });
+    }
+
+    if (parsed.vkHandle) {
+      const vkWebUrl = `https://vk.me/${parsed.vkHandle}`;
+      const vkIdMatch = parsed.vkHandle.match(/^id(\d+)$/i);
+      const vkNativeUrl = vkIdMatch
+        ? `vk://vk.com/write${vkIdMatch[1]}`
+        : `vk://vk.me/${encodeURIComponent(parsed.vkHandle)}`;
+      const vkAndroidIntent = `intent://vk.me/${encodeURIComponent(parsed.vkHandle)}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(vkWebUrl)};end`;
+      candidates.push({
+        key: 'vk',
+        label: 'VK',
+        priority: parsed.preferred === 'vk' ? 0 : 1,
+        run: () => {
+          copyTextToClipboard(msgText);
+          showToast('Текст скопирован · открываю VK');
+          openMessengerAppDirect(vkNativeUrl, vkWebUrl, vkAndroidIntent);
+        }
+      });
+    }
+
+    if (parsed.phoneClean) {
+      const waWebUrl = `https://wa.me/${parsed.phoneClean}?text=${encText}`;
+      const waNativeUrl = `whatsapp://send?phone=${encodeURIComponent(parsed.phoneClean)}&text=${encText}`;
+      candidates.push({
+        key: 'wa',
+        label: 'WA',
+        priority: parsed.preferred === 'wa' ? 0 : 2,
+        run: () => {
+          copyTextToClipboard(msgText);
+          showToast('Открываю WhatsApp (текст готов)');
+          openMessengerAppDirect(waNativeUrl, waWebUrl, waNativeUrl);
+        }
+      });
+    }
+
+    if (parsed.maxUrl || (parsed.phoneClean && parsed.preferred === 'max')) {
+      candidates.push({
+        key: 'max',
+        label: 'MAX',
+        priority: parsed.preferred === 'max' ? 0 : 4,
+        run: () => {
+          copyTextToClipboard(msgText);
+          if (parsed.maxUrl) {
+            showToast('Текст скопирован · открываю MAX');
+            const maxPath = parsed.maxUrl.replace(/^https?:\/\//i, '');
+            const maxAndroidIntent = `intent://${maxPath}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(parsed.maxUrl)};end`;
+            openMessengerAppDirect('', parsed.maxUrl, maxAndroidIntent);
+          } else {
+            showToast('Текст для MAX скопирован — вставьте в чат');
+          }
+        }
+      });
+    }
+
+    if (candidates.length === 0) return null;
+    candidates.sort((a, b) => a.priority - b.priority);
+    const best = candidates[0];
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-msg-btn ' + best.key;
+    btn.textContent = best.label;
+    btn.title = 'Написать в ' + best.label;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      best.run();
+    };
+    return btn;
   }
 
   function renderMessengerButtonsInto(container, clientName, rawContact, messageText, opts) {
@@ -7538,6 +7708,8 @@
           } else if (showInlineConfirmBtns) {
             const stWrap = document.createElement('div');
             stWrap.className = 'slot-inline-status';
+            const quickMsgBtn = buildQuickContactButtonForStudioRow(item);
+            if (quickMsgBtn) stWrap.appendChild(quickMsgBtn);
             const bOk = document.createElement('button');
             bOk.type = 'button';
             bOk.className = 'slot-st-btn' + (item.visitStatus === 'confirmed' ? ' active-ok' : '');
@@ -8448,7 +8620,7 @@
 
     const tmrCard = document.createElement('div');
     tmrCard.className = 'task-block-card';
-    const tmrPillTxt = allTmr.length === 0 ? '0' : (unconf.length === 0 ? `✓ ${conf.length}/${allTmr.length}` : `${unconf.length} из ${allTmr.length}`);
+    const tmrPillTxt = unconf.length > 0 ? String(unconf.length) : (allTmr.length > 0 ? '✓' : '0');
     tmrCard.innerHTML = `
       <div class="task-block-hdr accent-blue">
         <div class="task-block-title-wrap">
@@ -8628,8 +8800,8 @@
 
     const btnDone = document.createElement('button');
     btnDone.type = 'button';
-    btnDone.className = 'pipe-st-btn';
-    btnDone.textContent = 'Попросила';
+    btnDone.className = 'pipe-st-btn review-accent';
+    btnDone.textContent = '✓ Попросила';
     btnDone.onclick = (e) => { e.stopPropagation(); markReviewDoneAction(item, btnDone); };
     top.appendChild(btnDone);
     row.appendChild(top);
@@ -8809,9 +8981,15 @@
 
     const lastYear = item.lastIsoDate ? item.lastIsoDate.slice(0, 4) : '';
     const lastShort = formatPotShortDate(item.lastSession, item.lastIsoDate) + (lastYear ? ('.' + lastYear.slice(-2)) : '');
+    let periodLabel = lastShort;
+    if (item.visits > 1 && item.firstIsoDate && item.lastIsoDate && item.firstIsoDate.slice(0, 7) !== item.lastIsoDate.slice(0, 7)) {
+      const fMmYy = item.firstIsoDate.slice(5, 7) + '.' + item.firstIsoDate.slice(2, 4);
+      const lMmYy = item.lastIsoDate.slice(5, 7) + '.' + item.lastIsoDate.slice(2, 4);
+      periodLabel = fMmYy + '–' + lMmYy;
+    }
     const subParts = [];
     if (item.master) subParts.push(item.master);
-    if (lastShort) subParts.push(lastShort);
+    if (periodLabel) subParts.push(periodLabel);
     subParts.push(`${item.visits} виз.`);
 
     let rightText = '';
