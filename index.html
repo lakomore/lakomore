@@ -2079,6 +2079,438 @@
     padding: 7px 9px;
   }
 
+
+  /* === ВЕРСИЯ 8.3.1: ЧЁТКИЕ СЕКЦИИ В ЗАДАЧАХ, ФИЛЬТР МАСТЕРОВ В СТУДИИ, АВАНСЫ === */
+  .studio-master-filter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+  .studio-mf-btn {
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studio-mf-btn.active {
+    background: #3A3A3C;
+    color: #FFFFFF;
+  }
+
+  /* Визуально разделённые карточки-секции в «Задачи -> Сегодня» */
+  .task-block-card {
+    background: var(--ios-card);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .task-block-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #636366;
+    background: #252529;
+  }
+  .task-block-hdr.accent-blue {
+    border-left-color: var(--ios-blue);
+    background: linear-gradient(90deg, rgba(10, 132, 255, 0.18) 0%, #242428 75%);
+  }
+  .task-block-hdr.accent-purple {
+    border-left-color: var(--ios-purple);
+    background: linear-gradient(90deg, rgba(191, 90, 242, 0.18) 0%, #242428 75%);
+  }
+  .task-block-hdr.accent-orange {
+    border-left-color: var(--ios-orange);
+    background: linear-gradient(90deg, rgba(255, 159, 10, 0.18) 0%, #242428 75%);
+  }
+  .task-block-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .task-block-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.2px;
+  }
+  .task-block-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .task-block-hdr.accent-blue .task-block-pill { background: rgba(10, 132, 255, 0.28); color: #8ec8ff; }
+  .task-block-hdr.accent-purple .task-block-pill { background: rgba(191, 90, 242, 0.28); color: #e5b8ff; }
+  .task-block-hdr.accent-orange .task-block-pill { background: rgba(255, 159, 10, 0.28); color: #ffd080; }
+  .task-block-body {
+    background: var(--ios-card);
+  }
+  .task-block-body .ios-list-group {
+    border: none;
+    border-radius: 0;
+  }
+  .task-block-body .task-sec-done {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 13px 14px;
+  }
+  .task-block-body .pot-group-title {
+    margin: 0;
+    padding: 9px 14px 6px;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .task-block-body .pot-postponed-toggle {
+    margin: 0;
+    border: none;
+    border-top: 1px solid var(--ios-separator);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  /* Компактные инлайн-кнопки ✓ / ⏳ прямо в строках «Студии» */
+  .slot-inline-status {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .slot-st-btn {
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #EBEBF0;
+    width: 32px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-st-btn:active { transform: scale(0.92); opacity: 0.8; }
+  .slot-st-btn.active-ok {
+    background: rgba(48, 209, 88, 0.22);
+    border-color: var(--ios-green);
+    color: var(--ios-green);
+  }
+  .slot-st-btn.active-wait {
+    background: rgba(255, 159, 10, 0.22);
+    border-color: var(--ios-orange);
+    color: var(--ios-orange);
+  }
+
+  /* Блок авансов внутри карточки «К выплате» */
+  .advances-box {
+    margin-top: 10px;
+    border-top: 1px solid var(--ios-separator);
+    padding-top: 9px;
+    display: none;
+  }
+  .advances-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ios-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .adv-row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(255, 159, 10, 0.08);
+    border: 1px solid rgba(255, 159, 10, 0.22);
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+  .adv-row-item:last-child { margin-bottom: 0; }
+  .adv-row-del {
+    background: transparent;
+    border: none;
+    color: #ff6961;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+
+  /* === ВЕРСИЯ 8.4: АНАЛИТИКА РУКОВОДИТЕЛЯ (ГОД К ГОДУ, МЕСЯЦЫ, МАСТЕРА, ВОЗВРАЩАЕМОСТЬ) === */
+  .analytics-view { display: none; }
+
+  .an-year-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 11px;
+    padding: 3px;
+    margin-bottom: 12px;
+  }
+  .an-year-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .an-year-btn.active {
+    background: #3A3A3C;
+    color: #FFFFFF;
+  }
+
+  .an-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .an-kpi-card {
+    background: var(--ios-card);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 12px 12px 11px;
+  }
+  .an-kpi-lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ios-muted);
+    margin-bottom: 4px;
+  }
+  .an-kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.3px;
+  }
+  .an-kpi-val.green { color: var(--ios-green); }
+  .an-kpi-sub {
+    font-size: 11.5px;
+    color: var(--ios-muted);
+    margin-top: 4px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .an-delta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  .an-delta.up { background: rgba(48, 209, 88, 0.18); color: var(--ios-green); }
+  .an-delta.down { background: rgba(255, 69, 58, 0.18); color: #ff6961; }
+  .an-delta.flat { background: rgba(255, 255, 255, 0.1); color: var(--ios-muted); }
+
+  .an-section-card {
+    background: var(--ios-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .an-section-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    background: #232327;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .an-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .an-section-sub {
+    font-size: 11.5px;
+    color: var(--ios-muted);
+    font-weight: 500;
+  }
+
+  .an-yoy-row {
+    display: grid;
+    grid-template-columns: 54px 1fr 56px 56px;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ios-separator);
+    font-size: 13px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .an-yoy-row:last-child { border-bottom: none; }
+  .an-yoy-row.hdr {
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ios-muted);
+    text-transform: uppercase;
+    cursor: default;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .an-yoy-row.active-yr {
+    background: rgba(10, 132, 255, 0.1);
+  }
+
+  .an-master-row {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .an-master-row:last-child { border-bottom: none; }
+  .an-master-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .an-master-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .an-master-rev {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+  .an-bar-track {
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+  .an-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--ios-blue);
+  }
+  .an-bar-fill.green { background: var(--ios-green); }
+  .an-master-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 12px;
+    color: var(--ios-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .an-master-metrics b { color: #EBEBF0; font-weight: 600; }
+  .an-ret-good { color: var(--ios-green) !important; }
+  .an-ret-mid { color: var(--ios-orange) !important; }
+  .an-ret-low { color: #ff6961 !important; }
+
+  .an-month-item {
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .an-month-item:last-child { border-bottom: none; }
+  .an-month-row {
+    padding: 10px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .an-month-row:active { background: var(--ios-elevated); }
+  .an-month-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .an-month-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .an-month-rev-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .an-month-rev {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .an-month-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--ios-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .an-month-drawer {
+    display: none;
+    padding: 8px 14px 11px;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .an-month-item.expanded .an-month-drawer { display: block; }
+  .an-month-m-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-variant-numeric: tabular-nums;
+  }
+  .an-month-m-line:last-child { border-bottom: none; }
+  .an-footnote {
+    font-size: 11.5px;
+    color: var(--ios-dim);
+    text-align: center;
+    padding: 2px 8px 12px;
+    line-height: 1.4;
+  }
+
 </style>
 </head>
 <body>
@@ -2137,6 +2569,7 @@
       <button class="seg-btn active" id="tabBtnSchedule" onclick="switchMainView('schedule')">Расписание</button>
       <button class="seg-btn" id="tabBtnPoteryashki" style="display:none;" onclick="switchMainView('poteryashki')">Задачи<span id="potTabBadge" class="tab-badge" style="display:none;"></span></button>
       <button class="seg-btn" id="tabBtnDaysOff" onclick="switchMainView('daysoff')">Выходные</button>
+      <button class="seg-btn" id="tabBtnAnalytics" style="display:none;" onclick="switchMainView('analytics')">Аналитика</button>
     </div>
   </div>
 
@@ -2159,7 +2592,53 @@
     <div class="studio-quick-bar">
       <button type="button" class="studio-quick-pill" id="btnStudioToday" onclick="jumpStudioToToday()">Сегодня</button>
       <button type="button" class="studio-quick-pill" id="btnStudioTomorrow" onclick="jumpStudioToTomorrow()">Завтра</button>
-      <button type="button" class="studio-quick-pill" id="btnStudioToFeed" style="display:none; flex:0.65;" onclick="switchMainView('schedule')">Лента</button>
+    </div>
+
+    <div class="studio-master-filter" id="studioMasterFilterBar">
+      <button type="button" class="studio-mf-btn active" data-master="all" onclick="setStudioMasterFilter('all')">Все</button>
+      <button type="button" class="studio-mf-btn" data-master="Лида" onclick="setStudioMasterFilter('Лида')">Лида</button>
+      <button type="button" class="studio-mf-btn" data-master="Вероника" onclick="setStudioMasterFilter('Вероника')">Вероника</button>
+      <button type="button" class="studio-mf-btn" data-master="Люда" onclick="setStudioMasterFilter('Люда')">Люда</button>
+    </div>
+
+    <!-- Сворачиваемая касса / к выплате (ТОЛЬКО под PIN руководителя 2940, когда выбран конкретный мастер) -->
+    <div class="payout-card" id="studioPayoutCardWrap" style="display:none;">
+      <div class="payout-summary-bar" onclick="toggleStudioPayoutCard()">
+        <div class="payout-summary-left">
+          <span class="payout-title" id="studioPayoutTitle">К выплате</span>
+          <span class="payout-summary-month" id="studioPayoutMonth">· Декабрь</span>
+          <span id="studioPayoutMkPill" class="mk-mini-pill" style="display:none;">МК</span>
+        </div>
+        <div class="payout-summary-right">
+          <span class="payout-summary-val" id="studioPayoutVal">0 ₽</span>
+          <span class="payout-chevron">▾</span>
+        </div>
+      </div>
+      <div class="payout-details-wrap">
+        <div class="payout-header" style="margin-bottom:8px;">
+          <select id="studioSalaryMonthSelect" class="payout-month-select" onclick="event.stopPropagation()" onchange="renderStudioPayoutCard()"></select>
+          <button type="button" class="ios-btn-small" id="btnOpenAdvanceModal" style="display:none; padding:5px 10px; font-size:12px;" onclick="event.stopPropagation(); openAdvanceModal();">＋ Аванс</button>
+        </div>
+        <div class="payout-grid">
+          <div class="payout-cell">
+            <div class="payout-period" id="stSalLabel1">1–15</div>
+            <div class="payout-val" id="stSalPay1">0 ₽</div>
+            <div class="payout-sub" id="stSalSub1"></div>
+          </div>
+          <div class="payout-cell">
+            <div class="payout-period" id="stSalLabel2">16–30</div>
+            <div class="payout-val" id="stSalPay2">0 ₽</div>
+            <div class="payout-sub" id="stSalSub2"></div>
+          </div>
+          <div class="payout-cell highlight">
+            <div class="payout-period">За месяц</div>
+            <div class="payout-val" id="stSalPayTotal">0 ₽</div>
+            <div class="payout-sub" id="stSalSubTotal"></div>
+          </div>
+        </div>
+        <div id="studioPayoutMkNote" class="payout-mk-note"></div>
+        <div id="studioAdvancesBox" class="advances-box"></div>
+      </div>
     </div>
 
     <div class="studio-cal-card" id="studioCalCard">
@@ -2200,8 +2679,8 @@
       </div>
       <div class="payout-details-wrap">
         <div class="payout-header" style="margin-bottom:8px;">
-          <span style="font-size:12px; color:var(--ios-muted); font-weight:600;">Период</span>
           <select id="salaryMonthSelect" class="payout-month-select" onclick="event.stopPropagation()" onchange="renderSalaryStats()"></select>
+          <button type="button" class="ios-btn-small" id="btnOpenScheduleAdvanceModal" style="display:none; padding:5px 10px; font-size:12px;" onclick="event.stopPropagation(); openAdvanceModalFromSchedule();">＋ Аванс</button>
         </div>
         <div class="payout-grid">
           <div class="payout-cell">
@@ -2221,6 +2700,7 @@
           </div>
         </div>
         <div id="payoutMkNote" class="payout-mk-note"></div>
+        <div id="masterAdvancesBox" class="advances-box"></div>
       </div>
     </div>
 
@@ -2252,7 +2732,7 @@
     </div>
 
     <!-- Переключатель: Выбранный день | Вся лента + Архив (только в режиме ленты) -->
-    <div class="sched-mode-bar" id="schedModeBar">
+    <div class="sched-mode-bar" id="schedModeBar" style="display:none;">
       <div class="sched-mode-pills">
         <button type="button" class="sched-mode-btn active" id="btnSchedModeDay" onclick="setScheduleListMode('day')">Выбранный день</button>
         <button type="button" class="sched-mode-btn" id="btnSchedModeFeed" onclick="setScheduleListMode('feed')">Вся лента</button>
@@ -2364,11 +2844,16 @@
     <div id="tasksTodayWrap">
       <div id="tasksTomorrowSection"></div>
       <div id="tasksReviewSection"></div>
-      <div class="task-sec-header">
-        <span class="task-sec-title" id="potSecTitle">Потеряшки · 40+ дней</span>
-        <button type="button" class="ios-btn-small" id="btnScanPot" style="padding:4px 9px; font-size:12px;" onclick="triggerManualRetentionScan()">Обновить</button>
+      <div class="task-block-card" id="tasksPotBlockCard">
+        <div class="task-block-hdr accent-orange">
+          <div class="task-block-title-wrap">
+            <span class="task-block-title" id="potSecTitle">Потеряшки · 40+ дней</span>
+            <span class="task-block-pill" id="potSecCountPill">0</span>
+          </div>
+          <button type="button" class="ios-btn-small" id="btnScanPot" style="padding:4px 9px; font-size:12px;" onclick="triggerManualRetentionScan()">Обновить</button>
+        </div>
+        <div class="task-block-body" id="poteryashkiContainer"></div>
       </div>
-      <div id="poteryashkiContainer"></div>
     </div>
 
     <div id="tasksOldBaseWrap" style="display:none;">
@@ -2384,6 +2869,11 @@
       </div>
       <div id="oldBaseContainer"></div>
     </div>
+  </div>
+  <!-- ЭКРАН 4: АНАЛИТИКА РУКОВОДИТЕЛЯ (ТОЛЬКО PIN 2940 — ГОД К ГОДУ, ПО МЕСЯЦАМ, ПО МАСТЕРАМ, ВОЗВРАЩАЕМОСТЬ) -->
+  <div id="analyticsView" class="analytics-view">
+    <div id="analyticsYearBar" class="an-year-bar"></div>
+    <div id="analyticsContent"></div>
   </div>
 </div>
 
@@ -2713,6 +3203,28 @@
   </div>
 </div>
 
+<!-- ОКНО 9: ВЫДАТЬ АВАНС МАСТЕРУ (ТОЛЬКО РУКОВОДИТЕЛЬ 2940) -->
+<div class="backdrop" id="advanceModal">
+  <div class="ios-modal" style="max-width:370px;">
+    <h3 id="advanceModalTitle" style="margin-bottom:6px;">Аванс мастеру</h3>
+    <div style="font-size:12.5px; color:var(--ios-muted); margin-bottom:12px;">Сумма автоматически вычтется из выплаты мастера за выбранный период.</div>
+    <div class="field">
+      <label>Дата выдачи</label>
+      <input type="date" class="ios-input" id="advanceDateInput">
+    </div>
+    <div class="field">
+      <label>Сумма (₽)</label>
+      <input type="number" class="ios-input" id="advanceAmountInput" placeholder="5000">
+    </div>
+    <div class="field">
+      <label>Комментарий</label>
+      <input type="text" class="ios-input" id="advanceCommentInput" placeholder="Аванс на карту / наличные">
+    </div>
+    <button type="button" class="ios-btn ios-btn-green" id="btnSaveAdvance" onclick="submitMasterAdvanceAction()">Сохранить аванс</button>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('advanceModal')">Отмена</button>
+  </div>
+</div>
+
 <!-- ОКНО 8: ПРИЧИНА УДАЛЕНИЯ ЗАПИСИ (АДМИН / ЛИДА) -->
 <div class="backdrop" id="deleteReasonModal">
   <div class="ios-modal" style="max-width:360px;">
@@ -2772,6 +3284,14 @@
   let lastAutoRefreshTs = 0;
   let pendingQuickMarkFn = null;
   let quickMarkHideTimer = null;
+  let studioMasterFilter = 'all'; // 'all' | 'Лида' | 'Вероника' | 'Люда'
+  let studioPayoutExpanded = false;
+  let modalHistoryStack = [];
+  let analyticsDataCache = null;
+  let analyticsSelectedYear = new Date().getFullYear();
+  let analyticsMasterScope = 'year'; // 'year' | 'currentMonth'
+  let analyticsExpandedMonth = 0;
+  let ignoringPopstateOnce = false;
   let messageTemplates = { ...DEFAULT_MSG_TEMPLATES };
 
   // Состояние оперативного экрана «Студия»
@@ -3124,21 +3644,24 @@
 
   function applyRoleUI() {
     const isRemoteAdminOnly = IS_ADMIN && !IS_OWNER;
-    document.getElementById('tabBtnStudio').style.display = IS_ADMIN ? 'block' : 'none';
-    // У админа Жени в верхних вкладках: [Студия | Потеряшки | Выходные], а Лента доступна кнопкой внутри Студии
+    // Админ Женя (4560): [Студия | Задачи | Выходные] (без сумм)
+    // Руководитель Лида (2940): [Расписание | Выходные] (сразу календарь Лиды + переключатель всех мастеров, выплаты/авансы, без Задач)
+    // Мастера (7410 / 9630): [Расписание | Выходные]
+    document.getElementById('tabBtnStudio').style.display = isRemoteAdminOnly ? 'block' : 'none';
     document.getElementById('tabBtnSchedule').style.display = isRemoteAdminOnly ? 'none' : 'block';
-    document.getElementById('btnStudioToFeed').style.display = isRemoteAdminOnly ? 'inline-block' : 'none';
-    document.getElementById('tabBtnPoteryashki').style.display = IS_ADMIN ? 'block' : 'none';
+    document.getElementById('tabBtnPoteryashki').style.display = isRemoteAdminOnly ? 'block' : 'none';
+    document.getElementById('tabBtnAnalytics').style.display = IS_OWNER ? 'block' : 'none';
     document.getElementById('masterDaysOffBlock').style.display = IS_ADMIN ? 'none' : 'block';
     document.getElementById('adminDaysOffBlock').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('newBookContactWrap').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('newBookMasterWrap').style.display = IS_ADMIN ? 'block' : 'none';
     document.getElementById('btnInlineRouletteSettings').style.display = IS_OWNER ? 'inline-block' : 'none';
     document.getElementById('btnOpenNewBooking').style.display = IS_ADMIN ? 'flex' : 'none';
-    document.getElementById('btnTemplatesTop').style.display = IS_ADMIN ? 'inline-flex' : 'none';
+    document.getElementById('btnTemplatesTop').style.display = isRemoteAdminOnly ? 'inline-flex' : 'none';
     document.getElementById('payoutCardWrap').style.display = isRemoteAdminOnly ? 'none' : 'block';
+    document.getElementById('studioPayoutCardWrap').style.display = 'none';
     document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_OWNER && ROULETTE_ENABLED) ? 'inline-flex' : 'none';
-    if (!IS_ADMIN) {
+    if (!isRemoteAdminOnly) {
       updatePoteryashkiTabBadge(0);
     }
   }
@@ -3171,6 +3694,9 @@
     feedUnpaidAlerts = [];
     studioUnpaidAlerts = [];
     hideQuickMarkBar();
+    analyticsDataCache = null;
+    analyticsExpandedMonth = 0;
+    analyticsMasterScope = 'year';
     adminDaysOffCache = null;
     adminSelectedMasterIdx = -1;
     reminderShownOnce = false;
@@ -3219,7 +3745,12 @@
     document.getElementById('mainAppShell').style.display = 'block';
 
     drawWheel();
-    // Админ Женя (4560) сразу попадает на оперативный экран «Студия», Лида (8520) и мастера — на «Расписание»
+    studioMasterFilter = 'all';
+    studioPayoutExpanded = false;
+    document.querySelectorAll('#studioMasterFilterBar .studio-mf-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.master === 'all');
+    });
+    try { history.replaceState({ pwaRoot: true }, ''); } catch (e) {}
     if (IS_ADMIN && !IS_OWNER) {
       switchMainView('studio');
     } else {
@@ -3241,6 +3772,7 @@
     closeModal('editVisitModal');
     closeModal('templatesModal');
     closeModal('deleteReasonModal');
+    closeModal('advanceModal');
     hideQuickMarkBar();
     showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
   }
@@ -3281,6 +3813,8 @@
 
       bindHorizontalSwipe(document.getElementById('masterCalCard'), () => shiftMasterCal(1), () => shiftMasterCal(-1));
       bindHorizontalSwipe(document.getElementById('studioCalCard'), () => shiftStudioCalMonth(1), () => shiftStudioCalMonth(-1));
+
+      window.addEventListener('popstate', handleHardwareBackPress);
 
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
@@ -3590,6 +4124,9 @@
       if (IS_ADMIN) loadAdminDaysOffOverview(undefined, { silent: isSilent });
       else loadFeed(isSilent);
     }
+    else if (currentViewMode === 'analytics') {
+      loadOwnerAnalytics(true, isSilent);
+    }
   }
 
   function syncActiveViewAfterMutation() {
@@ -3612,11 +4149,13 @@
     const isDaysOff = (view === 'daysoff');
     const isPot = (view === 'poteryashki');
     const isSchedule = (view === 'schedule');
+    const isAnalytics = (view === 'analytics');
 
     document.getElementById('studioView').style.display = isStudio ? 'block' : 'none';
     document.getElementById('scheduleView').style.display = isSchedule ? 'block' : 'none';
     document.getElementById('daysOffView').style.display = isDaysOff ? 'block' : 'none';
     document.getElementById('poteryashkiView').style.display = isPot ? 'block' : 'none';
+    document.getElementById('analyticsView').style.display = isAnalytics ? 'block' : 'none';
 
     document.getElementById('togglePastBtn').style.display = (isSchedule && scheduleListMode === 'feed') ? 'inline-flex' : 'none';
     document.getElementById('btnAdminRouletteCfgTop').style.display = (IS_OWNER && ROULETTE_ENABLED && (isSchedule || isStudio)) ? 'inline-flex' : 'none';
@@ -3625,6 +4164,7 @@
     document.getElementById('tabBtnSchedule').classList.toggle('active', isSchedule);
     document.getElementById('tabBtnDaysOff').classList.toggle('active', isDaysOff);
     document.getElementById('tabBtnPoteryashki').classList.toggle('active', isPot);
+    document.getElementById('tabBtnAnalytics').classList.toggle('active', isAnalytics);
 
     updateSheetSelectVisibility();
     syncMasterHeaderDisplay();
@@ -3638,6 +4178,17 @@
     if (isPot) {
       if (tasksSubView === 'oldbase') loadOldBaseAdmin(false);
       else loadAdminTasksView(false);
+    }
+    if (isAnalytics) {
+      loadOwnerAnalytics(false, false);
+    }
+    const homeView = (IS_ADMIN && !IS_OWNER) ? 'studio' : 'schedule';
+    if (view !== homeView && currentPwaPin) {
+      try {
+        if (!history.state || history.state.pwaTab !== view) {
+          history.pushState({ pwaTab: view }, '');
+        }
+      } catch (e) {}
     }
   }
 
@@ -3700,7 +4251,7 @@
     if (!IS_ADMIN && daysOffCalData && daysOffCalData.needsDaysOffPrompt && !reminderShownOnce) {
       reminderShownOnce = true;
       document.getElementById('reminderModalTitle').textContent = 'Выходные на ' + daysOffCalData.nextMonth.label;
-      document.getElementById('daysOffReminderModal').classList.add('active');
+      openModalWithHistory('daysOffReminderModal');
     }
   }
 
@@ -4198,6 +4749,8 @@
     const postponedList = (data && data.postponed) ? data.postponed : [];
 
     const needWrite = activeList.filter(x => !x.isContacted);
+    const potPill = document.getElementById('potSecCountPill');
+    if (potPill) potPill.textContent = String(needWrite.length);
     const waitingReply = activeList.filter(x => x.isContacted);
     if (adminTasksCache) {
       const tmrUnc = (adminTasksCache.tomorrowVisits || []).filter(x => x.visitStatus !== 'confirmed').length;
@@ -4612,24 +5165,28 @@
     elPay2.classList.toggle('negative', !isCurrentMasterLida && st.pay16_end < 0);
     elPayT.classList.toggle('negative', !isCurrentMasterLida && st.payTotal < 0);
 
-    if (!isCurrentMasterLida && st.mk1_15 > 0) {
-      elSub1.textContent = 'МК ' + st.mk1_15.toLocaleString('ru-RU') + ' ₽';
-      elSub1.className = 'payout-sub mk-sub';
-      elSub1.style.display = 'block';
-    } else {
-      elSub1.style.display = 'none';
+    const btnAdvSched = document.getElementById('btnOpenScheduleAdvanceModal');
+    if (btnAdvSched) {
+      btnAdvSched.style.display = (IS_OWNER && !isCurrentMasterLida) ? 'inline-flex' : 'none';
     }
 
-    if (!isCurrentMasterLida && st.mk16_end > 0) {
-      elSub2.textContent = 'МК ' + st.mk16_end.toLocaleString('ru-RU') + ' ₽';
-      elSub2.className = 'payout-sub mk-sub';
-      elSub2.style.display = 'block';
-    } else {
-      elSub2.style.display = 'none';
-    }
+    const ded1 = [];
+    if (!isCurrentMasterLida && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
+    if (!isCurrentMasterLida && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
+    elSub1.style.display = ded1.length ? 'block' : 'none';
+    elSub1.className = 'payout-sub mk-sub';
+    elSub1.textContent = ded1.join(' · ');
 
-    const earnedAll = (typeof st.earnedTotal === 'number') ? st.earnedTotal : (st.payTotal + (st.mkTotal || 0));
-    if (!isCurrentMasterLida && st.mkTotal > 0) {
+    const ded2 = [];
+    if (!isCurrentMasterLida && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
+    if (!isCurrentMasterLida && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
+    elSub2.style.display = ded2.length ? 'block' : 'none';
+    elSub2.className = 'payout-sub mk-sub';
+    elSub2.textContent = ded2.join(' · ');
+
+    const earnedAll = (typeof st.earnedTotal === 'number') ? st.earnedTotal : (st.payTotal + (st.mkTotal || 0) + (st.advTotal || 0));
+    const hasMkOrAdv = !isCurrentMasterLida && ((st.mkTotal && st.mkTotal > 0) || (st.advTotal && st.advTotal > 0));
+    if (hasMkOrAdv) {
       elSubT.textContent = '40%: ' + earnedAll.toLocaleString('ru-RU') + ' ₽';
       elSubT.className = 'payout-sub';
       elSubT.style.display = 'block';
@@ -4638,15 +5195,40 @@
     }
 
     const mkNote = document.getElementById('payoutMkNote');
-    if (!isCurrentMasterLida && st.mkTotal && st.mkTotal > 0) {
+    if (hasMkOrAdv) {
       mkNote.style.display = 'block';
-      if (st.payTotal >= 0) {
-        mkNote.textContent = `Начислено 40%: ${earnedAll.toLocaleString('ru-RU')} ₽ · На карте (МК): ${st.mkTotal.toLocaleString('ru-RU')} ₽`;
-      } else {
-        mkNote.textContent = `Начислено 40%: ${earnedAll.toLocaleString('ru-RU')} ₽ · На карте (МК): ${st.mkTotal.toLocaleString('ru-RU')} ₽ · Перевести студии: ${Math.abs(st.payTotal).toLocaleString('ru-RU')} ₽`;
-      }
+      const noteBits = [`Начислено 40%: ${earnedAll.toLocaleString('ru-RU')} ₽`];
+      if (st.mkTotal > 0) noteBits.push(`МК: ${st.mkTotal.toLocaleString('ru-RU')} ₽`);
+      if (st.advTotal > 0) noteBits.push(`Авансы: ${st.advTotal.toLocaleString('ru-RU')} ₽`);
+      if (st.payTotal < 0) noteBits.push(`Перевести студии: ${Math.abs(st.payTotal).toLocaleString('ru-RU')} ₽`);
+      mkNote.textContent = noteBits.join(' · ');
     } else {
       mkNote.style.display = 'none';
+    }
+
+    const advBox = document.getElementById('masterAdvancesBox');
+    if (advBox) {
+      const advs = st.advancesList || [];
+      if (!isCurrentMasterLida && advs.length > 0) {
+        advBox.style.display = 'block';
+        advBox.innerHTML = `<div class="advances-hdr"><span>Выданные авансы (${st.advTotal.toLocaleString('ru-RU')} ₽)</span></div>`;
+        const curMasterLabel = (document.getElementById('sheetSelect').value || '').replace(/^\d+\s+/, '');
+        advs.forEach(a => {
+          const r = document.createElement('div');
+          r.className = 'adv-row-item';
+          r.innerHTML = `<span>${escapeHtmlText(a.dateShort)} · ${escapeHtmlText(a.comment || 'Аванс')}</span><div style="display:flex; align-items:center; gap:6px;"><b style="color:#ffd080;">−${a.amount.toLocaleString('ru-RU')} ₽</b>${IS_OWNER ? '<button type="button" class="adv-row-del" title="Удалить аванс">✕</button>' : ''}</div>`;
+          if (IS_OWNER) {
+            r.querySelector('.adv-row-del').onclick = (e) => {
+              e.stopPropagation();
+              deleteMasterAdvanceAction(a.id, `${curMasterLabel} (${a.amount.toLocaleString('ru-RU')} ₽ от ${a.dateShort})`);
+            };
+          }
+          advBox.appendChild(r);
+        });
+      } else {
+        advBox.style.display = 'none';
+        advBox.innerHTML = '';
+      }
     }
 
     // Обновляем свёрнутую строку «К выплате / Касса»
@@ -4662,7 +5244,12 @@
       sumMoEl.textContent = lbl ? ('· ' + lbl) : '';
     }
     if (sumMkEl) {
-      sumMkEl.style.display = (!isCurrentMasterLida && st.mkTotal > 0) ? 'inline-block' : 'none';
+      if (hasMkOrAdv) {
+        sumMkEl.textContent = st.advTotal > 0 ? (st.mkTotal > 0 ? 'МК + Аванс' : 'Аванс') : 'МК';
+        sumMkEl.style.display = 'inline-block';
+      } else {
+        sumMkEl.style.display = 'none';
+      }
     }
   }
 
@@ -5100,7 +5687,7 @@
     setBtnState(document.getElementById('btnSaveSum'), 'idle', 'Внести сумму');
     setBtnState(document.getElementById('btnRebook'), 'idle', 'Записать');
     setBtnState(document.getElementById('btnBookLater'), 'idle', 'Запишется позже');
-    document.getElementById('visitModal').classList.add('active');
+    openModalWithHistory('visitModal');
   }
 
   // Локально (мгновенно) добавляем новую запись в интерфейс и карту занятости, пока сервер сохраняет в фоне
@@ -5174,8 +5761,60 @@
     closeModal('visitModal');
   }
 
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('active');
+  function openModalWithHistory(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!el.classList.contains('active')) {
+      el.classList.add('active');
+      modalHistoryStack.push(id);
+      try { history.pushState({ pwaModal: id }, ''); } catch (e) {}
+    }
+  }
+
+  function closeModal(id, fromPopstate) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+    const idx = modalHistoryStack.lastIndexOf(id);
+    if (idx !== -1) {
+      modalHistoryStack.splice(idx, 1);
+      if (!fromPopstate) {
+        ignoringPopstateOnce = true;
+        try { history.back(); } catch (e) { ignoringPopstateOnce = false; }
+        setTimeout(() => { ignoringPopstateOnce = false; }, 120);
+      }
+    }
+  }
+
+  function handleHardwareBackPress() {
+    if (ignoringPopstateOnce) {
+      ignoringPopstateOnce = false;
+      return;
+    }
+    if (modalHistoryStack.length > 0) {
+      const topId = modalHistoryStack[modalHistoryStack.length - 1];
+      if (topId === 'visitModal') {
+        if (pendingPaymentActive && activeItem) {
+          const sn = activeItem.sheetName || document.getElementById('sheetSelect').value;
+          const rn = activeItem.rowNumber;
+          const prizeTitle = activeVisitWonPrize ? activeVisitWonPrize.title : '';
+          pendingPaymentActive = false;
+          enqueueBgSync(
+            (done, fail) => google.script.run.withSuccessHandler(done).withFailureHandler(fail).finalizeVisitWithoutRebook(sn, rn, prizeTitle),
+            () => syncActiveViewAfterMutation()
+          );
+        }
+        closeModal('visitModal', true);
+      } else {
+        closeModal(topId, true);
+      }
+      return;
+    }
+    // Если модалок нет, но пользователь на вкладке «Задачи» или «Выходные» — возвращаем на главный экран вместо выхода из приложения!
+    const homeView = (IS_ADMIN && !IS_OWNER) ? 'studio' : 'schedule';
+    if (currentViewMode !== homeView && currentPwaPin) {
+      switchMainView(homeView);
+      try { history.pushState({ pwaTab: homeView }, ''); } catch (e) {}
+    }
   }
 
   function saveSumOnceAction() {
@@ -5362,7 +6001,7 @@
     } else {
       warnEl.style.display = 'none';
     }
-    document.getElementById('deleteReasonModal').classList.add('active');
+    openModalWithHistory('deleteReasonModal');
   }
 
   function confirmDeleteWithReason(reasonCode) {
@@ -5493,7 +6132,7 @@
     syncServiceCodeChips('newBookComment');
     document.getElementById('clientAcDropdown').style.display = 'none';
     setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
-    document.getElementById('newBookingModal').classList.add('active');
+    openModalWithHistory('newBookingModal');
   }
 
   function openBookingFromPoteryashka(item) {
@@ -5514,7 +6153,7 @@
     syncServiceCodeChips('newBookComment');
     document.getElementById('clientAcDropdown').style.display = 'none';
     setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
-    document.getElementById('newBookingModal').classList.add('active');
+    openModalWithHistory('newBookingModal');
   }
 
   function submitNewBooking() {
@@ -5647,7 +6286,7 @@
     document.getElementById('cfgGeneralRuleInput').value = rouletteConfig.generalRule || '';
     renderRouletteSectorsEditor();
     setBtnState(document.getElementById('btnSaveRouletteCfg'), 'idle', 'Сохранить');
-    document.getElementById('rouletteSettingsModal').classList.add('active');
+    openModalWithHistory('rouletteSettingsModal');
   }
 
   function renderRouletteSectorsEditor() {
@@ -6766,7 +7405,13 @@
     }
     btnTmr.textContent = tmrTotal > 0 ? `Завтра (${tmrConf}/${tmrTotal})` : 'Завтра';
 
-    // Рендер календаря с 3 индикаторами (Лида / Вероника / Люда)
+    const visibleMasters = (studioMasterFilter === 'all')
+      ? masters
+      : masters.filter(m => m.name === studioMasterFilter);
+
+    renderStudioPayoutCard();
+
+    // Рендер календаря с индикаторами выбранных мастеров
     document.getElementById('studioCalTitle').textContent = `${MONTH_NAMES_NOM[studioCalMonth]} ${studioCalYear}`;
     const grid = document.getElementById('studioCalGrid');
     grid.innerHTML = '';
@@ -6781,7 +7426,7 @@
       const iso = `${mPrefix}-${String(d).padStart(2, '0')}`;
       const dayData = byDate[iso] || {};
       let offCount = 0;
-      const dotsHtml = masters.map(m => {
+      const dotsHtml = visibleMasters.map(m => {
         const mb = dayData[m.name];
         if (mb && mb.isDayOff) {
           offCount++;
@@ -6797,7 +7442,7 @@
       cell.className = 'studio-day-cell';
       if (iso === todayIso) cell.classList.add('is-today');
       if (iso === studioSelectedIso) cell.classList.add('active-date');
-      if (masters.length > 0 && offCount === masters.length) cell.classList.add('all-off');
+      if (visibleMasters.length > 0 && offCount === visibleMasters.length) cell.classList.add('all-off');
       cell.innerHTML = `<span>${d}</span><div class="studio-m-dots">${dotsHtml}</div>`;
       cell.onclick = () => selectStudioDate(iso);
       grid.appendChild(cell);
@@ -6825,7 +7470,7 @@
     const dayMap = byDate[studioSelectedIso] || {};
     const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
 
-    masters.forEach(m => {
+    visibleMasters.forEach(m => {
       const bucket = dayMap[m.name] || { isDayOff: false, items: [] };
       const items = bucket.items || [];
       const clientCount = items.filter(x => !x.isTraining).length;
@@ -6871,31 +7516,11 @@
           row.className = 'ios-slot-row' + (item.isTraining ? ' training-row' : '');
           row.onclick = () => openVisitModalForItem(item, studioSelectedIso);
 
-          const stBadgeHtml = !item.isTraining ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+          const isFutureDay = (studioSelectedIso > todayIso);
+          const showInlineConfirmBtns = !item.isTraining && (isFutureDay || (isRemoteAdminOnly && !item.sumLocked && studioSelectedIso === todayIso));
+          const stBadgeHtml = (!item.isTraining && !showInlineConfirmBtns) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
           const fifthTagHtml = (!item.isTraining && item.isFifthVisit && !item.sumLocked) ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
           const noShowTagHtml = (!item.isTraining && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
-          let rightHtml = '';
-          if (item.isTraining) {
-            rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
-          } else if (isRemoteAdminOnly) {
-            if (item.sumLocked) {
-              rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill paid">✓ Оплачено</span></div>`;
-            } else if (studioSelectedIso <= todayIso) {
-              rightHtml = `<div class="slot-right-col"><span class="pay-flag-pill unpaid">Нет оплаты</span></div>`;
-            } else {
-              rightHtml = `<div class="slot-right-col" style="color:var(--ios-dim); font-size:16px;">›</div>`;
-            }
-          } else {
-            rightHtml = `
-              <div class="slot-right-col">
-                ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
-                ${item.sumLocked
-                  ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
-                  : `<span class="sum-add-pill">+ Сумма</span>`
-                }
-              </div>
-            `;
-          }
 
           row.innerHTML = `
             <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
@@ -6903,8 +7528,50 @@
               <div class="slot-client-name">${escapeHtmlText(item.client)}${stBadgeHtml}${fifthTagHtml}${noShowTagHtml}</div>
               ${item.comment && !item.isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
             </div>
-            ${rightHtml}
           `;
+
+          const rightCol = document.createElement('div');
+          rightCol.className = 'slot-right-col';
+
+          if (item.isTraining) {
+            rightCol.innerHTML = '<span class="tr-mini-pill">ТР</span>';
+          } else if (showInlineConfirmBtns) {
+            const stWrap = document.createElement('div');
+            stWrap.className = 'slot-inline-status';
+            const bOk = document.createElement('button');
+            bOk.type = 'button';
+            bOk.className = 'slot-st-btn' + (item.visitStatus === 'confirmed' ? ' active-ok' : '');
+            bOk.textContent = '✓';
+            bOk.title = 'Подтвердила';
+            bOk.onclick = (e) => { e.stopPropagation(); toggleStudioRowStatusInline(item, 'confirmed'); };
+
+            const bWait = document.createElement('button');
+            bWait.type = 'button';
+            bWait.className = 'slot-st-btn' + (item.visitStatus === 'no_answer' ? ' active-wait' : '');
+            bWait.textContent = '⏳';
+            bWait.title = 'Не отвечает';
+            bWait.onclick = (e) => { e.stopPropagation(); toggleStudioRowStatusInline(item, 'no_answer'); };
+
+            stWrap.appendChild(bOk);
+            stWrap.appendChild(bWait);
+            rightCol.appendChild(stWrap);
+          } else if (isRemoteAdminOnly) {
+            if (item.sumLocked) {
+              rightCol.innerHTML = '<span class="pay-flag-pill paid">✓ Оплачено</span>';
+            } else {
+              rightCol.innerHTML = '<span class="pay-flag-pill unpaid">Нет оплаты</span>';
+            }
+          } else {
+            rightCol.innerHTML = `
+              ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+              ${item.sumLocked
+                ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
+                : `<span class="sum-add-pill">+ Сумма</span>`
+              }
+            `;
+          }
+
+          row.appendChild(rightCol);
           card.appendChild(row);
         });
       }
@@ -7065,7 +7732,7 @@
     syncServiceCodeChips('newBookComment');
     document.getElementById('clientAcDropdown').style.display = 'none';
     setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
-    document.getElementById('newBookingModal').classList.add('active');
+    openModalWithHistory('newBookingModal');
   }
 
   // --- ПЕРЕНОС ЗАПИСИ (RESCHEDULE) ---
@@ -7105,7 +7772,7 @@
     document.getElementById('rescheduleCommentInput').value = cleanComm;
     syncServiceCodeChips('rescheduleCommentInput');
     setBtnState(document.getElementById('btnConfirmReschedule'), 'idle', 'Перенести запись');
-    document.getElementById('rescheduleModal').classList.add('active');
+    openModalWithHistory('rescheduleModal');
   }
 
   function syncRescheduleMasterBusyMap(sheetName) {
@@ -7209,7 +7876,7 @@
     document.getElementById('editVisitCommentInput').value = activeItem.comment || '';
     syncServiceCodeChips('editVisitCommentInput');
     setBtnState(document.getElementById('btnSaveVisitEdit'), 'idle', 'Сохранить');
-    document.getElementById('editVisitModal').classList.add('active');
+    openModalWithHistory('editVisitModal');
     if (focusContact) {
       setTimeout(() => document.getElementById('editVisitContactInput').focus(), 80);
     }
@@ -7277,7 +7944,7 @@
     document.getElementById('tplOldOneTimeInput').value = t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
     setBtnState(document.getElementById('btnSaveTemplates'), 'idle', 'Сохранить шаблоны');
     updateTemplatePreviews();
-    document.getElementById('templatesModal').classList.add('active');
+    openModalWithHistory('templatesModal');
   }
 
   function insertTemplateTag(textareaId, tagText) {
@@ -7772,73 +8439,91 @@
       obSub.textContent = (data.oldBaseRemainingCount > 0) ? `(${data.oldBaseRemainingCount})` : '';
     }
 
-    // 1. КОНВЕЙЕР ПОДТВЕРЖДЕНИЙ НА ЗАВТРА
+    // 1. КАРТОЧКА: ПОДТВЕРДИТЬ ЗАВТРА (СИНИЙ АКЦЕНТ)
     const tmrSec = document.getElementById('tasksTomorrowSection');
     tmrSec.innerHTML = '';
     const allTmr = data.tomorrowVisits || [];
     const unconf = allTmr.filter(x => x.visitStatus !== 'confirmed');
     const conf = allTmr.filter(x => x.visitStatus === 'confirmed');
 
-    const hdr1 = document.createElement('div');
-    hdr1.className = 'task-sec-header';
-    hdr1.innerHTML = `<span class="task-sec-title">Подтвердить завтра · ${unconf.length}${allTmr.length > 0 ? (' из ' + allTmr.length) : ''}</span>`;
-    tmrSec.appendChild(hdr1);
+    const tmrCard = document.createElement('div');
+    tmrCard.className = 'task-block-card';
+    const tmrPillTxt = allTmr.length === 0 ? '0' : (unconf.length === 0 ? `✓ ${conf.length}/${allTmr.length}` : `${unconf.length} из ${allTmr.length}`);
+    tmrCard.innerHTML = `
+      <div class="task-block-hdr accent-blue">
+        <div class="task-block-title-wrap">
+          <span class="task-block-title">Подтвердить завтра</span>
+          <span class="task-block-pill">${escapeHtmlText(tmrPillTxt)}</span>
+        </div>
+      </div>
+    `;
+    const tmrBody = document.createElement('div');
+    tmrBody.className = 'task-block-body';
 
     if (allTmr.length === 0) {
       const emp = document.createElement('div');
       emp.className = 'task-sec-done';
       emp.textContent = 'На завтра записей пока нет';
-      tmrSec.appendChild(emp);
+      tmrBody.appendChild(emp);
     } else if (unconf.length === 0) {
       const done = document.createElement('div');
       done.className = 'task-sec-done';
       done.textContent = `✓ Все визиты на завтра подтверждены (${conf.length})`;
-      tmrSec.appendChild(done);
+      tmrBody.appendChild(done);
     } else {
       const grp = document.createElement('div');
       grp.className = 'ios-list-group';
       unconf.forEach(item => grp.appendChild(buildTomorrowPipelineRow(item)));
-      tmrSec.appendChild(grp);
+      tmrBody.appendChild(grp);
     }
 
     if (conf.length > 0 && unconf.length > 0) {
       const togBtn = document.createElement('button');
       togBtn.type = 'button';
       togBtn.className = 'pot-postponed-toggle';
-      togBtn.style.marginTop = '8px';
       togBtn.innerHTML = `<span>Подтвердили (${conf.length})</span><span>${tomorrowConfirmedExpanded ? '▴' : '▾'}</span>`;
       togBtn.onclick = () => {
         tomorrowConfirmedExpanded = !tomorrowConfirmedExpanded;
         renderAdminTasksView(adminTasksCache);
       };
-      tmrSec.appendChild(togBtn);
+      tmrBody.appendChild(togBtn);
 
       if (tomorrowConfirmedExpanded) {
         const grpConf = document.createElement('div');
         grpConf.className = 'ios-list-group';
-        grpConf.style.marginTop = '6px';
         conf.forEach(item => grpConf.appendChild(buildTomorrowPipelineRow(item)));
-        tmrSec.appendChild(grpConf);
+        tmrBody.appendChild(grpConf);
       }
     }
+    tmrCard.appendChild(tmrBody);
+    tmrSec.appendChild(tmrCard);
 
-    // 2. ПОПРОСИТЬ ОТЗЫВ (2-Й ВИЗИТ)
+    // 2. КАРТОЧКА: ПОПРОСИТЬ ОТЗЫВ · 2-Й ВИЗИТ (ФИОЛЕТОВЫЙ АКЦЕНТ)
     const revSec = document.getElementById('tasksReviewSection');
     revSec.innerHTML = '';
     const revs = data.reviewTasks || [];
     if (revs.length > 0) {
-      const hdr2 = document.createElement('div');
-      hdr2.className = 'task-sec-header';
-      hdr2.innerHTML = `<span class="task-sec-title">Попросить отзыв · 2-й визит · ${revs.length}</span>`;
-      revSec.appendChild(hdr2);
-
+      const revCard = document.createElement('div');
+      revCard.className = 'task-block-card';
+      revCard.innerHTML = `
+        <div class="task-block-hdr accent-purple">
+          <div class="task-block-title-wrap">
+            <span class="task-block-title">Попросить отзыв · 2-й визит</span>
+            <span class="task-block-pill">${revs.length}</span>
+          </div>
+        </div>
+      `;
+      const revBody = document.createElement('div');
+      revBody.className = 'task-block-body';
       const grpR = document.createElement('div');
       grpR.className = 'ios-list-group';
       revs.forEach(item => grpR.appendChild(buildReviewTaskRow(item)));
-      revSec.appendChild(grpR);
+      revBody.appendChild(grpR);
+      revCard.appendChild(revBody);
+      revSec.appendChild(revCard);
     }
 
-    // 3. ПОТЕРЯШКИ (40+ ДНЕЙ)
+    // 3. КАРТОЧКА: ПОТЕРЯШКИ · 40+ ДНЕЙ (ЯНТАРНЫЙ АКЦЕНТ)
     poteryashkiDataCache = data.poteryashki || { active: [], postponed: [] };
     renderPoteryashkiData(poteryashkiDataCache);
   }
@@ -8240,7 +8925,7 @@
     syncServiceCodeChips('newBookComment');
     document.getElementById('clientAcDropdown').style.display = 'none';
     setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
-    document.getElementById('newBookingModal').classList.add('active');
+    openModalWithHistory('newBookingModal');
   }
 
   function markOldBaseWrittenAction(item, btnEl) {
@@ -8269,6 +8954,577 @@
       },
       null
     );
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.3.1: ФИЛЬТР МАСТЕРОВ В СТУДИИ, ИНЛАЙН-СТАТУСЫ ✓/⏳ И АВАНСЫ
+  // =========================================================================
+
+  function setStudioMasterFilter(masterName) {
+    studioMasterFilter = masterName || 'all';
+    document.querySelectorAll('#studioMasterFilterBar .studio-mf-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.master === studioMasterFilter);
+    });
+    renderStudioView();
+  }
+
+  function toggleStudioPayoutCard() {
+    studioPayoutExpanded = !studioPayoutExpanded;
+    const card = document.getElementById('studioPayoutCardWrap');
+    if (card) card.classList.toggle('expanded', studioPayoutExpanded);
+  }
+
+  function renderStudioPayoutCard() {
+    const wrap = document.getElementById('studioPayoutCardWrap');
+    if (!wrap) return;
+    if (!IS_OWNER || !studioDataCache || studioMasterFilter === 'all') {
+      wrap.style.display = 'none';
+      return;
+    }
+
+    const masterName = studioMasterFilter;
+    const isLidaSel = (masterName.toLowerCase().indexOf('лид') === 0);
+    const monthsArr = (studioDataCache.salaryByMaster && studioDataCache.salaryByMaster[masterName]) ? studioDataCache.salaryByMaster[masterName] : [];
+    wrap.style.display = 'block';
+    wrap.classList.toggle('expanded', studioPayoutExpanded);
+
+    const sel = document.getElementById('studioSalaryMonthSelect');
+    const prevKey = sel.value || studioDataCache.currentMonthKey;
+    sel.innerHTML = '';
+    monthsArr.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m.monthKey;
+      opt.textContent = m.label;
+      if (m.monthKey === prevKey) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    if (!sel.value && monthsArr.length > 0) sel.value = monthsArr[monthsArr.length - 1].monthKey;
+
+    const selKey = sel.value;
+    const st = monthsArr.find(m => m.monthKey === selKey) || {
+      label: '', period1Label: '1–15', period2Label: '16–30',
+      earnedTotal: 0, mk1_15: 0, mk16_end: 0, mkTotal: 0,
+      adv1_15: 0, adv16_end: 0, advTotal: 0, advancesList: [],
+      pay1_15: 0, pay16_end: 0, payTotal: 0
+    };
+
+    document.getElementById('studioPayoutTitle').textContent = isLidaSel ? 'Касса · Лида' : ('К выплате · ' + masterName);
+    const lblMo = (st.label || '').split(' ')[0] || '';
+    document.getElementById('studioPayoutMonth').textContent = lblMo ? ('· ' + lblMo) : '';
+    const valEl = document.getElementById('studioPayoutVal');
+    valEl.textContent = formatSignedRub(st.payTotal);
+    valEl.classList.toggle('negative', !isLidaSel && st.payTotal < 0);
+
+    const mkPill = document.getElementById('studioPayoutMkPill');
+    if (!isLidaSel && (st.mkTotal > 0 || st.advTotal > 0)) {
+      mkPill.textContent = st.advTotal > 0 ? (st.mkTotal > 0 ? 'МК + Аванс' : 'Аванс') : 'МК';
+      mkPill.style.display = 'inline-block';
+    } else {
+      mkPill.style.display = 'none';
+    }
+
+    document.getElementById('btnOpenAdvanceModal').style.display = isLidaSel ? 'none' : 'inline-flex';
+    document.getElementById('stSalLabel1').textContent = st.period1Label;
+    document.getElementById('stSalLabel2').textContent = st.period2Label;
+
+    const p1 = document.getElementById('stSalPay1');
+    const p2 = document.getElementById('stSalPay2');
+    const pT = document.getElementById('stSalPayTotal');
+    p1.textContent = formatSignedRub(st.pay1_15);
+    p2.textContent = formatSignedRub(st.pay16_end);
+    pT.textContent = formatSignedRub(st.payTotal);
+    p1.classList.toggle('negative', !isLidaSel && st.pay1_15 < 0);
+    p2.classList.toggle('negative', !isLidaSel && st.pay16_end < 0);
+    pT.classList.toggle('negative', !isLidaSel && st.payTotal < 0);
+
+    const sub1 = document.getElementById('stSalSub1');
+    const sub2 = document.getElementById('stSalSub2');
+    const subT = document.getElementById('stSalSubTotal');
+
+    const ded1 = [];
+    if (!isLidaSel && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
+    if (!isLidaSel && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
+    sub1.style.display = ded1.length ? 'block' : 'none';
+    sub1.className = 'payout-sub mk-sub';
+    sub1.textContent = ded1.join(' · ');
+
+    const ded2 = [];
+    if (!isLidaSel && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
+    if (!isLidaSel && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
+    sub2.style.display = ded2.length ? 'block' : 'none';
+    sub2.className = 'payout-sub mk-sub';
+    sub2.textContent = ded2.join(' · ');
+
+    const earnedAll = (typeof st.earnedTotal === 'number') ? st.earnedTotal : (st.payTotal + (st.mkTotal || 0) + (st.advTotal || 0));
+    if (!isLidaSel && (st.mkTotal > 0 || st.advTotal > 0)) {
+      subT.style.display = 'block';
+      subT.className = 'payout-sub';
+      subT.textContent = '40%: ' + earnedAll.toLocaleString('ru-RU') + ' ₽';
+    } else {
+      subT.style.display = 'none';
+    }
+
+    const noteEl = document.getElementById('studioPayoutMkNote');
+    if (!isLidaSel && (st.mkTotal > 0 || st.advTotal > 0)) {
+      noteEl.style.display = 'block';
+      const parts = [`40%: ${earnedAll.toLocaleString('ru-RU')} ₽`];
+      if (st.mkTotal > 0) parts.push(`МК: ${st.mkTotal.toLocaleString('ru-RU')} ₽`);
+      if (st.advTotal > 0) parts.push(`Авансы: ${st.advTotal.toLocaleString('ru-RU')} ₽`);
+      if (st.payTotal < 0) parts.push(`Перевести студии: ${Math.abs(st.payTotal).toLocaleString('ru-RU')} ₽`);
+      noteEl.textContent = parts.join(' · ');
+    } else {
+      noteEl.style.display = 'none';
+    }
+
+    const advBox = document.getElementById('studioAdvancesBox');
+    const advs = st.advancesList || [];
+    if (!isLidaSel && advs.length > 0) {
+      advBox.style.display = 'block';
+      advBox.innerHTML = `<div class="advances-hdr"><span>Выданные авансы (${st.advTotal.toLocaleString('ru-RU')} ₽)</span></div>`;
+      advs.forEach(a => {
+        const r = document.createElement('div');
+        r.className = 'adv-row-item';
+        r.innerHTML = `<span>${escapeHtmlText(a.dateShort)} · ${escapeHtmlText(a.comment || 'Аванс')}</span><div style="display:flex; align-items:center; gap:6px;"><b style="color:#ffd080;">−${a.amount.toLocaleString('ru-RU')} ₽</b><button type="button" class="adv-row-del" title="Удалить аванс">✕</button></div>`;
+        r.querySelector('.adv-row-del').onclick = (e) => {
+          e.stopPropagation();
+          deleteMasterAdvanceAction(a.id, `${masterName} (${a.amount.toLocaleString('ru-RU')} ₽ от ${a.dateShort})`);
+        };
+        advBox.appendChild(r);
+      });
+    } else {
+      advBox.style.display = 'none';
+      advBox.innerHTML = '';
+    }
+  }
+
+  let activeAdvanceMasterTarget = '';
+
+  function openAdvanceModalForMaster(masterName) {
+    const cleanM = String(masterName || '').replace(/^\d+\s+/, '').trim();
+    if (!IS_OWNER || !cleanM || cleanM.toLowerCase().indexOf('лид') === 0) return;
+    activeAdvanceMasterTarget = cleanM;
+    document.getElementById('advanceModalTitle').textContent = 'Аванс · ' + cleanM;
+    document.getElementById('advanceDateInput').value = getTodayIsoMskLocal();
+    document.getElementById('advanceAmountInput').value = '';
+    document.getElementById('advanceCommentInput').value = 'Аванс';
+    setBtnState(document.getElementById('btnSaveAdvance'), 'idle', 'Сохранить аванс');
+    openModalWithHistory('advanceModal');
+    setTimeout(() => {
+      const inp = document.getElementById('advanceAmountInput');
+      if (inp) inp.focus();
+    }, 80);
+  }
+
+  function openAdvanceModal() {
+    if (studioMasterFilter && studioMasterFilter !== 'all') {
+      openAdvanceModalForMaster(studioMasterFilter);
+    }
+  }
+
+  function openAdvanceModalFromSchedule() {
+    const curSheet = document.getElementById('sheetSelect').value || '';
+    openAdvanceModalForMaster(curSheet);
+  }
+
+  function submitMasterAdvanceAction() {
+    if (!IS_OWNER || isSavingInProgress) return;
+    const master = activeAdvanceMasterTarget || (document.getElementById('sheetSelect').value || '').replace(/^\d+\s+/, '');
+    const isoDate = document.getElementById('advanceDateInput').value;
+    const amount = document.getElementById('advanceAmountInput').value.trim();
+    const comm = document.getElementById('advanceCommentInput').value.trim();
+    if (!master) {
+      alert('Не выбран мастер.');
+      return;
+    }
+    if (!amount || Number(amount) <= 0) {
+      alert('Введите сумму аванса.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSaveAdvance');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сохраняю...', 0, 'Сохранить аванс');
+
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Сохранено');
+        showToast(`✓ Аванс ${Number(amount).toLocaleString('ru-RU')} ₽ учтён`);
+        Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+        setTimeout(() => {
+          closeModal('advanceModal');
+          setBtnState(btn, 'idle', 'Сохранить аванс');
+          syncActiveViewAfterMutation();
+        }, 360);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Сохранить аванс');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .addMasterAdvance(master, isoDate, amount, comm);
+  }
+
+  function deleteMasterAdvanceAction(advId, label) {
+    if (!IS_OWNER || isSavingInProgress) return;
+    if (!confirm('Удалить аванс: ' + label + '?')) return;
+    isSavingInProgress = true;
+    google.script.run
+      .withSuccessHandler(() => {
+        isSavingInProgress = false;
+        showToast('✓ Аванс удалён');
+        Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+        syncActiveViewAfterMutation();
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        alert(e && e.message ? e.message : String(e));
+      })
+      .deleteMasterAdvance(advId);
+  }
+
+  function toggleStudioRowStatusInline(item, targetStatus) {
+    if (!IS_ADMIN || !item) return;
+    const newSt = (item.visitStatus === targetStatus) ? '' : targetStatus;
+    item.visitStatus = newSt;
+
+    if (adminTasksCache && adminTasksCache.tomorrowVisits) {
+      adminTasksCache.tomorrowVisits.forEach(x => {
+        if (x.rowNumber === item.rowNumber && x.client === item.client && x.isoDate === item.isoDate) {
+          x.visitStatus = newSt;
+        }
+      });
+    }
+
+    renderStudioView();
+    showToast(
+      newSt === 'confirmed' ? '✓ Подтвердила'
+      : (newSt === 'no_answer' ? '⏳ Не отвечает' : 'Статус сброшен')
+    );
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .setVisitConfirmationStatus(item.sheetName, item.isoDate, item.timeExact || item.time, item.client, newSt);
+      },
+      null
+    );
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.4: АНАЛИТИКА РУКОВОДИТЕЛЯ (ГОД К ГОДУ, ПО МЕСЯЦАМ, ПО МАСТЕРАМ, ВОЗВРАЩАЕМОСТЬ)
+  // =========================================================================
+
+  function loadOwnerAnalytics(forceRefresh, silent) {
+    if (!IS_OWNER) return;
+    const refreshBtn = document.getElementById('btnRefreshFeed');
+    const contentEl = document.getElementById('analyticsContent');
+    if (refreshBtn) refreshBtn.classList.add('is-spinning');
+
+    if (analyticsDataCache && !forceRefresh) {
+      renderOwnerAnalyticsView();
+    } else if (!silent && !analyticsDataCache) {
+      document.getElementById('analyticsYearBar').innerHTML = '';
+      contentEl.innerHTML = '<div style="text-align:center; padding:32px; color:var(--ios-muted); font-size:14px;">Считаем аналитику с 2023 года...</div>';
+    }
+
+    google.script.run
+      .withSuccessHandler(data => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        analyticsDataCache = data;
+        if (!analyticsSelectedYear || !data.years || !data.years[String(analyticsSelectedYear)]) {
+          analyticsSelectedYear = data.currentYear || (data.availableYears && data.availableYears[0]) || new Date().getFullYear();
+        }
+        renderOwnerAnalyticsView();
+      })
+      .withFailureHandler(err => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        if (!analyticsDataCache) {
+          contentEl.innerHTML = '<div style="color:var(--ios-red); padding:16px;">Ошибка: ' + escapeHtmlText(err && err.message ? err.message : String(err)) + '</div>';
+        }
+      })
+      .getOwnerAnalyticsOverview(!!forceRefresh);
+  }
+
+  function selectAnalyticsYear(yrNum) {
+    analyticsSelectedYear = Number(yrNum);
+    analyticsExpandedMonth = 0;
+    analyticsMasterScope = 'year';
+    renderOwnerAnalyticsView();
+  }
+
+  function setAnalyticsMasterScope(scope) {
+    analyticsMasterScope = (scope === 'currentMonth') ? 'currentMonth' : 'year';
+    renderOwnerAnalyticsView();
+  }
+
+  function formatDeltaBadgeHtml(pct, suffix) {
+    if (pct === null || pct === undefined || isNaN(pct)) return '';
+    const cls = pct > 0 ? 'up' : (pct < 0 ? 'down' : 'flat');
+    const sign = pct > 0 ? '+' : '';
+    const sfx = suffix ? (' ' + escapeHtmlText(suffix)) : '';
+    return `<span class="an-delta ${cls}">${sign}${pct}%${sfx}</span>`;
+  }
+
+  function retentionToneClass(pct) {
+    if (pct === null || pct === undefined) return '';
+    if (pct >= 65) return 'an-ret-good';
+    if (pct >= 45) return 'an-ret-mid';
+    return 'an-ret-low';
+  }
+
+  function formatCompactRub(n) {
+    const val = Math.round(Number(n) || 0);
+    return val.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function renderOwnerAnalyticsView() {
+    if (!analyticsDataCache) return;
+    const data = analyticsDataCache;
+    const years = data.availableYears || [];
+    const yrKey = String(analyticsSelectedYear);
+    const yrData = (data.years && data.years[yrKey]) ? data.years[yrKey] : null;
+
+    // 1. Полоса выбора года
+    const yrBar = document.getElementById('analyticsYearBar');
+    yrBar.innerHTML = '';
+    years.forEach(y => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'an-year-btn' + (Number(y) === Number(analyticsSelectedYear) ? ' active' : '');
+      btn.textContent = String(y);
+      btn.onclick = () => selectAnalyticsYear(y);
+      yrBar.appendChild(btn);
+    });
+
+    const content = document.getElementById('analyticsContent');
+    content.innerHTML = '';
+    if (!yrData) {
+      content.innerHTML = '<div style="text-align:center; padding:28px; color:var(--ios-muted);">Нет данных за выбранный год</div>';
+      return;
+    }
+
+    const s = yrData.summary || {};
+    const retValStr = (s.retentionPct !== null && s.retentionPct !== undefined)
+      ? (s.retentionPct + '%')
+      : (s.rebookPct !== null && s.rebookPct !== undefined ? (s.rebookPct + '%') : '—');
+    const newRetStr = (s.newRetentionPct !== null && s.newRetentionPct !== undefined)
+      ? `Новички → 2-й: ${s.newRetentionPct}%`
+      : `Клиентов: ${s.uniqueClients || 0}`;
+
+    // 2. Главные 4 KPI-карточки выбранного года
+    const kpiGrid = document.createElement('div');
+    kpiGrid.className = 'an-kpi-grid';
+    kpiGrid.innerHTML = `
+      <div class="an-kpi-card">
+        <div class="an-kpi-lbl">Выручка · ${yrData.year}</div>
+        <div class="an-kpi-val">${formatCompactRub(s.revenue)}</div>
+        <div class="an-kpi-sub">${yrData.yoyRevPct !== null ? formatDeltaBadgeHtml(yrData.yoyRevPct, yrData.yoyLabel) : ('Клиентов: ' + (s.uniqueClients || 0))}</div>
+      </div>
+      <div class="an-kpi-card">
+        <div class="an-kpi-lbl">В студию (чистая доля)</div>
+        <div class="an-kpi-val green">${formatCompactRub(s.studioNet)}</div>
+        <div class="an-kpi-sub">Лида 100% + 60% мастеров</div>
+      </div>
+      <div class="an-kpi-card">
+        <div class="an-kpi-lbl">Визиты и ср. чек</div>
+        <div class="an-kpi-val">${(s.visits || 0).toLocaleString('ru-RU')} виз.</div>
+        <div class="an-kpi-sub">Ср. чек: <b style="color:#fff;">${formatCompactRub(s.avgCheck)}</b> ${yrData.yoyVisitsPct !== null ? formatDeltaBadgeHtml(yrData.yoyVisitsPct) : ''}</div>
+      </div>
+      <div class="an-kpi-card">
+        <div class="an-kpi-lbl">Возвращаемость (60 дн.)</div>
+        <div class="an-kpi-val ${retentionToneClass(s.retentionPct)}">${retValStr}</div>
+        <div class="an-kpi-sub">${escapeHtmlText(newRetStr)}</div>
+      </div>
+    `;
+    content.appendChild(kpiGrid);
+
+    // 3. Блок «Год к году» (все годы с 2023)
+    const yoyList = data.yoyComparison || [];
+    if (yoyList.length > 0) {
+      const yoyCard = document.createElement('div');
+      yoyCard.className = 'an-section-card';
+      yoyCard.innerHTML = `
+        <div class="an-section-hdr">
+          <span class="an-section-title">Год к году</span>
+          <span class="an-section-sub">Нажмите год для детализации</span>
+        </div>
+        <div class="an-yoy-row hdr">
+          <span>Год</span>
+          <span>Выручка</span>
+          <span style="text-align:right;">Чек</span>
+          <span style="text-align:right;">Возвр.</span>
+        </div>
+      `;
+      yoyList.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'an-yoy-row' + (Number(item.year) === Number(analyticsSelectedYear) ? ' active-yr' : '');
+        row.onclick = () => selectAnalyticsYear(item.year);
+        const rTxt = (item.retentionPct !== null && item.retentionPct !== undefined) ? (item.retentionPct + '%') : '—';
+        row.innerHTML = `
+          <span style="font-weight:700; color:#fff;">${item.year}</span>
+          <div>
+            <div style="font-weight:700; color:#fff;">${formatCompactRub(item.revenue)} ${item.yoyRevPct !== null ? formatDeltaBadgeHtml(item.yoyRevPct) : ''}</div>
+            <div style="font-size:11px; color:var(--ios-muted);">${item.visits.toLocaleString('ru-RU')} виз. · студия ${formatCompactRub(item.studioNet)}</div>
+          </div>
+          <span style="text-align:right; color:#EBEBF0;">${(item.avgCheck || 0).toLocaleString('ru-RU')}</span>
+          <span style="text-align:right; font-weight:700;" class="${retentionToneClass(item.retentionPct)}">${rTxt}</span>
+        `;
+        yoyCard.appendChild(row);
+      });
+      content.appendChild(yoyCard);
+    }
+
+    // 4. Блок «По мастерам» (Весь год или Текущий месяц)
+    const canSwitchCurMonth = !!yrData.isCurrentYear;
+    const curMoObj = (yrData.months || []).find(m => m.month === data.currentMonth);
+    const activeMastersList = (canSwitchCurMonth && analyticsMasterScope === 'currentMonth' && curMoObj)
+      ? (curMoObj.masters || [])
+      : (yrData.masters || []);
+
+    const mCard = document.createElement('div');
+    mCard.className = 'an-section-card';
+    const mHdr = document.createElement('div');
+    mHdr.className = 'an-section-hdr';
+    mHdr.innerHTML = `<span class="an-section-title">Мастера · ${yrData.year}</span>`;
+    if (canSwitchCurMonth && curMoObj) {
+      const sw = document.createElement('div');
+      sw.style.cssText = 'display:flex; gap:4px;';
+      sw.innerHTML = `
+        <button type="button" class="mcal-mini-btn ${analyticsMasterScope === 'year' ? 'today-jump' : ''}" onclick="setAnalyticsMasterScope('year')">Год</button>
+        <button type="button" class="mcal-mini-btn ${analyticsMasterScope === 'currentMonth' ? 'today-jump' : ''}" onclick="setAnalyticsMasterScope('currentMonth')">${escapeHtmlText(curMoObj.shortName)}</button>
+      `;
+      mHdr.appendChild(sw);
+    }
+    mCard.appendChild(mHdr);
+
+    if (activeMastersList.length === 0) {
+      const emp = document.createElement('div');
+      emp.style.cssText = 'padding:14px; font-size:13px; color:var(--ios-muted); text-align:center;';
+      emp.textContent = 'Данных по мастерам за период пока нет';
+      mCard.appendChild(emp);
+    } else {
+      const maxMRev = Math.max(1, ...activeMastersList.map(x => x.revenue || 0));
+      activeMastersList.forEach(m => {
+        const barW = Math.max(4, Math.round(((m.revenue || 0) / maxMRev) * 100));
+        const retShown = (m.retentionPct !== null && m.retentionPct !== undefined)
+          ? `<b class="${retentionToneClass(m.retentionPct)}">${m.retentionPct}%</b>`
+          : (m.rebookPct !== null && m.rebookPct !== undefined ? `<b>${m.rebookPct}%</b> (перез.)` : '<b>—</b>');
+        const newRetHtml = (m.newRetentionPct !== null && m.newRetentionPct !== undefined)
+          ? `<span>Новые → 2-й: <b class="${retentionToneClass(m.newRetentionPct)}">${m.newRetentionPct}%</b></span>`
+          : '';
+        const row = document.createElement('div');
+        row.className = 'an-master-row';
+        row.innerHTML = `
+          <div class="an-master-top">
+            <span class="an-master-name">${escapeHtmlText(m.master)} <span style="font-size:12px; color:var(--ios-muted); font-weight:500;">(${m.sharePct}%)</span></span>
+            <span class="an-master-rev">${formatCompactRub(m.revenue)}</span>
+          </div>
+          <div class="an-bar-track"><div class="an-bar-fill green" style="width:${barW}%;"></div></div>
+          <div class="an-master-metrics">
+            <span>Визитов: <b>${m.visits}</b></span>
+            <span>Чек: <b>${formatCompactRub(m.avgCheck)}</b></span>
+            <span>Студии: <b>${formatCompactRub(m.studioNet)}</b></span>
+            <span>Возвр.: ${retShown}</span>
+            ${newRetHtml}
+          </div>
+        `;
+        mCard.appendChild(row);
+      });
+    }
+    content.appendChild(mCard);
+
+    // 5. Блок «Целый год по месяцам» (раскрытие по тапу -> разбивка месяца по мастерам)
+    const monthsWithData = (yrData.months || []).filter(m => m.visits > 0 || m.revenue > 0);
+    const moCard = document.createElement('div');
+    moCard.className = 'an-section-card';
+    moCard.innerHTML = `
+      <div class="an-section-hdr">
+        <span class="an-section-title">По месяцам · ${yrData.year}</span>
+        <span class="an-section-sub">Нажмите месяц → мастера</span>
+      </div>
+    `;
+
+    if (monthsWithData.length === 0) {
+      const empM = document.createElement('div');
+      empM.style.cssText = 'padding:14px; font-size:13px; color:var(--ios-muted); text-align:center;';
+      empM.textContent = 'Нет записей за этот год';
+      moCard.appendChild(empM);
+    } else {
+      const maxMoRev = Math.max(1, ...monthsWithData.map(x => x.revenue || 0));
+      monthsWithData.forEach(mo => {
+        const isExp = (analyticsExpandedMonth === mo.month);
+        const item = document.createElement('div');
+        item.className = 'an-month-item' + (isExp ? ' expanded' : '');
+
+        const barW = Math.max(4, Math.round(((mo.revenue || 0) / maxMoRev) * 100));
+        const curBadge = mo.isCurrentMonth ? `<span style="font-size:10.5px; color:var(--ios-blue); font-weight:600;">идёт (${data.currentDay} дн.)</span>` : '';
+        const retChip = (mo.retentionPct !== null && mo.retentionPct !== undefined)
+          ? `Возвр. <b class="${retentionToneClass(mo.retentionPct)}">${mo.retentionPct}%</b>`
+          : (mo.rebookPct !== null && mo.rebookPct !== undefined ? `Перез. <b style="color:#EBEBF0;">${mo.rebookPct}%</b>` : 'Возвр. —');
+
+        const row = document.createElement('div');
+        row.className = 'an-month-row';
+        row.onclick = () => {
+          analyticsExpandedMonth = (analyticsExpandedMonth === mo.month) ? 0 : mo.month;
+          renderOwnerAnalyticsView();
+        };
+        row.innerHTML = `
+          <div class="an-month-top">
+            <span class="an-month-name">${escapeHtmlText(mo.name)} ${curBadge}</span>
+            <div class="an-month-rev-wrap">
+              ${mo.yoyRevPct !== null ? formatDeltaBadgeHtml(mo.yoyRevPct) : ''}
+              <span class="an-month-rev">${formatCompactRub(mo.revenue)}</span>
+              <span style="font-size:11px; color:var(--ios-dim);">${isExp ? '▴' : '▾'}</span>
+            </div>
+          </div>
+          <div class="an-bar-track"><div class="an-bar-fill" style="width:${barW}%;"></div></div>
+          <div class="an-month-sub">
+            <span>${mo.visits} виз. · чек ${formatCompactRub(mo.avgCheck)} · студия ${formatCompactRub(mo.studioNet)}</span>
+            <span>${retChip}</span>
+          </div>
+        `;
+        item.appendChild(row);
+
+        const drawer = document.createElement('div');
+        drawer.className = 'an-month-drawer';
+        if (isExp) {
+          if (mo.prevRevenue > 0) {
+            const cmp = document.createElement('div');
+            cmp.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:6px;';
+            cmp.textContent = mo.isCurrentMonth
+              ? `За первые ${data.currentDay} дн. ${mo.shortName} ${yrData.year - 1}: ${formatCompactRub(mo.prevRevenue)}`
+              : `${mo.name} ${yrData.year - 1}: ${formatCompactRub(mo.prevRevenue)}`;
+            drawer.appendChild(cmp);
+          }
+          (mo.masters || []).forEach(mm => {
+            const mrTxt = (mm.retentionPct !== null && mm.retentionPct !== undefined)
+              ? `<span class="${retentionToneClass(mm.retentionPct)}">${mm.retentionPct}%</span>`
+              : (mm.rebookPct !== null && mm.rebookPct !== undefined ? `${mm.rebookPct}% перез.` : '—');
+            const mLine = document.createElement('div');
+            mLine.className = 'an-month-m-line';
+            mLine.innerHTML = `
+              <span style="color:#fff; font-weight:600;">${escapeHtmlText(mm.master)}</span>
+              <span style="color:var(--ios-muted);">${mm.visits} виз. · возвр. ${mrTxt}</span>
+              <span style="color:#fff; font-weight:700;">${formatCompactRub(mm.revenue)}</span>
+            `;
+            drawer.appendChild(mLine);
+          });
+        }
+        item.appendChild(drawer);
+        moCard.appendChild(item);
+      });
+    }
+    content.appendChild(moCard);
+
+    const note = document.createElement('div');
+    note.className = 'an-footnote';
+    note.textContent = 'Возвращаемость — доля визитов (старше 45 дн.), после которых клиентка вернулась в течение 60 дней. Сравнение текущего года и месяца с прошлым — за ровно такой же прошедший период.';
+    content.appendChild(note);
   }
 
   window.addEventListener('DOMContentLoaded', initApp);
