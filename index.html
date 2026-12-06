@@ -1800,6 +1800,285 @@
     color: #ff8e88;
   }
 
+
+  /* === ВЕРСИЯ 8.3: ЗАДАЧИ, 5-Й ВИЗИТ, НЕЯВКИ, ЗАБЫТЫЕ ОПЛАТЫ, СТАРАЯ БАЗА, БЫСТРАЯ ОТМЕТКА === */
+  .fifth-visit-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(212, 175, 55, 0.22);
+    border: 1px solid rgba(251, 230, 155, 0.48);
+    color: var(--gold-light);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .noshow-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 69, 58, 0.16);
+    border: 1px solid rgba(255, 69, 58, 0.34);
+    color: #ff8e88;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .unpaid-alert-box {
+    display: none;
+    background: var(--ios-card);
+    border: 1px solid rgba(255, 159, 10, 0.36);
+    border-radius: 13px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .unpaid-alert-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .unpaid-alert-bar:active { background: var(--ios-elevated); }
+  .unpaid-alert-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .unpaid-alert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ios-orange);
+    flex-shrink: 0;
+  }
+  .unpaid-alert-list {
+    display: none;
+    border-top: 1px solid var(--ios-separator);
+  }
+  .unpaid-alert-box.expanded .unpaid-alert-list { display: block; }
+  .unpaid-alert-box.expanded .unpaid-chev { transform: rotate(180deg); }
+  .unpaid-chev { font-size: 11px; color: var(--ios-muted); transition: transform 0.18s ease; }
+  .unpaid-alert-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--ios-separator);
+    cursor: pointer;
+  }
+  .unpaid-alert-row:last-child { border-bottom: none; }
+  .unpaid-alert-row:active { background: var(--ios-elevated); }
+
+  /* Вкладка «Задачи»: переключатель Сегодня | Старая база и конвейер подтверждений */
+  .tasks-sub-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+  .tasks-sub-btn {
+    border: none;
+    background: transparent;
+    color: var(--ios-muted);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tasks-sub-btn.active {
+    background: #3A3A3C;
+    color: #FFFFFF;
+  }
+
+  .task-sec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 14px 4px 7px;
+  }
+  .task-sec-header:first-child { margin-top: 2px; }
+  .task-sec-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ios-muted);
+  }
+  .task-sec-done {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--ios-muted);
+    margin-bottom: 6px;
+  }
+
+  .pipeline-row {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .pipeline-row:last-child { border-bottom: none; }
+  .pipeline-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pipeline-info {
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+  }
+  .pipeline-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pipeline-sub {
+    font-size: 12px;
+    color: var(--ios-muted);
+    margin-top: 2px;
+  }
+  .pipeline-status-btns {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .pipe-st-btn {
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pipe-st-btn:active { transform: scale(0.95); opacity: 0.8; }
+  .pipe-st-btn.active-ok { border-color: var(--ios-green); background: #323236; }
+  .pipe-st-btn.active-wait { border-color: var(--ios-orange); background: #323236; }
+
+  .oldbase-filter-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .oldbase-filter-pill {
+    background: var(--ios-card);
+    border: 1px solid var(--ios-separator);
+    color: var(--ios-muted);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .oldbase-filter-pill.active {
+    background: #3A3A3C;
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+
+  .client-stats-line {
+    font-size: 12.5px;
+    color: var(--ios-muted);
+    margin-top: -6px;
+    margin-bottom: 11px;
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Интерактивная плашка «Отметить: Написала» после возврата из мессенджера */
+  .quick-mark-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(24px);
+    width: calc(100% - 28px);
+    max-width: 480px;
+    background: #242426;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 950;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75);
+  }
+  .quick-mark-bar.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .quick-mark-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .quick-mark-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .quick-mark-btn {
+    background: #3A3A3C;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .quick-mark-btn.close {
+    background: #1C1C1E;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--ios-muted);
+    padding: 7px 9px;
+  }
+
 </style>
 </head>
 <body>
@@ -1856,7 +2135,7 @@
     <div class="segmented-control">
       <button class="seg-btn" id="tabBtnStudio" style="display:none;" onclick="switchMainView('studio')">Студия</button>
       <button class="seg-btn active" id="tabBtnSchedule" onclick="switchMainView('schedule')">Расписание</button>
-      <button class="seg-btn" id="tabBtnPoteryashki" style="display:none;" onclick="switchMainView('poteryashki')">Потеряшки<span id="potTabBadge" class="tab-badge" style="display:none;"></span></button>
+      <button class="seg-btn" id="tabBtnPoteryashki" style="display:none;" onclick="switchMainView('poteryashki')">Задачи<span id="potTabBadge" class="tab-badge" style="display:none;"></span></button>
       <button class="seg-btn" id="tabBtnDaysOff" onclick="switchMainView('daysoff')">Выходные</button>
     </div>
   </div>
@@ -1875,6 +2154,7 @@
       <button type="button" class="studio-search-clear" id="studioSearchClearBtn" onclick="clearStudioSearch()">✕</button>
     </div>
     <div id="studioSearchResults" class="studio-search-results"></div>
+    <div id="studioUnpaidBanner" class="unpaid-alert-box"></div>
 
     <div class="studio-quick-bar">
       <button type="button" class="studio-quick-pill" id="btnStudioToday" onclick="jumpStudioToToday()">Сегодня</button>
@@ -1944,6 +2224,7 @@
       </div>
     </div>
 
+    <div id="scheduleUnpaidBanner" class="unpaid-alert-box"></div>
     <!-- Свайпаемый интерактивный календарь мастера (Месяц / Неделя) -->
     <div class="mcal-card" id="masterCalCard">
       <div class="mcal-top">
@@ -2073,13 +2354,36 @@
     </div>
   </div>
 
-  <!-- ЭКРАН 3: ПОТЕРЯШКИ (ТОЛЬКО АДМИН / ЛИДА) -->
+  <!-- ЭКРАН 3: ЗАДАЧИ АДМИНА (СЕГОДНЯ | СТАРАЯ БАЗА) -->
   <div id="poteryashkiView" class="poteryashki-view">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <div style="font-size:13px; color:var(--ios-muted);">Клиенты без визита 40+ дней</div>
-      <button class="ios-btn-small" id="btnScanPot" onclick="triggerManualRetentionScan()">Обновить</button>
+    <div class="tasks-sub-switch">
+      <button type="button" class="tasks-sub-btn active" id="tasksSubBtnToday" onclick="switchTasksSubView('today')">Сегодня</button>
+      <button type="button" class="tasks-sub-btn" id="tasksSubBtnOldBase" onclick="switchTasksSubView('oldbase')">Старая база<span id="oldBaseSubCount" style="color:var(--ios-muted); margin-left:4px; font-weight:500;"></span></button>
     </div>
-    <div id="poteryashkiContainer"></div>
+
+    <div id="tasksTodayWrap">
+      <div id="tasksTomorrowSection"></div>
+      <div id="tasksReviewSection"></div>
+      <div class="task-sec-header">
+        <span class="task-sec-title" id="potSecTitle">Потеряшки · 40+ дней</span>
+        <button type="button" class="ios-btn-small" id="btnScanPot" style="padding:4px 9px; font-size:12px;" onclick="triggerManualRetentionScan()">Обновить</button>
+      </div>
+      <div id="poteryashkiContainer"></div>
+    </div>
+
+    <div id="tasksOldBaseWrap" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+        <div style="font-size:12.5px; color:var(--ios-muted);" id="oldBaseSubtitle">Ушедшие клиенты с 2023 года</div>
+        <button type="button" class="ios-btn-small" id="btnRebuildOldBase" style="padding:5px 10px; font-size:12px;" onclick="triggerRebuildClientDbAction()">Обновить базу</button>
+      </div>
+      <div class="oldbase-filter-row" id="oldBaseFilterRow">
+        <button type="button" class="oldbase-filter-pill active" data-seg="all" onclick="setOldBaseSegmentFilter('all')">Все</button>
+        <button type="button" class="oldbase-filter-pill" data-seg="warm" onclick="setOldBaseSegmentFilter('warm')">Постоянные 2–12м</button>
+        <button type="button" class="oldbase-filter-pill" data-seg="long" onclick="setOldBaseSegmentFilter('long')">Давние 1+г</button>
+        <button type="button" class="oldbase-filter-pill" data-seg="onetime" onclick="setOldBaseSegmentFilter('onetime')">Разовые</button>
+      </div>
+      <div id="oldBaseContainer"></div>
+    </div>
   </div>
 </div>
 
@@ -2087,7 +2391,8 @@
 <div class="backdrop" id="visitModal">
   <div class="ios-modal">
     <h3 id="modalClientTitle" style="margin-bottom:4px;">Клиент</h3>
-    <div id="modalMasterSub" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:12px;"></div>
+    <div id="modalMasterSub" style="font-size:12.5px; color:var(--ios-muted); margin-bottom:10px;"></div>
+    <div id="modalClientStatsLine" class="client-stats-line"></div>
 
     <!-- ДЛЯ АДМИНА ЖЕНИ (БЕЗ СУММ): ТОЛЬКО ФАКТ ВНЕСЕНИЯ ОПЛАТЫ МАСТЕРОМ -->
     <div id="adminPayStatusBar" class="admin-pay-status-bar"></div>
@@ -2364,7 +2669,19 @@
     </div>
 
     <div class="field">
-      <label>Сообщение потеряшке</label>
+      <label>Запрос отзыва (2-й визит)</label>
+      <textarea class="tpl-textarea" id="tplReviewInput" oninput="updateTemplatePreviews()"></textarea>
+      <div class="tpl-tags-row">
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReviewInput', '{имя}')">{имя}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReviewInput', '{мастер}')">{мастер}</span>
+        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReviewInput', '{ссылка}')">{ссылка}</span>
+      </div>
+      <input type="text" class="ios-input" id="tplReviewLinkInput" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;" placeholder="Ссылка на отзывы Яндекс Карт" oninput="updateTemplatePreviews()">
+      <div class="tpl-preview-box" id="tplReviewPreview"></div>
+    </div>
+
+    <div class="field">
+      <label>Сообщение потеряшке (40+ дней)</label>
       <textarea class="tpl-textarea" id="tplPoteryashkaInput" oninput="updateTemplatePreviews()"></textarea>
       <div class="tpl-tags-row">
         <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{имя}')">{имя}</span>
@@ -2374,18 +2691,47 @@
       <div class="tpl-preview-box" id="tplPoteryashkaPreview"></div>
     </div>
 
+    <div class="field">
+      <label>Старая база · Постоянные (2–12 мес.)</label>
+      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldWarmInput"></textarea>
+    </div>
+    <div class="field">
+      <label>Старая база · Давние (1+ год)</label>
+      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldLongInput"></textarea>
+    </div>
+    <div class="field">
+      <label>Старая база · Разовые (1–2 визита)</label>
+      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldOneTimeInput"></textarea>
+    </div>
+
     <div class="tpl-preview-box" style="margin-bottom:10px; font-size:11.5px; line-height:1.45;">
-      <b>Подсказка по тегам:</b><br>
-      <b>{имя}</b> — официальное имя (Ирка → Ирина, Юлька / Julia → Юлия; если ник непонятный — убирает обращение)<br>
-      <b>{дата}</b> — дата записи («завтра, 15 декабря»)<br>
-      <b>{время}</b> — время визита («14:00»)<br>
-      <b>{мастер}</b> — имя мастера в дательном падеже («к мастеру Веронике»)<br>
-      <b>{услуга}</b> — комментарий из таблицы (если там коды вроде «Мип», лучше не вставлять)<br>
-      <b>{подарок}</b> — подарок из новогодней рулетки (если подарка нет — тег просто исчезает)
+      <b>Теги:</b> <b>{имя}</b> (официальное имя), <b>{дата}</b>, <b>{время}</b>, <b>{мастер}</b> (в дат. падеже), <b>{ссылка}</b> (Яндекс Карты), <b>{подарок}</b>.
     </div>
 
     <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:#FFFFFF;" onclick="resetDefaultTemplatesInModal()">Сбросить на стандартные</button>
     <button type="button" class="ios-btn ios-btn-green" id="btnSaveTemplates" onclick="saveMessageTemplatesAction()">Сохранить шаблоны</button>
+  </div>
+</div>
+
+<!-- ОКНО 8: ПРИЧИНА УДАЛЕНИЯ ЗАПИСИ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="deleteReasonModal">
+  <div class="ios-modal" style="max-width:360px;">
+    <h3 style="margin-bottom:6px;">Причина удаления</h3>
+    <div id="deleteReasonSub" style="font-size:13px; color:var(--ios-muted); margin-bottom:12px; line-height:1.35;"></div>
+    <div id="deleteReasonSumWarn" class="other-master-warn" style="display:none; margin-bottom:10px;"></div>
+    <button type="button" class="ios-btn ios-btn-blue" onclick="confirmDeleteWithReason('early_cancel')">Отменила заранее</button>
+    <button type="button" class="ios-btn ios-btn-danger-soft" onclick="confirmDeleteWithReason('no_show')">Поздняя отмена / Не пришла</button>
+    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:#FFFFFF;" onclick="confirmDeleteWithReason('input_error')">Ошибка ввода</button>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('deleteReasonModal')">Отмена</button>
+  </div>
+</div>
+
+<!-- ИНТЕРАКТИВНАЯ ПЛАШКА БЫСТРОЙ ОТМЕТКИ ПОСЛЕ МЕССЕНДЖЕРА -->
+<div id="quickMarkBar" class="quick-mark-bar">
+  <span id="quickMarkText" class="quick-mark-text">Отметить, что написала?</span>
+  <div class="quick-mark-actions">
+    <button type="button" class="quick-mark-btn" id="quickMarkConfirmBtn" onclick="executeQuickMarkAction()">✓ Написала</button>
+    <button type="button" class="quick-mark-btn close" onclick="hideQuickMarkBar()">✕</button>
   </div>
 </div>
 
@@ -2402,10 +2748,30 @@
   let USER_ROLE = "";
   let ROULETTE_ENABLED = false;
 
+  const YANDEX_REVIEWS_DEFAULT_URL = "https://yandex.ru/maps/org/lakomorye/129964781166/reviews/";
   const DEFAULT_MSG_TEMPLATES = {
     reminder: "{имя}, здравствуйте! Напоминаем о записи {дата} в {время} к мастеру {мастер} в студию «Лакоморье». Подтвердите, пожалуйста, визит 🤍",
-    poteryashka: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Подсказать ближайшие свободные даты к мастеру {мастер}?"
+    poteryashka: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Подсказать ближайшие свободные даты к мастеру {мастер}?",
+    review: "{имя}, здравствуйте! Спасибо, что выбрали студию «Лакоморье» 🤍 Если вам понравился маникюр у мастера {мастер}, будем очень благодарны за пару слов на Яндекс Картах: {ссылка}",
+    reviewLink: YANDEX_REVIEWS_DEFAULT_URL,
+    oldBaseWarm: "{имя}, здравствуйте! Давно вас не видели в студии «Лакоморье» 🤍 Будем рады снова вас принять — подсказать удобные окошки к мастеру {мастер}?",
+    oldBaseLong: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Мы обновили палитру и расширили студию — будем рады снова видеть вас! Подсказать свободные даты?",
+    oldBaseOneTime: "{имя}, здравствуйте! Вы как-то были у нас в студии «Лакоморье» 🤍 Будем рады видеть вас снова — подсказать ближайшие свободные окошки?"
   };
+
+  let tasksSubView = 'today'; // 'today' | 'oldbase'
+  let adminTasksCache = null;
+  let oldBaseDataCache = null;
+  let oldBaseSegmentFilter = 'all';
+  let oldBaseContactedExpanded = false;
+  let expandedOldBaseRowNumber = null;
+  let tomorrowConfirmedExpanded = false;
+  let newBookingFromOldBase = null;
+  let feedUnpaidAlerts = [];
+  let studioUnpaidAlerts = [];
+  let lastAutoRefreshTs = 0;
+  let pendingQuickMarkFn = null;
+  let quickMarkHideTimer = null;
   let messageTemplates = { ...DEFAULT_MSG_TEMPLATES };
 
   // Состояние оперативного экрана «Студия»
@@ -2795,6 +3161,16 @@
     clientDirectory = [];
     poteryashkiDataCache = null;
     expandedPotRowNumber = null;
+    adminTasksCache = null;
+    oldBaseDataCache = null;
+    expandedOldBaseRowNumber = null;
+    tasksSubView = 'today';
+    oldBaseSegmentFilter = 'all';
+    oldBaseContactedExpanded = false;
+    tomorrowConfirmedExpanded = false;
+    feedUnpaidAlerts = [];
+    studioUnpaidAlerts = [];
+    hideQuickMarkBar();
     adminDaysOffCache = null;
     adminSelectedMasterIdx = -1;
     reminderShownOnce = false;
@@ -2864,6 +3240,8 @@
     closeModal('rescheduleModal');
     closeModal('editVisitModal');
     closeModal('templatesModal');
+    closeModal('deleteReasonModal');
+    hideQuickMarkBar();
     showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
   }
 
@@ -2903,6 +3281,16 @@
 
       bindHorizontalSwipe(document.getElementById('masterCalCard'), () => shiftMasterCal(1), () => shiftMasterCal(-1));
       bindHorizontalSwipe(document.getElementById('studioCalCard'), () => shiftStudioCalMonth(1), () => shiftStudioCalMonth(-1));
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (!currentPwaPin || isSavingInProgress || pendingBgTasksCount > 0) return;
+        if (document.querySelector('.backdrop.active')) return;
+        const now = Date.now();
+        if (now - lastAutoRefreshTs < 12000) return;
+        lastAutoRefreshTs = now;
+        refreshActiveView(true);
+      });
     }
 
     let savedPin = '';
@@ -3189,19 +3577,28 @@
     loadFeed();
   }
 
-  function refreshActiveView() {
-    if (currentViewMode === 'studio') loadStudioOverview(false);
-    else if (currentViewMode === 'schedule') loadFeed(false);
-    else if (currentViewMode === 'poteryashki') loadPoteryashkiAdmin(false);
+  function refreshActiveView(silentMode) {
+    const isSilent = (silentMode === true);
+    lastAutoRefreshTs = Date.now();
+    if (currentViewMode === 'studio') loadStudioOverview(isSilent);
+    else if (currentViewMode === 'schedule') loadFeed(isSilent);
+    else if (currentViewMode === 'poteryashki') {
+      if (tasksSubView === 'oldbase') loadOldBaseAdmin(isSilent);
+      else loadAdminTasksView(isSilent);
+    }
     else if (currentViewMode === 'daysoff') {
-      if (IS_ADMIN) loadAdminDaysOffOverview();
-      else loadFeed(false);
+      if (IS_ADMIN) loadAdminDaysOffOverview(undefined, { silent: isSilent });
+      else loadFeed(isSilent);
     }
   }
 
   function syncActiveViewAfterMutation() {
     if (currentViewMode === 'studio') {
       loadStudioOverview(true);
+    } else if (currentViewMode === 'poteryashki') {
+      if (tasksSubView === 'oldbase') loadOldBaseAdmin(true);
+      else loadAdminTasksView(true);
+      if (IS_ADMIN && studioDataCache) loadStudioOverview(true);
     } else {
       loadFeed(true);
       if (IS_ADMIN && studioDataCache) loadStudioOverview(true);
@@ -3238,7 +3635,10 @@
       if (IS_ADMIN) loadAdminDaysOffOverview();
       else renderDaysOffCalendar();
     }
-    if (isPot) loadPoteryashkiAdmin();
+    if (isPot) {
+      if (tasksSubView === 'oldbase') loadOldBaseAdmin(false);
+      else loadAdminTasksView(false);
+    }
   }
 
   function togglePastDays() {
@@ -3264,9 +3664,12 @@
     ROULETTE_ENABLED = !!data.rouletteEnabled;
     if (data.nextMonthDefault) nextMonthDefaultObj = data.nextMonthDefault;
 
-    if (IS_ADMIN && typeof data.poteryashkiNeedCount === 'number') {
-      updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
+    if (IS_ADMIN) {
+      if (typeof data.tasksNeedCount === 'number') updatePoteryashkiTabBadge(data.tasksNeedCount);
+      else if (typeof data.poteryashkiNeedCount === 'number' && !adminTasksCache && !studioDataCache) updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
     }
+    feedUnpaidAlerts = data.unpaidAlerts || [];
+    renderUnpaidAlertsBanner('scheduleUnpaidBanner', feedUnpaidAlerts, false);
 
     if (data.messageTemplates) {
       messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...data.messageTemplates };
@@ -3796,7 +4199,13 @@
 
     const needWrite = activeList.filter(x => !x.isContacted);
     const waitingReply = activeList.filter(x => x.isContacted);
-    updatePoteryashkiTabBadge(needWrite.length);
+    if (adminTasksCache) {
+      const tmrUnc = (adminTasksCache.tomorrowVisits || []).filter(x => x.visitStatus !== 'confirmed').length;
+      const revCnt = (adminTasksCache.reviewTasks || []).length;
+      updatePoteryashkiTabBadge(tmrUnc + revCnt + needWrite.length);
+    } else {
+      updatePoteryashkiTabBadge(needWrite.length);
+    }
 
     if (activeList.length === 0 && postponedList.length === 0) {
       box.innerHTML = '<div style="text-align:center; padding:34px; color:var(--ios-muted); font-size:14px;">На сегодня потеряшек нет</div>';
@@ -3960,7 +4369,10 @@
         msgStrip.className = 'msg-channels-row';
         msgStrip.style.marginBottom = '10px';
         const potMsgText = buildPoteryashkaMessageText(item);
-        renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, { compact: true });
+        renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
+          compact: true,
+          onChannelTap: () => showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => potAction(null, item.rowNumber, 'contacted'))
+        });
         drawer.appendChild(msgStrip);
       }
 
@@ -4038,7 +4450,7 @@
         poteryashkiDataCache = null;
         expandedPotRowNumber = null;
         if (btnEl) setBtnState(btnEl, 'saved', savedText);
-        setTimeout(() => loadPoteryashkiAdmin(true), 380);
+        setTimeout(() => { adminTasksCache = null; loadAdminTasksView(true); }, 380);
       })
       .withFailureHandler(e => {
         isSavingInProgress = false;
@@ -4063,7 +4475,7 @@
         poteryashkiDataCache = null;
         expandedPotRowNumber = null;
         setBtnState(btn, 'saved', '✓ Обновлено', 1800, 'Обновить');
-        loadPoteryashkiAdmin(true);
+        adminTasksCache = null; loadAdminTasksView(true);
       })
       .withFailureHandler(e => {
         isSavingInProgress = false;
@@ -4274,6 +4686,8 @@
     }
 
     const stBadgeHtml = (!isDayOff && !isTraining && !isEmptySlot) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+    const fifthTagHtml = (!isDayOff && !isTraining && !isEmptySlot && item.isFifthVisit && !item.sumLocked) ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+    const noShowTagHtml = (IS_ADMIN && !isDayOff && !isTraining && !isEmptySlot && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
     const nextTagHtml = isNextClient ? '<span class="next-client-tag">Следующая</span>' : '';
     const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
     let rightHtml = '';
@@ -4306,7 +4720,7 @@
     row.innerHTML = `
       <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
       <div class="slot-main-col">
-        <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}${stBadgeHtml}${nextTagHtml}</div>
+        <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}${stBadgeHtml}${fifthTagHtml}${noShowTagHtml}${nextTagHtml}</div>
         ${item.comment && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
       </div>
       ${rightHtml}
@@ -4556,6 +4970,33 @@
     document.getElementById('modalClientTitle').textContent = `${activeItem.client} (${activeItem.colBText})`;
     document.getElementById('modalMasterSub').textContent = 'Мастер: ' + masterBase + (activeItem.comment ? (' · ' + activeItem.comment) : '');
 
+    const statsLineEl = document.getElementById('modalClientStatsLine');
+    if (statsLineEl) {
+      const statParts = [];
+      const shownVisits = (activeItem.visitNumber && activeItem.visitNumber > 0)
+        ? activeItem.visitNumber
+        : (activeItem.clientPastVisits || 0);
+      if (shownVisits > 0) {
+        statParts.push(`<span>Визитов: <b style="color:#fff;">${shownVisits}</b></span>`);
+      }
+      if (IS_OWNER && activeItem.clientTotalPaid > 0) {
+        statParts.push(`<span>· Принесла: <b style="color:#fff;">${Math.round(activeItem.clientTotalPaid).toLocaleString('ru-RU')} ₽</b></span>`);
+      }
+      if (activeItem.isFifthVisit) {
+        statParts.push('<span class="fifth-visit-pill" style="margin-left:0;">5-й визит · скидка 50%</span>');
+      }
+      if (IS_ADMIN && activeItem.clientNoShows > 0) {
+        const nsWord = activeItem.clientNoShows === 1 ? 'неявка' : (activeItem.clientNoShows < 5 ? 'неявки' : 'неявок');
+        statParts.push(`<span class="noshow-pill" style="margin-left:0;">⚠️ ${activeItem.clientNoShows} ${nsWord}</span>`);
+      }
+      if (statParts.length > 0) {
+        statsLineEl.innerHTML = statParts.join(' ');
+        statsLineEl.style.display = 'flex';
+      } else {
+        statsLineEl.style.display = 'none';
+      }
+    }
+
     // Админские инструменты (Статусы + Мессенджеры + Перенос/Изменить/Удалить)
     const toolsBlock = document.getElementById('adminVisitToolsBlock');
     const manageRow = document.getElementById('adminManageRow');
@@ -4578,7 +5019,7 @@
       .trim();
     document.getElementById('rebookCommentInput').value = cleanBaseComment;
     syncServiceCodeChips('rebookCommentInput');
-    setStudioDiscountMode(false);
+    setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && !!activeItem.isFifthVisit);
 
     // Сброс переключателя МК (для Лиды скрыт, для остальных мастеров доступен)
     isMasterCardSelected = false;
@@ -4909,26 +5350,35 @@
       alert('Запись ещё синхронизируется с таблицей, повторите через секунду.');
       return;
     }
+    document.getElementById('deleteReasonSub').textContent = `${activeItem.client} (${activeItem.colBText})`;
+    const warnEl = document.getElementById('deleteReasonSumWarn');
+    const sumText = (IS_OWNER && activeItem.sumLocked) ? (activeItem.sum || activeItem.masterPay) : '';
+    if (sumText) {
+      warnEl.textContent = `Внимание: по этому визиту уже внесена сумма (${sumText} ₽).`;
+      warnEl.style.display = 'block';
+    } else if (activeItem.sumLocked) {
+      warnEl.textContent = 'Внимание: по этому визиту мастер уже внесла оплату.';
+      warnEl.style.display = 'block';
+    } else {
+      warnEl.style.display = 'none';
+    }
+    document.getElementById('deleteReasonModal').classList.add('active');
+  }
+
+  function confirmDeleteWithReason(reasonCode) {
+    if (!IS_ADMIN || isSavingInProgress || !activeItem) return;
+    closeModal('deleteReasonModal');
 
     const clientName = activeItem.client;
     const colBText = activeItem.colBText;
     const sheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
     const rowNum = activeItem.rowNumber;
-    const sumText = (IS_OWNER && activeItem.sumLocked) ? (activeItem.sum || activeItem.masterPay) : '';
-    let confirmText = `Удалить запись: ${clientName} (${colBText})?`;
-    if (sumText) {
-      confirmText = `Внимание: по этому визиту уже внесена сумма (${sumText} ₽)!\nТочно удалить запись: ${clientName} (${colBText})?`;
-    } else if (activeItem.sumLocked) {
-      confirmText = `Внимание: по этому визиту мастер уже внесла оплату!\nТочно удалить запись: ${clientName} (${colBText})?`;
-    }
-    if (!confirm(confirmText)) return;
 
     const btn = document.getElementById('btnDeleteVisit');
     pendingPaymentActive = false;
     activeVisitWonPrize = null;
     setBtnState(btn, 'saved', '✓ Удалено');
 
-    // Мгновенно убираем запись из локальной ленты, студии и карты занятости
     for (let d = feedDays.length - 1; d >= 0; d--) {
       const idx = feedDays[d].items.indexOf(activeItem);
       if (idx !== -1) {
@@ -4958,19 +5408,22 @@
 
     const curTodayIso = getTodayIsoMskLocal();
     if (currentViewMode === 'studio') renderStudioView();
+    else if (currentViewMode === 'poteryashki') loadAdminTasksView(true);
     else { renderMasterCalendar(); renderFeed(curTodayIso); }
+
+    showToast(reasonCode === 'no_show' ? 'Запись удалена · неявка записана' : '✓ Запись удалена');
 
     setTimeout(() => {
       closeModal('visitModal');
       setBtnState(btn, 'idle', 'Удалить');
-    }, 320);
+    }, 300);
 
     enqueueBgSync(
       (done, fail) => {
         google.script.run
           .withSuccessHandler(done)
           .withFailureHandler(fail)
-          .deleteBookingByAdmin(sheetName, rowNum, clientName, colBText, IS_ADMIN);
+          .deleteBookingByAdmin(sheetName, rowNum, clientName, colBText, IS_ADMIN, reasonCode);
       },
       () => syncActiveViewAfterMutation()
     );
@@ -5092,7 +5545,9 @@
     }
 
     const fromPot = newBookingFromPoteryashka;
+    const fromOldBase = newBookingFromOldBase;
     newBookingFromPoteryashka = null;
+    newBookingFromOldBase = null;
 
     const btn = document.getElementById('btnNewBook');
     setBtnState(btn, 'saved', '✓ Записано');
@@ -5147,11 +5602,16 @@
       clientDirectory.push({ name: client, contact: IS_ADMIN ? contact : '', hasContact: !!contact });
     }
 
-    // Если записали из Потеряшек — мгновенно убираем карточку из списка и пересчитываем бейдж
     if (fromPot && poteryashkiDataCache) {
       poteryashkiDataCache.active = (poteryashkiDataCache.active || []).filter(x => x.rowNumber !== fromPot.rowNumber);
       poteryashkiDataCache.postponed = (poteryashkiDataCache.postponed || []).filter(x => x.rowNumber !== fromPot.rowNumber);
       renderPoteryashkiData(poteryashkiDataCache);
+    }
+    if (fromOldBase && oldBaseDataCache) {
+      ['warm', 'long', 'onetime', 'contacted'].forEach(k => {
+        oldBaseDataCache[k] = (oldBaseDataCache[k] || []).filter(x => x.rowNumber !== fromOldBase.rowNumber);
+      });
+      renderOldBaseData(oldBaseDataCache);
     }
 
     setTimeout(() => {
@@ -5168,9 +5628,14 @@
       },
       () => {
         syncActiveViewAfterMutation();
-        if (fromPot || currentViewMode === 'poteryashki') {
+        if (fromPot || fromOldBase || currentViewMode === 'poteryashki') {
           poteryashkiDataCache = null;
-          loadPoteryashkiAdmin(true);
+          adminTasksCache = null;
+          oldBaseDataCache = null;
+          if (currentViewMode === 'poteryashki') {
+            if (tasksSubView === 'oldbase') loadOldBaseAdmin(true);
+            else loadAdminTasksView(true);
+          }
         }
       }
     );
@@ -6048,6 +6513,7 @@
       btn.onclick = (e) => {
         e.stopPropagation();
         b.onClick();
+        if (typeof options.onChannelTap === 'function') options.onChannelTap(b.key);
       };
       container.appendChild(btn);
     });
@@ -6199,9 +6665,13 @@
         }
         if (data.nextMonthDefault) nextMonthDefaultObj = data.nextMonthDefault;
         ROULETTE_ENABLED = !!data.rouletteEnabled;
-        if (typeof data.poteryashkiNeedCount === 'number') {
+        if (typeof data.tasksNeedCount === 'number') {
+          updatePoteryashkiTabBadge(data.tasksNeedCount);
+        } else if (typeof data.poteryashkiNeedCount === 'number') {
           updatePoteryashkiTabBadge(data.poteryashkiNeedCount);
         }
+        studioUnpaidAlerts = data.unpaidAlerts || [];
+        renderUnpaidAlertsBanner('studioUnpaidBanner', studioUnpaidAlerts, true);
         if (data.busyMapsBySheet) {
           Object.keys(data.busyMapsBySheet).forEach(sk => {
             busyMapCacheBySheet[sk] = data.busyMapsBySheet[sk];
@@ -6402,6 +6872,8 @@
           row.onclick = () => openVisitModalForItem(item, studioSelectedIso);
 
           const stBadgeHtml = !item.isTraining ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+          const fifthTagHtml = (!item.isTraining && item.isFifthVisit && !item.sumLocked) ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+          const noShowTagHtml = (!item.isTraining && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
           let rightHtml = '';
           if (item.isTraining) {
             rightHtml = `<div class="slot-right-col"><span class="tr-mini-pill">ТР</span></div>`;
@@ -6428,7 +6900,7 @@
           row.innerHTML = `
             <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
             <div class="slot-main-col">
-              <div class="slot-client-name">${escapeHtmlText(item.client)}${stBadgeHtml}</div>
+              <div class="slot-client-name">${escapeHtmlText(item.client)}${stBadgeHtml}${fifthTagHtml}${noShowTagHtml}</div>
               ${item.comment && !item.isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
             </div>
             ${rightHtml}
@@ -6792,11 +7264,17 @@
       .editBookingDetailsByAdmin(sheetName, rowNum, expClient, expColB, newClient, newContact, newComm, IS_ADMIN);
   }
 
-  // --- РЕДАКТОР ШАБЛОНОВ СООБЩЕНИЙ ---
+  // --- РЕДАКТОР ШАБЛОНОВ СООБЩЕНИЙ (v8.3) ---
   function openTemplatesModal() {
     if (!IS_ADMIN) return;
-    document.getElementById('tplReminderInput').value = (messageTemplates && messageTemplates.reminder) || DEFAULT_MSG_TEMPLATES.reminder;
-    document.getElementById('tplPoteryashkaInput').value = (messageTemplates && messageTemplates.poteryashka) || DEFAULT_MSG_TEMPLATES.poteryashka;
+    const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
+    document.getElementById('tplReminderInput').value = t.reminder || DEFAULT_MSG_TEMPLATES.reminder;
+    document.getElementById('tplReviewInput').value = t.review || DEFAULT_MSG_TEMPLATES.review;
+    document.getElementById('tplReviewLinkInput').value = t.reviewLink || DEFAULT_MSG_TEMPLATES.reviewLink;
+    document.getElementById('tplPoteryashkaInput').value = t.poteryashka || DEFAULT_MSG_TEMPLATES.poteryashka;
+    document.getElementById('tplOldWarmInput').value = t.oldBaseWarm || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    document.getElementById('tplOldLongInput').value = t.oldBaseLong || DEFAULT_MSG_TEMPLATES.oldBaseLong;
+    document.getElementById('tplOldOneTimeInput').value = t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
     setBtnState(document.getElementById('btnSaveTemplates'), 'idle', 'Сохранить шаблоны');
     updateTemplatePreviews();
     document.getElementById('templatesModal').classList.add('active');
@@ -6819,6 +7297,8 @@
 
   function updateTemplatePreviews() {
     const rTpl = document.getElementById('tplReminderInput').value || '';
+    const revTpl = document.getElementById('tplReviewInput').value || '';
+    const revLink = document.getElementById('tplReviewLinkInput').value.trim() || YANDEX_REVIEWS_DEFAULT_URL;
     const pTpl = document.getElementById('tplPoteryashkaInput').value || '';
 
     const rSample = rTpl
@@ -6828,18 +7308,29 @@
       .replace(/\{мастер\}/gi, 'Веронике')
       .replace(/\{услуга\}/gi, 'Мип');
 
+    const revSample = revTpl
+      .replace(/\{имя\}/gi, 'Анна')
+      .replace(/\{мастер\}/gi, 'Веронике')
+      .replace(/\{ссылка\}/gi, revLink);
+
     const pSample = pTpl
       .replace(/\{имя\}/gi, 'Анна')
       .replace(/\{мастер\}/gi, 'Веронике')
       .replace(/\{подарок\}/gi, 'Напоминаем, у вас сохранён подарок из рулетки: ЗИМНИЙ SPA-УХОД.');
 
     document.getElementById('tplReminderPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(rSample.replace(/\s{2,}/g, ' ').trim());
+    document.getElementById('tplReviewPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(revSample.replace(/\s{2,}/g, ' ').trim());
     document.getElementById('tplPoteryashkaPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(pSample.replace(/\s{2,}/g, ' ').trim());
   }
 
   function resetDefaultTemplatesInModal() {
     document.getElementById('tplReminderInput').value = DEFAULT_MSG_TEMPLATES.reminder;
+    document.getElementById('tplReviewInput').value = DEFAULT_MSG_TEMPLATES.review;
+    document.getElementById('tplReviewLinkInput').value = DEFAULT_MSG_TEMPLATES.reviewLink;
     document.getElementById('tplPoteryashkaInput').value = DEFAULT_MSG_TEMPLATES.poteryashka;
+    document.getElementById('tplOldWarmInput').value = DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    document.getElementById('tplOldLongInput').value = DEFAULT_MSG_TEMPLATES.oldBaseLong;
+    document.getElementById('tplOldOneTimeInput').value = DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
     updateTemplatePreviews();
   }
 
@@ -6847,7 +7338,12 @@
     if (!IS_ADMIN || isSavingInProgress) return;
     const newTpls = {
       reminder: document.getElementById('tplReminderInput').value.trim() || DEFAULT_MSG_TEMPLATES.reminder,
-      poteryashka: document.getElementById('tplPoteryashkaInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashka
+      review: document.getElementById('tplReviewInput').value.trim() || DEFAULT_MSG_TEMPLATES.review,
+      reviewLink: document.getElementById('tplReviewLinkInput').value.trim() || DEFAULT_MSG_TEMPLATES.reviewLink,
+      poteryashka: document.getElementById('tplPoteryashkaInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashka,
+      oldBaseWarm: document.getElementById('tplOldWarmInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseWarm,
+      oldBaseLong: document.getElementById('tplOldLongInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseLong,
+      oldBaseOneTime: document.getElementById('tplOldOneTimeInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseOneTime
     };
     const btn = document.getElementById('btnSaveTemplates');
     isSavingInProgress = true;
@@ -6862,8 +7358,9 @@
         if (activeItem && document.getElementById('visitModal').classList.contains('active')) {
           refreshActiveVisitAdminToolsUI();
         }
-        if (currentViewMode === 'poteryashki' && poteryashkiDataCache) {
-          renderPoteryashkiData(poteryashkiDataCache);
+        if (currentViewMode === 'poteryashki') {
+          if (tasksSubView === 'oldbase' && oldBaseDataCache) renderOldBaseData(oldBaseDataCache);
+          else if (adminTasksCache) renderAdminTasksView(adminTasksCache);
         }
         setTimeout(() => {
           closeModal('templatesModal');
@@ -7111,6 +7608,667 @@
       const iso = `${viewMonthPrefix}-${String(d).padStart(2, '0')}`;
       grid.appendChild(createCalCell(iso, d));
     }
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.3: ЗАБЫТЫЕ ОПЛАТЫ, ЗАДАЧИ (КОНВЕЙЕР + ОТЗЫВЫ + ПОТЕРЯШКИ),
+  // СТАРАЯ БАЗА С 2023 ГОДА И БЫСТРАЯ ПЛАШКА «ОТМЕТИТЬ: НАПИСАЛА»
+  // =========================================================================
+
+  function renderUnpaidAlertsBanner(containerId, alertsList, showMasterName) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    const list = alertsList || [];
+    if (list.length === 0) {
+      box.style.display = 'none';
+      box.classList.remove('expanded');
+      box.innerHTML = '';
+      return;
+    }
+
+    const wasExpanded = box.classList.contains('expanded');
+    box.style.display = 'block';
+    box.innerHTML = '';
+
+    const bar = document.createElement('div');
+    bar.className = 'unpaid-alert-bar';
+    bar.innerHTML = `
+      <div class="unpaid-alert-left">
+        <span class="unpaid-alert-dot"></span>
+        <span>Не внесено оплат: ${list.length}</span>
+      </div>
+      <span class="unpaid-chev">▾</span>
+    `;
+    bar.onclick = () => box.classList.toggle('expanded');
+    box.appendChild(bar);
+
+    const listWrap = document.createElement('div');
+    listWrap.className = 'unpaid-alert-list';
+
+    list.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'unpaid-alert-row';
+      const subParts = [];
+      if (showMasterName && item.masterName) subParts.push(item.masterName);
+      subParts.push(formatFriendlyDateForMsg(item.isoDate) + ' · ' + item.time);
+      if (item.comment) subParts.push(item.comment);
+
+      row.innerHTML = `
+        <div class="pot-row-main">
+          <div class="pot-name" style="font-size:14px;">${escapeHtmlText(item.client)}</div>
+          <div class="pot-sub">${escapeHtmlText(subParts.join(' · '))}</div>
+        </div>
+        <span class="sum-add-pill" style="padding:5px 9px; font-size:12px;">${(IS_ADMIN && !IS_OWNER) ? 'Открыть' : '+ Сумма'}</span>
+      `;
+      row.onclick = () => openVisitModalForItem(item, item.isoDate);
+      listWrap.appendChild(row);
+    });
+
+    box.appendChild(listWrap);
+    if (wasExpanded) box.classList.add('expanded');
+  }
+
+  // --- Интерактивная плашка быстрой отметки после перехода в мессенджер ---
+  function showQuickMarkBar(labelText, btnLabel, onConfirmFn) {
+    const bar = document.getElementById('quickMarkBar');
+    if (!bar) return;
+    document.getElementById('quickMarkText').textContent = labelText || 'Отметить, что написала?';
+    document.getElementById('quickMarkConfirmBtn').textContent = btnLabel || '✓ Написала';
+    pendingQuickMarkFn = onConfirmFn;
+    bar.classList.add('show');
+    if (quickMarkHideTimer) clearTimeout(quickMarkHideTimer);
+    quickMarkHideTimer = setTimeout(() => hideQuickMarkBar(), 30000);
+  }
+
+  function hideQuickMarkBar() {
+    const bar = document.getElementById('quickMarkBar');
+    if (bar) bar.classList.remove('show');
+    pendingQuickMarkFn = null;
+    if (quickMarkHideTimer) {
+      clearTimeout(quickMarkHideTimer);
+      quickMarkHideTimer = null;
+    }
+  }
+
+  function executeQuickMarkAction() {
+    const fn = pendingQuickMarkFn;
+    hideQuickMarkBar();
+    if (typeof fn === 'function') fn();
+  }
+
+  // --- Переключатель внутри вкладки «Задачи»: Сегодня | Старая база ---
+  function switchTasksSubView(sub) {
+    if (isSavingInProgress) return;
+    tasksSubView = (sub === 'oldbase') ? 'oldbase' : 'today';
+    document.getElementById('tasksSubBtnToday').classList.toggle('active', tasksSubView === 'today');
+    document.getElementById('tasksSubBtnOldBase').classList.toggle('active', tasksSubView === 'oldbase');
+    document.getElementById('tasksTodayWrap').style.display = (tasksSubView === 'today') ? 'block' : 'none';
+    document.getElementById('tasksOldBaseWrap').style.display = (tasksSubView === 'oldbase') ? 'block' : 'none';
+    if (tasksSubView === 'oldbase') loadOldBaseAdmin(false);
+    else loadAdminTasksView(false);
+  }
+
+  function buildReviewMessageText(item) {
+    const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
+    const tpl = t.review || DEFAULT_MSG_TEMPLATES.review;
+    const link = t.reviewLink || YANDEX_REVIEWS_DEFAULT_URL;
+    const firstName = extractCleanFirstNameClientSide(item.client);
+    const masterDat = masterToDativeRu(item.master || '');
+    return applyTemplateWithSmartName(tpl, firstName, {
+      '{мастер}': masterDat,
+      '{ссылка}': link
+    });
+  }
+
+  function buildOldBaseMessageText(item) {
+    const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
+    let tpl = t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
+    if (item.segment === 'warm') tpl = t.oldBaseWarm || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    else if (item.segment === 'long') tpl = t.oldBaseLong || DEFAULT_MSG_TEMPLATES.oldBaseLong;
+    const firstName = extractCleanFirstNameClientSide(item.client);
+    const masterDat = masterToDativeRu(item.master || '');
+    return applyTemplateWithSmartName(tpl, firstName, {
+      '{мастер}': masterDat
+    });
+  }
+
+  function loadAdminTasksView(silent) {
+    if (!IS_ADMIN) return;
+    const refreshBtn = document.getElementById('btnRefreshFeed');
+    if (refreshBtn) refreshBtn.classList.add('is-spinning');
+
+    if (adminTasksCache) {
+      renderAdminTasksView(adminTasksCache);
+    } else if (!silent) {
+      document.getElementById('tasksTomorrowSection').innerHTML = '<div style="text-align:center; padding:22px; color:var(--ios-muted); font-size:14px;">Загрузка задач...</div>';
+      document.getElementById('tasksReviewSection').innerHTML = '';
+      document.getElementById('poteryashkiContainer').innerHTML = '';
+    }
+
+    google.script.run
+      .withSuccessHandler(data => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        adminTasksCache = data;
+        if (data.messageTemplates) {
+          messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...data.messageTemplates };
+        }
+        poteryashkiDataCache = data.poteryashki || { active: [], postponed: [] };
+        renderAdminTasksView(data);
+      })
+      .withFailureHandler(e => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        if (!adminTasksCache) {
+          document.getElementById('tasksTomorrowSection').innerHTML = '<div style="color:var(--ios-red); padding:14px;">' + escapeHtmlText(e.message) + '</div>';
+        }
+      })
+      .getAdminTasksOverview();
+  }
+
+  function renderAdminTasksView(data) {
+    if (!data) return;
+    const obSub = document.getElementById('oldBaseSubCount');
+    if (obSub) {
+      obSub.textContent = (data.oldBaseRemainingCount > 0) ? `(${data.oldBaseRemainingCount})` : '';
+    }
+
+    // 1. КОНВЕЙЕР ПОДТВЕРЖДЕНИЙ НА ЗАВТРА
+    const tmrSec = document.getElementById('tasksTomorrowSection');
+    tmrSec.innerHTML = '';
+    const allTmr = data.tomorrowVisits || [];
+    const unconf = allTmr.filter(x => x.visitStatus !== 'confirmed');
+    const conf = allTmr.filter(x => x.visitStatus === 'confirmed');
+
+    const hdr1 = document.createElement('div');
+    hdr1.className = 'task-sec-header';
+    hdr1.innerHTML = `<span class="task-sec-title">Подтвердить завтра · ${unconf.length}${allTmr.length > 0 ? (' из ' + allTmr.length) : ''}</span>`;
+    tmrSec.appendChild(hdr1);
+
+    if (allTmr.length === 0) {
+      const emp = document.createElement('div');
+      emp.className = 'task-sec-done';
+      emp.textContent = 'На завтра записей пока нет';
+      tmrSec.appendChild(emp);
+    } else if (unconf.length === 0) {
+      const done = document.createElement('div');
+      done.className = 'task-sec-done';
+      done.textContent = `✓ Все визиты на завтра подтверждены (${conf.length})`;
+      tmrSec.appendChild(done);
+    } else {
+      const grp = document.createElement('div');
+      grp.className = 'ios-list-group';
+      unconf.forEach(item => grp.appendChild(buildTomorrowPipelineRow(item)));
+      tmrSec.appendChild(grp);
+    }
+
+    if (conf.length > 0 && unconf.length > 0) {
+      const togBtn = document.createElement('button');
+      togBtn.type = 'button';
+      togBtn.className = 'pot-postponed-toggle';
+      togBtn.style.marginTop = '8px';
+      togBtn.innerHTML = `<span>Подтвердили (${conf.length})</span><span>${tomorrowConfirmedExpanded ? '▴' : '▾'}</span>`;
+      togBtn.onclick = () => {
+        tomorrowConfirmedExpanded = !tomorrowConfirmedExpanded;
+        renderAdminTasksView(adminTasksCache);
+      };
+      tmrSec.appendChild(togBtn);
+
+      if (tomorrowConfirmedExpanded) {
+        const grpConf = document.createElement('div');
+        grpConf.className = 'ios-list-group';
+        grpConf.style.marginTop = '6px';
+        conf.forEach(item => grpConf.appendChild(buildTomorrowPipelineRow(item)));
+        tmrSec.appendChild(grpConf);
+      }
+    }
+
+    // 2. ПОПРОСИТЬ ОТЗЫВ (2-Й ВИЗИТ)
+    const revSec = document.getElementById('tasksReviewSection');
+    revSec.innerHTML = '';
+    const revs = data.reviewTasks || [];
+    if (revs.length > 0) {
+      const hdr2 = document.createElement('div');
+      hdr2.className = 'task-sec-header';
+      hdr2.innerHTML = `<span class="task-sec-title">Попросить отзыв · 2-й визит · ${revs.length}</span>`;
+      revSec.appendChild(hdr2);
+
+      const grpR = document.createElement('div');
+      grpR.className = 'ios-list-group';
+      revs.forEach(item => grpR.appendChild(buildReviewTaskRow(item)));
+      revSec.appendChild(grpR);
+    }
+
+    // 3. ПОТЕРЯШКИ (40+ ДНЕЙ)
+    poteryashkiDataCache = data.poteryashki || { active: [], postponed: [] };
+    renderPoteryashkiData(poteryashkiDataCache);
+  }
+
+  function buildTomorrowPipelineRow(item) {
+    const row = document.createElement('div');
+    row.className = 'pipeline-row';
+
+    const top = document.createElement('div');
+    top.className = 'pipeline-top';
+
+    const info = document.createElement('div');
+    info.className = 'pipeline-info';
+    info.onclick = () => openVisitModalForItem(item, item.isoDate);
+
+    const fifthHtml = item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+    const nsHtml = item.clientNoShows > 0 ? `<span class="noshow-pill">⚠️ ${item.clientNoShows}</span>` : '';
+    const subStr = `${item.time} · ${item.masterName}` + (item.comment ? ` · ${item.comment}` : '');
+    info.innerHTML = `
+      <div class="pipeline-name">${escapeHtmlText(item.client)}${fifthHtml}${nsHtml}</div>
+      <div class="pipeline-sub">${escapeHtmlText(subStr)}</div>
+    `;
+    top.appendChild(info);
+
+    const stBtns = document.createElement('div');
+    stBtns.className = 'pipeline-status-btns';
+
+    const btnOk = document.createElement('button');
+    btnOk.type = 'button';
+    btnOk.className = 'pipe-st-btn' + (item.visitStatus === 'confirmed' ? ' active-ok' : '');
+    btnOk.textContent = '✓';
+    btnOk.title = 'Подтвердила';
+    btnOk.onclick = (e) => { e.stopPropagation(); setPipelineStatusAction(item, 'confirmed'); };
+
+    const btnWait = document.createElement('button');
+    btnWait.type = 'button';
+    btnWait.className = 'pipe-st-btn' + (item.visitStatus === 'no_answer' ? ' active-wait' : '');
+    btnWait.textContent = '⏳';
+    btnWait.title = 'Не отвечает';
+    btnWait.onclick = (e) => { e.stopPropagation(); setPipelineStatusAction(item, 'no_answer'); };
+
+    stBtns.appendChild(btnOk);
+    stBtns.appendChild(btnWait);
+    top.appendChild(stBtns);
+    row.appendChild(top);
+
+    const msgRow = document.createElement('div');
+    msgRow.className = 'msg-channels-row';
+    const remText = buildReminderMessageText(item);
+    renderMessengerButtonsInto(msgRow, item.client, item.contact, remText, { compact: true });
+    row.appendChild(msgRow);
+
+    return row;
+  }
+
+  function setPipelineStatusAction(item, targetStatus) {
+    const newSt = (item.visitStatus === targetStatus) ? '' : targetStatus;
+    item.visitStatus = newSt;
+
+    // Синхронизируем с локальной Студией, если уже загружена
+    if (studioDataCache && studioDataCache.byDate && item.isoDate) {
+      const bucket = studioDataCache.byDate[item.isoDate] && studioDataCache.byDate[item.isoDate][item.masterName];
+      if (bucket && bucket.items) {
+        bucket.items.forEach(x => {
+          if (x.rowNumber === item.rowNumber && x.client === item.client) x.visitStatus = newSt;
+        });
+      }
+    }
+
+    renderAdminTasksView(adminTasksCache);
+    showToast(
+      newSt === 'confirmed' ? '✓ Подтвердила'
+      : (newSt === 'no_answer' ? '⏳ Не отвечает' : 'Статус сброшен')
+    );
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .setVisitConfirmationStatus(item.sheetName, item.isoDate, item.timeExact || item.time, item.client, newSt);
+      },
+      null
+    );
+  }
+
+  function buildReviewTaskRow(item) {
+    const row = document.createElement('div');
+    row.className = 'pipeline-row';
+
+    const top = document.createElement('div');
+    top.className = 'pipeline-top';
+
+    const info = document.createElement('div');
+    info.className = 'pipeline-info';
+    info.style.cursor = 'default';
+    info.innerHTML = `
+      <div class="pipeline-name">${escapeHtmlText(item.client)}</div>
+      <div class="pipeline-sub">${escapeHtmlText(item.master)} · 2-й визит (${escapeHtmlText(formatPotShortDate(item.colB, item.isoDate))})</div>
+    `;
+    top.appendChild(info);
+
+    const btnDone = document.createElement('button');
+    btnDone.type = 'button';
+    btnDone.className = 'pipe-st-btn';
+    btnDone.textContent = 'Попросила';
+    btnDone.onclick = (e) => { e.stopPropagation(); markReviewDoneAction(item, btnDone); };
+    top.appendChild(btnDone);
+    row.appendChild(top);
+
+    const msgRow = document.createElement('div');
+    msgRow.className = 'msg-channels-row';
+    const revText = buildReviewMessageText(item);
+    renderMessengerButtonsInto(msgRow, item.client, item.contact, revText, {
+      compact: true,
+      onChannelTap: () => showQuickMarkBar('Отметить: Попросила отзыв (' + item.client + ')?', '✓ Попросила', () => markReviewDoneAction(item, null))
+    });
+    row.appendChild(msgRow);
+
+    return row;
+  }
+
+  function markReviewDoneAction(item, btnEl) {
+    if (isSavingInProgress) return;
+    if (btnEl) setBtnState(btnEl, 'saved', '✓ Готово');
+    if (adminTasksCache && adminTasksCache.reviewTasks) {
+      adminTasksCache.reviewTasks = adminTasksCache.reviewTasks.filter(x => x.personKey !== item.personKey);
+      renderAdminTasksView(adminTasksCache);
+    }
+    showToast('✓ Отзыв отмечен · больше не покажется');
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .markClientReviewRequested(item.client, item.contact, item.master);
+      },
+      null
+    );
+  }
+
+  // --- РАЗДЕЛ «СТАРАЯ БАЗА» (РАЗОВАЯ ПРОРАБОТКА С 2023 ГОДА) ---
+  function loadOldBaseAdmin(silent) {
+    if (!IS_ADMIN) return;
+    const box = document.getElementById('oldBaseContainer');
+    const refreshBtn = document.getElementById('btnRefreshFeed');
+    if (refreshBtn) refreshBtn.classList.add('is-spinning');
+
+    if (oldBaseDataCache) {
+      renderOldBaseData(oldBaseDataCache);
+    } else if (!silent) {
+      box.innerHTML = '<div style="text-align:center; padding:26px; color:var(--ios-muted); font-size:14px;">Собираем старую базу с 2023 года...</div>';
+    }
+
+    google.script.run
+      .withSuccessHandler(data => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        oldBaseDataCache = data || { warm: [], long: [], onetime: [], contacted: [], stats: {} };
+        renderOldBaseData(oldBaseDataCache);
+      })
+      .withFailureHandler(e => {
+        if (refreshBtn) refreshBtn.classList.remove('is-spinning');
+        if (!oldBaseDataCache) {
+          box.innerHTML = '<div style="color:var(--ios-red); padding:14px;">' + escapeHtmlText(e.message) + '</div>';
+        }
+      })
+      .getOldBaseDataForAdmin();
+  }
+
+  function triggerRebuildClientDbAction() {
+    if (isSavingInProgress) return;
+    const btn = document.getElementById('btnRebuildOldBase');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Сканирую...', 0, 'Обновить базу');
+
+    google.script.run
+      .withSuccessHandler(res => {
+        isSavingInProgress = false;
+        oldBaseDataCache = null;
+        adminTasksCache = null;
+        setBtnState(btn, 'saved', '✓ Обновлено', 2000, 'Обновить базу');
+        showToast(`✓ База обновлена (клиентов: ${res && res.clientsTotal ? res.clientsTotal : '—'})`);
+        loadOldBaseAdmin(true);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Обновить базу');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .rebuildClientDatabaseFrom2023();
+  }
+
+  function setOldBaseSegmentFilter(seg) {
+    oldBaseSegmentFilter = seg;
+    document.querySelectorAll('#oldBaseFilterRow .oldbase-filter-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.seg === seg);
+    });
+    if (oldBaseDataCache) renderOldBaseData(oldBaseDataCache);
+  }
+
+  function renderOldBaseData(data) {
+    const box = document.getElementById('oldBaseContainer');
+    if (!box || !data) return;
+    box.innerHTML = '';
+
+    const warm = data.warm || [];
+    const longList = data.long || [];
+    const onetime = data.onetime || [];
+    const contacted = data.contacted || [];
+    const remainingTotal = warm.length + longList.length + onetime.length;
+
+    const sub = document.getElementById('oldBaseSubtitle');
+    if (sub) sub.textContent = `Осталось: ${remainingTotal} · Написали: ${contacted.length}`;
+    const obSub = document.getElementById('oldBaseSubCount');
+    if (obSub) obSub.textContent = remainingTotal > 0 ? `(${remainingTotal})` : '';
+
+    // Обновляем цифры на пилюлях-фильтрах
+    const pills = document.querySelectorAll('#oldBaseFilterRow .oldbase-filter-pill');
+    pills.forEach(p => {
+      const s = p.dataset.seg;
+      if (s === 'all') p.textContent = `Все (${remainingTotal})`;
+      else if (s === 'warm') p.textContent = `Постоянные 2–12м (${warm.length})`;
+      else if (s === 'long') p.textContent = `Давние 1+г (${longList.length})`;
+      else if (s === 'onetime') p.textContent = `Разовые (${onetime.length})`;
+    });
+
+    const groups = [];
+    if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'warm') && warm.length > 0) {
+      groups.push({ title: 'Бывшие постоянные · 2–12 мес. · ' + warm.length, items: warm });
+    }
+    if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'long') && longList.length > 0) {
+      groups.push({ title: 'Давние постоянные · 1+ год · ' + longList.length, items: longList });
+    }
+    if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'onetime') && onetime.length > 0) {
+      groups.push({ title: 'Разовые · 1–2 визита · ' + onetime.length, items: onetime });
+    }
+
+    if (groups.length === 0) {
+      const emp = document.createElement('div');
+      emp.className = 'task-sec-done';
+      emp.style.textAlign = 'center';
+      emp.textContent = remainingTotal === 0 ? 'Вся старая база проработана' : 'В этой группе никого не осталось';
+      box.appendChild(emp);
+    } else {
+      groups.forEach(g => {
+        const h = document.createElement('div');
+        h.className = 'pot-group-title';
+        h.textContent = g.title;
+        box.appendChild(h);
+
+        const listGrp = document.createElement('div');
+        listGrp.className = 'ios-list-group';
+        g.items.forEach(it => listGrp.appendChild(buildOldBaseRow(it, false)));
+        box.appendChild(listGrp);
+      });
+    }
+
+    if (contacted.length > 0) {
+      const tog = document.createElement('button');
+      tog.type = 'button';
+      tog.className = 'pot-postponed-toggle';
+      tog.innerHTML = `<span>Уже написали (${contacted.length})</span><span>${oldBaseContactedExpanded ? '▴' : '▾'}</span>`;
+      tog.onclick = () => {
+        oldBaseContactedExpanded = !oldBaseContactedExpanded;
+        renderOldBaseData(oldBaseDataCache);
+      };
+      box.appendChild(tog);
+
+      if (oldBaseContactedExpanded) {
+        const grpC = document.createElement('div');
+        grpC.className = 'ios-list-group';
+        grpC.style.marginTop = '8px';
+        contacted.forEach(it => grpC.appendChild(buildOldBaseRow(it, true)));
+        box.appendChild(grpC);
+      }
+    }
+  }
+
+  function buildOldBaseRow(item, isAlreadyContacted) {
+    const isExpanded = (expandedOldBaseRowNumber === item.rowNumber);
+    const wrap = document.createElement('div');
+    wrap.className = 'pot-item' + (isExpanded ? ' expanded' : '');
+
+    const lastYear = item.lastIsoDate ? item.lastIsoDate.slice(0, 4) : '';
+    const lastShort = formatPotShortDate(item.lastSession, item.lastIsoDate) + (lastYear ? ('.' + lastYear.slice(-2)) : '');
+    const subParts = [];
+    if (item.master) subParts.push(item.master);
+    if (lastShort) subParts.push(lastShort);
+    subParts.push(`${item.visits} виз.`);
+
+    let rightText = '';
+    if (isAlreadyContacted) {
+      const actShort = item.actionIso && /^\d{4}-\d{2}-\d{2}$/.test(item.actionIso)
+        ? (item.actionIso.slice(8, 10) + '.' + item.actionIso.slice(5, 7))
+        : '';
+      rightText = actShort ? ('писали ' + actShort) : 'написали';
+    } else {
+      const monthsAgo = Math.max(2, Math.round((item.daysPassed || 60) / 30));
+      rightText = monthsAgo >= 12 ? `${(monthsAgo / 12).toFixed(1).replace('.0', '')} г.` : `${monthsAgo} мес.`;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'pot-row';
+    row.onclick = () => {
+      expandedOldBaseRowNumber = (expandedOldBaseRowNumber === item.rowNumber) ? null : item.rowNumber;
+      renderOldBaseData(oldBaseDataCache);
+    };
+    row.innerHTML = `
+      <div class="pot-row-main">
+        <div class="pot-name">${escapeHtmlText(item.client)}</div>
+        <div class="pot-sub">${escapeHtmlText(subParts.join(' · '))}</div>
+      </div>
+      <div class="pot-row-right">
+        <span class="pot-days">${escapeHtmlText(rightText)}</span>
+        <span class="pot-chev">▾</span>
+      </div>
+    `;
+    wrap.appendChild(row);
+
+    const drawer = document.createElement('div');
+    drawer.className = 'pot-drawer';
+
+    if (isExpanded) {
+      const parsedCont = parseClientContactSmart(item.client, item.contact);
+      const contLabel = parsedCont.phoneDisplay || (parsedCont.tgUser ? ('@' + parsedCont.tgUser) : (parsedCont.vkHandle ? ('vk.com/' + parsedCont.vkHandle) : (parsedCont.raw || 'Контакт не указан')));
+
+      const infoLine = document.createElement('div');
+      infoLine.className = 'pot-drawer-info';
+      const contSpan = document.createElement('span');
+      contSpan.className = 'pot-drawer-contact';
+      contSpan.textContent = contLabel;
+      if (parsedCont.phoneClean || parsedCont.raw) {
+        contSpan.onclick = (e) => {
+          e.stopPropagation();
+          copyTextToClipboard(parsedCont.phoneClean ? ('+' + parsedCont.phoneClean) : parsedCont.raw);
+          showToast('✓ Контакт скопирован');
+        };
+      }
+      infoLine.appendChild(contSpan);
+      drawer.appendChild(infoLine);
+
+      const msgStrip = document.createElement('div');
+      msgStrip.className = 'msg-channels-row';
+      msgStrip.style.marginBottom = '10px';
+      const msgText = buildOldBaseMessageText(item);
+      renderMessengerButtonsInto(msgStrip, item.client, item.contact, msgText, {
+        compact: true,
+        onChannelTap: () => {
+          if (!isAlreadyContacted) {
+            showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => markOldBaseWrittenAction(item, null));
+          }
+        }
+      });
+      drawer.appendChild(msgStrip);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'pot-actions-primary';
+      if (isAlreadyContacted) actRow.style.gridTemplateColumns = '1fr';
+
+      const btnBook = document.createElement('button');
+      btnBook.type = 'button';
+      btnBook.className = 'pot-btn pot-btn-primary';
+      btnBook.textContent = 'Записать';
+      btnBook.onclick = (e) => { e.stopPropagation(); openBookingFromOldBase(item); };
+      actRow.appendChild(btnBook);
+
+      if (!isAlreadyContacted) {
+        const btnMsg = document.createElement('button');
+        btnMsg.type = 'button';
+        btnMsg.className = 'pot-btn pot-btn-neutral';
+        btnMsg.textContent = 'Написала';
+        btnMsg.onclick = (e) => { e.stopPropagation(); markOldBaseWrittenAction(item, btnMsg); };
+        actRow.appendChild(btnMsg);
+      }
+
+      drawer.appendChild(actRow);
+    }
+
+    wrap.appendChild(drawer);
+    return wrap;
+  }
+
+  function openBookingFromOldBase(item) {
+    if (!IS_ADMIN || !item) return;
+    newBookingFromPoteryashka = null;
+    newBookingFromOldBase = { client: item.client, rowNumber: item.rowNumber };
+    document.getElementById('newBookingModalTitle').textContent = 'Запись · ' + item.client;
+
+    const matchedSheet = findMasterSheetOptionByName(item.master);
+    document.getElementById('newBookMasterSelect').value = matchedSheet;
+
+    const nowMsk = new Date(Date.now() + 3 * 3600000);
+    initPickerCalendar('newBook', nowMsk.getUTCFullYear(), nowMsk.getUTCMonth() + 1, '');
+    syncNewBookMasterBusyMap(matchedSheet);
+
+    document.getElementById('newBookClient').value = item.client || '';
+    document.getElementById('newBookContact').value = item.contact || '';
+    document.getElementById('newBookComment').value = '';
+    syncServiceCodeChips('newBookComment');
+    document.getElementById('clientAcDropdown').style.display = 'none';
+    setBtnState(document.getElementById('btnNewBook'), 'idle', 'Записать');
+    document.getElementById('newBookingModal').classList.add('active');
+  }
+
+  function markOldBaseWrittenAction(item, btnEl) {
+    if (isSavingInProgress) return;
+    if (btnEl) setBtnState(btnEl, 'saved', '✓ Написала');
+    const todayIso = getTodayIsoMskLocal();
+
+    if (oldBaseDataCache) {
+      ['warm', 'long', 'onetime'].forEach(k => {
+        oldBaseDataCache[k] = (oldBaseDataCache[k] || []).filter(x => x.rowNumber !== item.rowNumber);
+      });
+      item.status = 'Написали';
+      item.actionIso = todayIso;
+      oldBaseDataCache.contacted = [item].concat(oldBaseDataCache.contacted || []);
+      expandedOldBaseRowNumber = null;
+      renderOldBaseData(oldBaseDataCache);
+    }
+    showToast('✓ Перенесено в «Уже написали»');
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .markOldBaseContacted(item.rowNumber);
+      },
+      null
+    );
   }
 
   window.addEventListener('DOMContentLoaded', initApp);
