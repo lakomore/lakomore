@@ -3031,7 +3031,7 @@
       <div class="task-block-card" id="tasksPotBlockCard">
         <div class="task-block-hdr accent-orange">
           <div class="task-block-title-wrap">
-            <span class="task-block-title" id="potSecTitle">Потеряшки · 40+ дней</span>
+            <span class="task-block-title" id="potSecTitle">Потеряшки · 40 / 60 / 90 дн.</span>
             <span class="task-block-pill" id="potSecCountPill">0</span>
           </div>
           <button type="button" class="ios-btn-small" id="btnScanPot" style="padding:4px 9px; font-size:12px;" onclick="triggerManualRetentionScan()">Обновить</button>
@@ -3357,27 +3357,25 @@
     </div>
 
     <div class="field">
-      <label>Сообщение потеряшке (40+ дней)</label>
+      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 40 дней <span class="ob-seg-pill returned">Без скидки</span></label>
       <textarea class="tpl-textarea" id="tplPoteryashkaInput" oninput="updateTemplatePreviews()"></textarea>
       <div class="tpl-tags-row">
         <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{имя}')">{имя}</span>
         <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{мастер}')">{мастер}</span>
-        <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{подарок}')">{подарок}</span>
       </div>
       <div class="tpl-preview-box" id="tplPoteryashkaPreview"></div>
     </div>
 
     <div class="field">
-      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill warm">Постоянная · 2–12м</span></label>
-      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldWarmInput"></textarea>
+      <label style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">Возврат −50% <span class="ob-seg-pill warm">60 дней</span><span class="ob-seg-pill onetime">Вся Старая база</span></label>
+      <textarea class="tpl-textarea" style="min-height:82px;" id="tplOldWarmInput"></textarea>
+      <div style="font-size:11px; color:var(--ios-green); margin-top:4px;">Авто-метка при записи: <b>Возврат -50%</b> (запускает счётчик 1→5)</div>
     </div>
+
     <div class="field">
-      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill long">Давняя · 1+г</span></label>
-      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldLongInput"></textarea>
-    </div>
-    <div class="field">
-      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill onetime">Разовая · 1–2 виз.</span></label>
-      <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldOneTimeInput"></textarea>
+      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 90 дней <span class="ob-seg-pill long">Финал −50%</span></label>
+      <textarea class="tpl-textarea" style="min-height:74px;" id="tplPotFinalInput"></textarea>
+      <div style="font-size:11px; color:var(--ios-green); margin-top:4px;">Авто-метка при записи: <b>Возврат -50%</b> (запускает счётчик 1→5)</div>
     </div>
 
     <div class="tpl-preview-box" style="margin-bottom:10px; font-size:11.5px; line-height:1.45;">
@@ -3448,13 +3446,14 @@
 
   const YANDEX_REVIEWS_DEFAULT_URL = "https://yandex.ru/maps/org/lakomorye/129964781166/reviews/";
   const DEFAULT_MSG_TEMPLATES = {
-    reminder: "{имя}, здравствуйте! Напоминаем о записи {дата} в {время} к мастеру {мастер} в студию «Лакоморье». Подтвердите, пожалуйста, визит 🤍",
-    poteryashka: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Подсказать ближайшие свободные даты к мастеру {мастер}?",
-    review: "{имя}, здравствуйте! Спасибо, что выбрали студию «Лакоморье» 🤍 Если вам понравился маникюр у мастера {мастер}, будем очень благодарны за пару слов на Яндекс Картах: {ссылка}",
+    reminder: "{имя}, здравствуйте! 🤍 Напоминаем о записи {дата} в {время} к {мастер} в студию «Лакоморье» 💅 Подтвердите, пожалуйста, визит ✨",
+    poteryashka: "{имя}, здравствуйте! 🤍 Это студия «Лакоморье». Прошло чуть больше месяца после визита к {мастер} — надеемся, покрытие отлично носилось 💅 Подобрать удобное время?",
+    poteryashkaFinal: "{имя}, здравствуйте! 🤍 Это студия «Лакоморье». До конца недели для вас ещё действует комплимент — скидка 50% на маникюр у любого мастера ✨ Будем рады вас видеть 💅 Подобрать удобное время?",
+    review: "{имя}, здравствуйте! 🤍 Спасибо за визит к {мастер} в студию «Лакоморье» ✨ Будем очень благодарны за пару честных слов на Яндекс Картах — подарим 300 ₽ на следующий маникюр 🎁 {ссылка}",
     reviewLink: YANDEX_REVIEWS_DEFAULT_URL,
-    oldBaseWarm: "{имя}, здравствуйте! Давно вас не видели в студии «Лакоморье» 🤍 Будем рады снова вас принять — подсказать удобные окошки к мастеру {мастер}?",
-    oldBaseLong: "{имя}, здравствуйте! Давно не виделись в студии «Лакоморье» 🤍 Мы обновили палитру и расширили студию — будем рады снова видеть вас! Подсказать свободные даты?",
-    oldBaseOneTime: "{имя}, здравствуйте! Вы как-то были у нас в студии «Лакоморье» 🤍 Будем рады видеть вас снова — подсказать ближайшие свободные окошки?"
+    oldBaseWarm: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?",
+    oldBaseLong: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?",
+    oldBaseOneTime: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?"
   };
 
   let tasksSubView = 'today'; // 'today' | 'oldbase'
@@ -5042,24 +5041,19 @@
     if (shortDate) subParts.push(shortDate);
     if (item.service) subParts.push(item.service);
 
+    const stageNum = item.stage || (item.daysPassed >= 90 ? 3 : (item.daysPassed >= 60 ? 2 : 1));
+    let stagePillHtml = '<span class="ob-seg-pill returned">40 дн</span>';
+    if (stageNum === 2) stagePillHtml = '<span class="ob-seg-pill warm">60 дн · −50%</span>';
+    else if (stageNum === 3) stagePillHtml = '<span class="ob-seg-pill long">90 дн · Финал −50%</span>';
+
     let rightLabel = '';
     let isWarnRight = false;
-    if (item.isPostponed) {
-      rightLabel = item.remindDateRu ? ('до ' + item.remindDateRu) : item.status;
-    } else if (item.isContacted) {
+    if (item.isContacted) {
       const mSent = String(item.status || '').match(/(\d{2}\.\d{2})/);
       rightLabel = mSent ? ('писали ' + mSent[1]) : 'написали';
     } else {
-      const stLow = String(item.status || '').toLowerCase();
-      if (stLow.indexOf('повтор') !== -1) {
-        rightLabel = item.daysPassed + ' дн. · повтор';
-        isWarnRight = true;
-      } else if (stLow.indexOf('финал') !== -1) {
-        rightLabel = item.daysPassed + ' дн. · финал';
-        isWarnRight = true;
-      } else {
-        rightLabel = item.daysPassed + ' дн.';
-      }
+      rightLabel = item.daysPassed + ' дн.';
+      if (stageNum >= 2) isWarnRight = true;
     }
 
     const row = document.createElement('div');
@@ -5070,7 +5064,10 @@
     };
     row.innerHTML = `
       <div class="pot-row-main">
-        <div class="pot-name">${escapeHtmlText(item.client)}${hasGift ? ' 🎁' : ''}</div>
+        <div class="pot-name" style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span>${escapeHtmlText(item.client)}${hasGift ? ' 🎁' : ''}</span>
+          ${stagePillHtml}
+        </div>
         <div class="pot-sub">${escapeHtmlText(subParts.join(' · ') || '—')}</div>
       </div>
       <div class="pot-row-right">
@@ -5103,6 +5100,13 @@
       infoLine.appendChild(contSpan);
       drawer.appendChild(infoLine);
 
+      const stageHint = document.createElement('div');
+      stageHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
+      stageHint.innerHTML = (stageNum >= 2)
+        ? 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)'
+        : 'Мягкое напоминание без скидки (на 60-й день придёт −50%)';
+      drawer.appendChild(stageHint);
+
       if (cleanNote) {
         const noteEl = document.createElement('div');
         noteEl.className = 'pot-drawer-note';
@@ -5110,17 +5114,22 @@
         drawer.appendChild(noteEl);
       }
 
-      if (!item.isPostponed) {
-        const msgStrip = document.createElement('div');
-        msgStrip.className = 'msg-channels-row';
-        msgStrip.style.marginBottom = '10px';
-        const potMsgText = buildPoteryashkaMessageText(item);
-        renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
-          compact: true,
-          onChannelTap: () => showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => potAction(null, item.rowNumber, 'contacted'))
-        });
-        drawer.appendChild(msgStrip);
-      }
+      const msgStrip = document.createElement('div');
+      msgStrip.className = 'msg-channels-row';
+      msgStrip.style.marginBottom = '10px';
+      const potMsgText = buildPoteryashkaMessageText(item);
+      renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
+        compact: true,
+        onChannelTap: () => {
+          if (stageNum >= 2) {
+            registerPromoSentSilently(item.client, item.contact, 'return50');
+          }
+          if (!item.isContacted) {
+            showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => potAction(null, item.rowNumber, 'contacted'));
+          }
+        }
+      });
+      drawer.appendChild(msgStrip);
 
       const primaryRow = document.createElement('div');
       primaryRow.className = 'pot-actions-primary';
@@ -5132,42 +5141,21 @@
       btnBook.onclick = (e) => { e.stopPropagation(); openBookingFromPoteryashka(item); };
       primaryRow.appendChild(btnBook);
 
-      if (!item.isPostponed) {
-        const btnMsg = document.createElement('button');
-        btnMsg.type = 'button';
-        btnMsg.className = 'pot-btn pot-btn-neutral';
-        btnMsg.textContent = item.isContacted ? 'Написала снова' : 'Написала';
-        btnMsg.onclick = (e) => { e.stopPropagation(); potAction(btnMsg, item.rowNumber, 'contacted'); };
-        primaryRow.appendChild(btnMsg);
-        drawer.appendChild(primaryRow);
+      const btnMsg = document.createElement('button');
+      btnMsg.type = 'button';
+      btnMsg.className = 'pot-btn pot-btn-neutral';
+      btnMsg.textContent = item.isContacted ? 'Написала снова' : '✓ Написала';
+      btnMsg.onclick = (e) => { e.stopPropagation(); potAction(btnMsg, item.rowNumber, 'contacted'); };
+      primaryRow.appendChild(btnMsg);
+      drawer.appendChild(primaryRow);
 
-        const secRow = document.createElement('div');
-        secRow.className = 'pot-actions-secondary';
-
-        const btnLater = document.createElement('button');
-        btnLater.type = 'button';
-        btnLater.className = 'pot-btn pot-btn-quiet';
-        btnLater.textContent = 'Через месяц';
-        btnLater.onclick = (e) => { e.stopPropagation(); potAction(btnLater, item.rowNumber, 'postpone'); };
-        secRow.appendChild(btnLater);
-
-        const btnStop = document.createElement('button');
-        btnStop.type = 'button';
-        btnStop.className = 'pot-btn pot-btn-quiet-danger';
-        btnStop.textContent = 'Отказ';
-        btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
-        secRow.appendChild(btnStop);
-
-        drawer.appendChild(secRow);
-      } else {
-        const btnStop = document.createElement('button');
-        btnStop.type = 'button';
-        btnStop.className = 'pot-btn pot-btn-quiet-danger';
-        btnStop.textContent = 'Отказ';
-        btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
-        primaryRow.appendChild(btnStop);
-        drawer.appendChild(primaryRow);
-      }
+      const btnStop = document.createElement('button');
+      btnStop.type = 'button';
+      btnStop.className = 'pot-btn pot-btn-quiet-danger';
+      btnStop.style.width = '100%';
+      btnStop.textContent = 'Отказ (в стоп-лист)';
+      btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
+      drawer.appendChild(btnStop);
     }
 
     wrap.appendChild(drawer);
@@ -5770,6 +5758,8 @@
       }
       if (activeItem.isFifthVisit) {
         statParts.push('<span class="fifth-visit-pill" style="margin-left:0;">5-й визит · скидка 50%</span>');
+      } else if (activeItem.returnCycleNum >= 1 && activeItem.returnCycleNum <= 4) {
+        statParts.push(`<span class="ob-seg-pill warm">Карта возврата: ${activeItem.returnCycleNum}/5</span>`);
       }
       if (IS_ADMIN && activeItem.clientNoShows > 0) {
         const nsWord = activeItem.clientNoShows === 1 ? 'неявка' : (activeItem.clientNoShows < 5 ? 'неявки' : 'неявок');
@@ -5800,12 +5790,18 @@
 
     const cleanBaseComment = (activeItem.comment || '')
       .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?возврат\s*[-–—]\s*(?:50%|1000₽?)(?:\s*\([^)]*\))?/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?(?:за\s*)?отзыв\s*[-–—]?\s*300₽?(?:\s*\([^)]*\))?/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?потеряшка\s*:[^\/|\n]*/gi, '')
+      .replace(/(?:\s*[\/|]\s*)\b(?:spa|спа)\b/gi, '')
+      .replace(/^\s*(?:spa|спа)\s*$/gi, '')
       .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
       .replace(/^[\s\/|·]+|[\s\/|·]+$/g, '')
       .trim();
     document.getElementById('rebookCommentInput').value = cleanBaseComment;
     syncServiceCodeChips('rebookCommentInput');
-    setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && !!activeItem.isFifthVisit);
+    const hasStudioDiscountPromoTag = /возврат\s*[-–—]\s*(?:50%|1000)|отзыв\s*[-–—]?\s*300/i.test(activeItem.comment || '');
+    setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && (!!activeItem.isFifthVisit || hasStudioDiscountPromoTag));
 
     // Сброс переключателя МК (для Лиды скрыт, для остальных мастеров доступен)
     isMasterCardSelected = false;
@@ -7112,7 +7108,14 @@
   }
 
   function buildPoteryashkaMessageText(item) {
-    const tpl = (messageTemplates && messageTemplates.poteryashka) ? messageTemplates.poteryashka : DEFAULT_MSG_TEMPLATES.poteryashka;
+    const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
+    const stageNum = item.stage || (item.daysPassed >= 90 ? 3 : (item.daysPassed >= 60 ? 2 : 1));
+    let tpl = t.poteryashka || DEFAULT_MSG_TEMPLATES.poteryashka;
+    if (stageNum === 2) {
+      tpl = t.oldBaseWarm || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    } else if (stageNum >= 3) {
+      tpl = t.poteryashkaFinal || DEFAULT_MSG_TEMPLATES.poteryashkaFinal;
+    }
     const firstName = extractCleanFirstNameClientSide(item.client);
     const masterDat = masterToDativeRu(item.master || '');
     let prizeText = '';
@@ -8252,9 +8255,8 @@
     document.getElementById('tplReviewInput').value = t.review || DEFAULT_MSG_TEMPLATES.review;
     document.getElementById('tplReviewLinkInput').value = t.reviewLink || DEFAULT_MSG_TEMPLATES.reviewLink;
     document.getElementById('tplPoteryashkaInput').value = t.poteryashka || DEFAULT_MSG_TEMPLATES.poteryashka;
-    document.getElementById('tplOldWarmInput').value = t.oldBaseWarm || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
-    document.getElementById('tplOldLongInput').value = t.oldBaseLong || DEFAULT_MSG_TEMPLATES.oldBaseLong;
-    document.getElementById('tplOldOneTimeInput').value = t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
+    document.getElementById('tplOldWarmInput').value = t.oldBaseWarm || t.oldBaseLong || t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    document.getElementById('tplPotFinalInput').value = t.poteryashkaFinal || DEFAULT_MSG_TEMPLATES.poteryashkaFinal;
     setBtnState(document.getElementById('btnSaveTemplates'), 'idle', 'Сохранить шаблоны');
     updateTemplatePreviews();
     openModalWithHistory('templatesModal');
@@ -8309,21 +8311,22 @@
     document.getElementById('tplReviewLinkInput').value = DEFAULT_MSG_TEMPLATES.reviewLink;
     document.getElementById('tplPoteryashkaInput').value = DEFAULT_MSG_TEMPLATES.poteryashka;
     document.getElementById('tplOldWarmInput').value = DEFAULT_MSG_TEMPLATES.oldBaseWarm;
-    document.getElementById('tplOldLongInput').value = DEFAULT_MSG_TEMPLATES.oldBaseLong;
-    document.getElementById('tplOldOneTimeInput').value = DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
+    document.getElementById('tplPotFinalInput').value = DEFAULT_MSG_TEMPLATES.poteryashkaFinal;
     updateTemplatePreviews();
   }
 
   function saveMessageTemplatesAction() {
     if (!IS_ADMIN || isSavingInProgress) return;
+    const unifiedRet = document.getElementById('tplOldWarmInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
     const newTpls = {
       reminder: document.getElementById('tplReminderInput').value.trim() || DEFAULT_MSG_TEMPLATES.reminder,
       review: document.getElementById('tplReviewInput').value.trim() || DEFAULT_MSG_TEMPLATES.review,
       reviewLink: document.getElementById('tplReviewLinkInput').value.trim() || DEFAULT_MSG_TEMPLATES.reviewLink,
       poteryashka: document.getElementById('tplPoteryashkaInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashka,
-      oldBaseWarm: document.getElementById('tplOldWarmInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseWarm,
-      oldBaseLong: document.getElementById('tplOldLongInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseLong,
-      oldBaseOneTime: document.getElementById('tplOldOneTimeInput').value.trim() || DEFAULT_MSG_TEMPLATES.oldBaseOneTime
+      poteryashkaFinal: document.getElementById('tplPotFinalInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashkaFinal,
+      oldBaseWarm: unifiedRet,
+      oldBaseLong: unifiedRet,
+      oldBaseOneTime: unifiedRet
     };
     const btn = document.getElementById('btnSaveTemplates');
     isSavingInProgress = true;
@@ -8703,14 +8706,19 @@
 
   function buildOldBaseMessageText(item) {
     const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
-    let tpl = t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseOneTime;
-    if (item.segment === 'warm') tpl = t.oldBaseWarm || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
-    else if (item.segment === 'long') tpl = t.oldBaseLong || DEFAULT_MSG_TEMPLATES.oldBaseLong;
+    const tpl = t.oldBaseWarm || t.oldBaseLong || t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
     const firstName = extractCleanFirstNameClientSide(item.client);
     const masterDat = masterToDativeRu(item.master || '');
     return applyTemplateWithSmartName(tpl, firstName, {
       '{мастер}': masterDat
     });
+  }
+
+  function registerPromoSentSilently(clientName, contactStr, promoType) {
+    if (!IS_ADMIN || !clientName || !promoType) return;
+    try {
+      google.script.run.withFailureHandler(() => {}).registerPromoMessageSent(clientName, contactStr || '', promoType);
+    } catch (e) {}
   }
 
   function loadAdminTasksView(silent) {
@@ -8963,7 +8971,10 @@
     const revText = buildReviewMessageText(item);
     renderMessengerButtonsInto(msgRow, item.client, item.contact, revText, {
       compact: true,
-      onChannelTap: () => showQuickMarkBar('Отметить: Попросила отзыв (' + item.client + ')?', '✓ Попросила', () => markReviewDoneAction(item, null))
+      onChannelTap: () => {
+        registerPromoSentSilently(item.client, item.contact, 'review');
+        showQuickMarkBar('Отметить: Попросила отзыв (' + item.client + ')?', '✓ Попросила', () => markReviewDoneAction(item, null));
+      }
     });
     row.appendChild(msgRow);
 
@@ -9409,7 +9420,13 @@
         loadAndRenderVisitHistoryInto(histCacheKey, item.canonicalKey || '', item.client, item.contact || '', histBox);
       }
 
-      // Мессенджеры (автоматически подставляют шаблон по цвету сегмента)
+      // Подсказка акции, которая сама пропишется в комментарий при записи этого клиента
+      const promoHint = document.createElement('div');
+      promoHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
+      promoHint.innerHTML = 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)';
+      drawer.appendChild(promoHint);
+
+      // Мессенджеры (автоматически подставляют шаблон по цвету сегмента + запоминают акцию на сервере)
       const msgStrip = document.createElement('div');
       msgStrip.className = 'msg-channels-row';
       msgStrip.style.marginBottom = '10px';
@@ -9417,6 +9434,7 @@
       renderMessengerButtonsInto(msgStrip, item.client, item.contact, msgText, {
         compact: true,
         onChannelTap: () => {
+          registerPromoSentSilently(item.client, item.contact, 'return50');
           if (!isAlreadyContacted) {
             showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => markOldBaseWrittenAction(item, null));
           }
