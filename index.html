@@ -2139,6 +2139,33 @@
     border-left-color: var(--ios-orange);
     background: linear-gradient(90deg, rgba(255, 159, 10, 0.18) 0%, #242428 75%);
   }
+  .task-block-hdr.accent-teal {
+    border-left-color: #30D158;
+    background: linear-gradient(90deg, rgba(48, 209, 88, 0.16) 0%, #242428 75%);
+  }
+  .task-block-hdr.accent-teal .task-block-pill {
+    background: rgba(48, 209, 88, 0.25);
+    color: #7ee89a;
+  }
+  .task-block-hdr.accent-teal.is-debt .task-block-pill {
+    background: rgba(255, 69, 58, 0.28);
+    color: #ff8a80;
+  }
+  .ob-seg-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .ob-seg-pill.warm { background: rgba(48, 209, 88, 0.20); color: #30D158; }
+  .ob-seg-pill.long { background: rgba(255, 214, 10, 0.18); color: #FFD60A; }
+  .ob-seg-pill.onetime { background: rgba(10, 132, 255, 0.22); color: #64D2FF; }
+  .ob-seg-pill.returned { background: rgba(255, 159, 10, 0.22); color: #FF9F0A; }
   .task-block-title-wrap {
     display: flex;
     align-items: center;
@@ -3011,6 +3038,7 @@
         </div>
         <div class="task-block-body" id="poteryashkiContainer"></div>
       </div>
+      <div id="tasksOldBaseTodaySection"></div>
     </div>
 
     <div id="tasksOldBaseWrap" style="display:none;">
@@ -3340,15 +3368,15 @@
     </div>
 
     <div class="field">
-      <label>Старая база · Постоянные (2–12 мес.)</label>
+      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill warm">Постоянная · 2–12м</span></label>
       <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldWarmInput"></textarea>
     </div>
     <div class="field">
-      <label>Старая база · Давние (1+ год)</label>
+      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill long">Давняя · 1+г</span></label>
       <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldLongInput"></textarea>
     </div>
     <div class="field">
-      <label>Старая база · Разовые (1–2 визита)</label>
+      <label style="display:flex; align-items:center; gap:6px;">Старая база <span class="ob-seg-pill onetime">Разовая · 1–2 виз.</span></label>
       <textarea class="tpl-textarea" style="min-height:66px;" id="tplOldOneTimeInput"></textarea>
     </div>
 
@@ -3434,6 +3462,8 @@
   let oldBaseDataCache = null;
   let oldBaseSegmentFilter = 'all';
   let oldBaseContactedExpanded = false;
+  let oldBasePostponedExpanded = false;
+  let expandedOldBaseTodayRow = null;
   let expandedOldBaseRowNumber = null;
   let openOldBaseHistRowNumber = null;
   const visitHistoryCache = {};
@@ -4917,7 +4947,8 @@
     if (adminTasksCache) {
       const tmrUnc = (adminTasksCache.tomorrowVisits || []).filter(x => x.visitStatus !== 'confirmed').length;
       const revCnt = (adminTasksCache.reviewTasks || []).length;
-      updatePoteryashkiTabBadge(tmrUnc + revCnt + needWrite.length);
+      const obTodayCnt = (adminTasksCache.oldBaseToday || []).length;
+      updatePoteryashkiTabBadge(tmrUnc + revCnt + needWrite.length + obTodayCnt);
     } else {
       updatePoteryashkiTabBadge(needWrite.length);
     }
@@ -6414,11 +6445,15 @@
       poteryashkiDataCache.postponed = (poteryashkiDataCache.postponed || []).filter(x => x.rowNumber !== fromPot.rowNumber);
       renderPoteryashkiData(poteryashkiDataCache);
     }
-    if (fromOldBase && oldBaseDataCache) {
-      ['warm', 'long', 'onetime', 'contacted'].forEach(k => {
-        oldBaseDataCache[k] = (oldBaseDataCache[k] || []).filter(x => x.rowNumber !== fromOldBase.rowNumber);
-      });
-      renderOldBaseData(oldBaseDataCache);
+    if (fromOldBase) {
+      removeItemFromOldBaseCaches(fromOldBase.rowNumber, fromOldBase.client);
+      if (adminTasksCache) {
+        renderOldBaseTodayCard(adminTasksCache);
+        recalcTasksBadgeNow();
+      }
+      if (oldBaseDataCache) {
+        renderOldBaseData(oldBaseDataCache);
+      }
     }
 
     setTimeout(() => {
@@ -8689,6 +8724,8 @@
       document.getElementById('tasksTomorrowSection').innerHTML = '<div style="text-align:center; padding:22px; color:var(--ios-muted); font-size:14px;">Загрузка задач...</div>';
       document.getElementById('tasksReviewSection').innerHTML = '';
       document.getElementById('poteryashkiContainer').innerHTML = '';
+      const obTodaySecInit = document.getElementById('tasksOldBaseTodaySection');
+      if (obTodaySecInit) obTodaySecInit.innerHTML = '';
     }
 
     google.script.run
@@ -8804,6 +8841,10 @@
     // 3. КАРТОЧКА: ПОТЕРЯШКИ · 40+ ДНЕЙ (ЯНТАРНЫЙ АКЦЕНТ)
     poteryashkiDataCache = data.poteryashki || { active: [], postponed: [] };
     renderPoteryashkiData(poteryashkiDataCache);
+
+    // 4. КАРТОЧКА: СТАРАЯ БАЗА · ПЛАН НА ДЕНЬ (+7 КАЖДЫЙ ДЕНЬ СНЕЖНЫМ КОМОМ)
+    renderOldBaseTodayCard(data);
+    recalcTasksBadgeNow();
   }
 
   function buildTomorrowPipelineRow(item) {
@@ -9009,48 +9050,145 @@
     if (oldBaseDataCache) renderOldBaseData(oldBaseDataCache);
   }
 
+  function getOldBaseSegmentBadgeHtml(seg, wasPostponed) {
+    let cls = 'onetime', lbl = 'Разовая';
+    if (seg === 'warm') { cls = 'warm'; lbl = 'Постоянная'; }
+    else if (seg === 'long') { cls = 'long'; lbl = 'Давняя 1+г'; }
+    let html = `<span class="ob-seg-pill ${cls}">${lbl}</span>`;
+    if (wasPostponed) html += ` <span class="ob-seg-pill returned">Прошёл месяц</span>`;
+    return html;
+  }
+
+  function renderOldBaseTodayCard(data) {
+    const sec = document.getElementById('tasksOldBaseTodaySection');
+    if (!sec || !data) return;
+    sec.innerHTML = '';
+
+    const list = data.oldBaseToday || [];
+    const writtenToday = Number(data.oldBaseWrittenTodayCount) || 0;
+    const isDebt = list.length > 7;
+    const pillTxt = list.length > 0 ? String(list.length) : '✓';
+
+    const card = document.createElement('div');
+    card.className = 'task-block-card';
+    card.innerHTML = `
+      <div class="task-block-hdr accent-teal${isDebt ? ' is-debt' : ''}">
+        <div class="task-block-title-wrap">
+          <span class="task-block-title">Старая база · план на день</span>
+          <span class="task-block-pill">${escapeHtmlText(pillTxt)}</span>
+        </div>
+        <button type="button" class="ios-btn-small" style="padding:4px 9px; font-size:12px;" onclick="switchTasksSubView('oldbase')">Вся база</button>
+      </div>
+    `;
+
+    const body = document.createElement('div');
+    body.className = 'task-block-body';
+
+    if (list.length === 0) {
+      const done = document.createElement('div');
+      done.className = 'task-sec-done';
+      done.textContent = writtenToday > 0
+        ? `✓ План на сегодня выполнен (написали: ${writtenToday})`
+        : 'На сегодня задач по старой базе нет';
+      body.appendChild(done);
+    } else {
+      if (writtenToday > 0 || isDebt) {
+        const info = document.createElement('div');
+        info.style.cssText = 'font-size:12px; color:var(--ios-muted); padding:2px 4px 8px; display:flex; justify-content:space-between;';
+        info.innerHTML = `<span>${isDebt ? 'Накопился остаток с прошлых дней' : 'По +7 новых каждый день'}</span><span>Написала сегодня: <b style="color:#fff;">${writtenToday}</b></span>`;
+        body.appendChild(info);
+      }
+      const grp = document.createElement('div');
+      grp.className = 'ios-list-group';
+      list.forEach(it => grp.appendChild(buildOldBaseRow(it, 'today')));
+      body.appendChild(grp);
+    }
+
+    card.appendChild(body);
+    sec.appendChild(card);
+  }
+
   function renderOldBaseData(data) {
     const box = document.getElementById('oldBaseContainer');
     if (!box || !data) return;
     box.innerHTML = '';
 
+    const todayQ = data.todayQueue || [];
     const warm = data.warm || [];
     const longList = data.long || [];
     const onetime = data.onetime || [];
-    const contacted = data.contacted || [];
-    const remainingTotal = warm.length + longList.length + onetime.length;
+    const recent = data.recentContacted || [];
+    const archived = data.archivedContacted || [];
+    const postponed = data.postponed || [];
+    const reserveTotal = warm.length + longList.length + onetime.length;
+    const remainingTotal = todayQ.length + reserveTotal;
 
     const sub = document.getElementById('oldBaseSubtitle');
-    if (sub) sub.textContent = `Осталось: ${remainingTotal} · Написали: ${contacted.length}`;
+    if (sub) sub.textContent = `В плане: ${todayQ.length} · В резерве: ${reserveTotal} · Написали: ${recent.length + archived.length}`;
     const obSub = document.getElementById('oldBaseSubCount');
     if (obSub) obSub.textContent = remainingTotal > 0 ? `(${remainingTotal})` : '';
 
-    // Обновляем цифры на пилюлях-фильтрах
+    // 1. Блок «Писали за последние 7 дней» (сразу сверху — легко найти тех, кто ответил «через месяц» или «запишите»)
+    if (recent.length > 0) {
+      const hRec = document.createElement('div');
+      hRec.className = 'pot-group-title';
+      hRec.textContent = `Писали за последние 7 дней · ${recent.length}`;
+      box.appendChild(hRec);
+
+      const grpRec = document.createElement('div');
+      grpRec.className = 'ios-list-group';
+      recent.forEach(it => grpRec.appendChild(buildOldBaseRow(it, 'recent')));
+      box.appendChild(grpRec);
+    }
+
+    // 2. Блок «Отложено на месяц»
+    if (postponed.length > 0) {
+      const togP = document.createElement('button');
+      togP.type = 'button';
+      togP.className = 'pot-postponed-toggle';
+      togP.style.marginTop = '10px';
+      togP.innerHTML = `<span>Отложено на месяц (${postponed.length})</span><span>${oldBasePostponedExpanded ? '▴' : '▾'}</span>`;
+      togP.onclick = () => {
+        oldBasePostponedExpanded = !oldBasePostponedExpanded;
+        renderOldBaseData(oldBaseDataCache);
+      };
+      box.appendChild(togP);
+
+      if (oldBasePostponedExpanded) {
+        const grpP = document.createElement('div');
+        grpP.className = 'ios-list-group';
+        grpP.style.marginTop = '8px';
+        postponed.forEach(it => grpP.appendChild(buildOldBaseRow(it, 'postponed')));
+        box.appendChild(grpP);
+      }
+    }
+
+    // 3. Обновляем цифры на фильтрах резерва
     const pills = document.querySelectorAll('#oldBaseFilterRow .oldbase-filter-pill');
     pills.forEach(p => {
       const s = p.dataset.seg;
-      if (s === 'all') p.textContent = `Все (${remainingTotal})`;
-      else if (s === 'warm') p.textContent = `Постоянные 2–12м (${warm.length})`;
+      if (s === 'all') p.textContent = `Резерв (${reserveTotal})`;
+      else if (s === 'warm') p.textContent = `Постоянные (${warm.length})`;
       else if (s === 'long') p.textContent = `Давние 1+г (${longList.length})`;
       else if (s === 'onetime') p.textContent = `Разовые (${onetime.length})`;
     });
 
     const groups = [];
     if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'warm') && warm.length > 0) {
-      groups.push({ title: 'Бывшие постоянные · 2–12 мес. · ' + warm.length, items: warm });
+      groups.push({ title: 'В резерве · Постоянные 2–12 мес. · ' + warm.length, items: warm });
     }
     if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'long') && longList.length > 0) {
-      groups.push({ title: 'Давние постоянные · 1+ год · ' + longList.length, items: longList });
+      groups.push({ title: 'В резерве · Давние 1+ год · ' + longList.length, items: longList });
     }
     if ((oldBaseSegmentFilter === 'all' || oldBaseSegmentFilter === 'onetime') && onetime.length > 0) {
-      groups.push({ title: 'Разовые · 1–2 визита · ' + onetime.length, items: onetime });
+      groups.push({ title: 'В резерве · Разовые 1–2 визита · ' + onetime.length, items: onetime });
     }
 
     if (groups.length === 0) {
       const emp = document.createElement('div');
       emp.className = 'task-sec-done';
-      emp.style.textAlign = 'center';
-      emp.textContent = remainingTotal === 0 ? 'Вся старая база проработана' : 'В этой группе никого не осталось';
+      emp.style.cssText = 'text-align:center; margin-top:12px;';
+      emp.textContent = reserveTotal === 0 ? 'Вся старая база уже выдана в работу' : 'В этой группе никого не осталось';
       box.appendChild(emp);
     } else {
       groups.forEach(g => {
@@ -9061,16 +9199,18 @@
 
         const listGrp = document.createElement('div');
         listGrp.className = 'ios-list-group';
-        g.items.forEach(it => listGrp.appendChild(buildOldBaseRow(it, false)));
+        g.items.forEach(it => listGrp.appendChild(buildOldBaseRow(it, 'reserve')));
         box.appendChild(listGrp);
       });
     }
 
-    if (contacted.length > 0) {
+    // 4. Свёрнутый архив молчунов (старше 7 дней — туда уходят сами)
+    if (archived.length > 0) {
       const tog = document.createElement('button');
       tog.type = 'button';
       tog.className = 'pot-postponed-toggle';
-      tog.innerHTML = `<span>Уже написали (${contacted.length})</span><span>${oldBaseContactedExpanded ? '▴' : '▾'}</span>`;
+      tog.style.marginTop = '12px';
+      tog.innerHTML = `<span>Архив без ответа · 7+ дн. (${archived.length})</span><span>${oldBaseContactedExpanded ? '▴' : '▾'}</span>`;
       tog.onclick = () => {
         oldBaseContactedExpanded = !oldBaseContactedExpanded;
         renderOldBaseData(oldBaseDataCache);
@@ -9081,7 +9221,7 @@
         const grpC = document.createElement('div');
         grpC.className = 'ios-list-group';
         grpC.style.marginTop = '8px';
-        contacted.forEach(it => grpC.appendChild(buildOldBaseRow(it, true)));
+        archived.forEach(it => grpC.appendChild(buildOldBaseRow(it, 'archive')));
         box.appendChild(grpC);
       }
     }
@@ -9142,8 +9282,18 @@
     loadAndRenderVisitHistoryInto(cacheKey, cKey, activeItem.client || '', activeItem.contact || '', box);
   }
 
-  function buildOldBaseRow(item, isAlreadyContacted) {
-    const isExpanded = (expandedOldBaseRowNumber === item.rowNumber);
+  // mode: 'today' | 'reserve' | 'recent' | 'archive' | 'postponed'
+  function buildOldBaseRow(item, mode) {
+    if (mode === true) mode = 'recent';
+    if (mode === false || !mode) mode = 'reserve';
+    const isTodayMode = (mode === 'today');
+    const isAlreadyContacted = (mode === 'recent' || mode === 'archive');
+    const isPostponed = (mode === 'postponed');
+
+    const isExpanded = isTodayMode
+      ? (expandedOldBaseTodayRow === item.rowNumber)
+      : (expandedOldBaseRowNumber === item.rowNumber);
+
     const wrap = document.createElement('div');
     wrap.className = 'pot-item' + (isExpanded ? ' expanded' : '');
 
@@ -9155,10 +9305,9 @@
       const lMmYy = item.lastIsoDate.slice(5, 7) + '.' + item.lastIsoDate.slice(2, 4);
       periodLabel = fMmYy + '–' + lMmYy;
     }
-    const subParts = [];
+    const subParts = [`${item.visits} виз.`];
     if (item.master) subParts.push(item.master);
     if (periodLabel) subParts.push(periodLabel);
-    subParts.push(`${item.visits} виз.`);
 
     let rightText = '';
     if (isAlreadyContacted) {
@@ -9166,6 +9315,8 @@
         ? (item.actionIso.slice(8, 10) + '.' + item.actionIso.slice(5, 7))
         : '';
       rightText = actShort ? ('писали ' + actShort) : 'написали';
+    } else if (isPostponed) {
+      rightText = item.remindDateRu ? ('до ' + item.remindDateRu) : `${item.daysLeft || 30} дн.`;
     } else {
       const monthsAgo = Math.max(2, Math.round((item.daysPassed || 60) / 30));
       rightText = monthsAgo >= 12 ? `${(monthsAgo / 12).toFixed(1).replace('.0', '')} г.` : `${monthsAgo} мес.`;
@@ -9174,13 +9325,22 @@
     const row = document.createElement('div');
     row.className = 'pot-row';
     row.onclick = () => {
-      expandedOldBaseRowNumber = (expandedOldBaseRowNumber === item.rowNumber) ? null : item.rowNumber;
-      if (expandedOldBaseRowNumber !== openOldBaseHistRowNumber) openOldBaseHistRowNumber = null;
-      renderOldBaseData(oldBaseDataCache);
+      if (isTodayMode) {
+        expandedOldBaseTodayRow = (expandedOldBaseTodayRow === item.rowNumber) ? null : item.rowNumber;
+        if (expandedOldBaseTodayRow !== openOldBaseHistRowNumber) openOldBaseHistRowNumber = null;
+        renderOldBaseTodayCard(adminTasksCache);
+      } else {
+        expandedOldBaseRowNumber = (expandedOldBaseRowNumber === item.rowNumber) ? null : item.rowNumber;
+        if (expandedOldBaseRowNumber !== openOldBaseHistRowNumber) openOldBaseHistRowNumber = null;
+        renderOldBaseData(oldBaseDataCache);
+      }
     };
     row.innerHTML = `
       <div class="pot-row-main">
-        <div class="pot-name">${escapeHtmlText(item.client)}</div>
+        <div class="pot-name" style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span>${escapeHtmlText(item.client)}</span>
+          ${getOldBaseSegmentBadgeHtml(item.segment, item.wasPostponed)}
+        </div>
         <div class="pot-sub">${escapeHtmlText(subParts.join(' · '))}</div>
       </div>
       <div class="pot-row-right">
@@ -9210,8 +9370,17 @@
         };
       }
       infoLine.appendChild(contSpan);
+
+      const tplBtn = document.createElement('button');
+      tplBtn.type = 'button';
+      tplBtn.className = 'ios-btn-small';
+      tplBtn.style.cssText = 'padding:4px 8px; font-size:11.5px;';
+      tplBtn.textContent = 'Шаблон';
+      tplBtn.onclick = (e) => { e.stopPropagation(); openTemplatesModal(); };
+      infoLine.appendChild(tplBtn);
       drawer.appendChild(infoLine);
 
+      // История дат визитов
       const histCacheKey = item.canonicalKey || (item.client + '|' + (item.contact || ''));
       const isHistOpen = (openOldBaseHistRowNumber === item.rowNumber);
       const histBtn = document.createElement('button');
@@ -9221,7 +9390,6 @@
 
       const histBox = document.createElement('div');
       histBox.className = 'visit-hist-box' + (isHistOpen ? ' open' : '');
-
       histBtn.onclick = (e) => {
         e.stopPropagation();
         if (openOldBaseHistRowNumber === item.rowNumber) {
@@ -9241,6 +9409,7 @@
         loadAndRenderVisitHistoryInto(histCacheKey, item.canonicalKey || '', item.client, item.contact || '', histBox);
       }
 
+      // Мессенджеры (автоматически подставляют шаблон по цвету сегмента)
       const msgStrip = document.createElement('div');
       msgStrip.className = 'msg-channels-row';
       msgStrip.style.marginBottom = '10px';
@@ -9255,9 +9424,19 @@
       });
       drawer.appendChild(msgStrip);
 
+      // Кнопки действий (БЕЗ «Отказ»): Написала + Записать + Через месяц
       const actRow = document.createElement('div');
       actRow.className = 'pot-actions-primary';
-      if (isAlreadyContacted) actRow.style.gridTemplateColumns = '1fr';
+
+      if (!isAlreadyContacted) {
+        const btnDone = document.createElement('button');
+        btnDone.type = 'button';
+        btnDone.className = 'pot-btn pot-btn-primary';
+        btnDone.style.background = '#248A3D';
+        btnDone.textContent = '✓ Написала';
+        btnDone.onclick = (e) => { e.stopPropagation(); markOldBaseWrittenAction(item, btnDone); };
+        actRow.appendChild(btnDone);
+      }
 
       const btnBook = document.createElement('button');
       btnBook.type = 'button';
@@ -9266,16 +9445,28 @@
       btnBook.onclick = (e) => { e.stopPropagation(); openBookingFromOldBase(item); };
       actRow.appendChild(btnBook);
 
-      if (!isAlreadyContacted) {
-        const btnMsg = document.createElement('button');
-        btnMsg.type = 'button';
-        btnMsg.className = 'pot-btn pot-btn-neutral';
-        btnMsg.textContent = 'Написала';
-        btnMsg.onclick = (e) => { e.stopPropagation(); markOldBaseWrittenAction(item, btnMsg); };
-        actRow.appendChild(btnMsg);
+      if (isAlreadyContacted && !isPostponed) {
+        const btnPost = document.createElement('button');
+        btnPost.type = 'button';
+        btnPost.className = 'pot-btn pot-btn-subtle';
+        btnPost.textContent = 'Через месяц';
+        btnPost.onclick = (e) => { e.stopPropagation(); postponeOldBaseAction(item, btnPost); };
+        actRow.appendChild(btnPost);
       }
-
       drawer.appendChild(actRow);
+
+      if (!isAlreadyContacted && !isPostponed) {
+        const subRow = document.createElement('div');
+        subRow.style.marginTop = '8px';
+        const btnPost2 = document.createElement('button');
+        btnPost2.type = 'button';
+        btnPost2.className = 'pot-btn pot-btn-subtle';
+        btnPost2.style.width = '100%';
+        btnPost2.textContent = 'Через месяц';
+        btnPost2.onclick = (e) => { e.stopPropagation(); postponeOldBaseAction(item, btnPost2); };
+        subRow.appendChild(btnPost2);
+        drawer.appendChild(subRow);
+      }
     }
 
     wrap.appendChild(drawer);
@@ -9304,29 +9495,89 @@
     openModalWithHistory('newBookingModal');
   }
 
+  function removeItemFromOldBaseCaches(rowNumber, clientName) {
+    const matchFn = x => (x.rowNumber !== rowNumber && (!clientName || x.client !== clientName));
+    if (adminTasksCache && Array.isArray(adminTasksCache.oldBaseToday)) {
+      adminTasksCache.oldBaseToday = adminTasksCache.oldBaseToday.filter(matchFn);
+    }
+    if (oldBaseDataCache) {
+      ['todayQueue', 'warm', 'long', 'onetime', 'recentContacted', 'archivedContacted', 'postponed'].forEach(k => {
+        if (Array.isArray(oldBaseDataCache[k])) oldBaseDataCache[k] = oldBaseDataCache[k].filter(matchFn);
+      });
+    }
+  }
+
+  function recalcTasksBadgeNow() {
+    if (!adminTasksCache) return;
+    const tmrUnc = (adminTasksCache.tomorrowVisits || []).filter(x => x.visitStatus !== 'confirmed').length;
+    const revCnt = (adminTasksCache.reviewTasks || []).length;
+    const potNeed = ((adminTasksCache.poteryashki && adminTasksCache.poteryashki.active) || []).filter(x => !x.isContacted).length;
+    const obCnt = (adminTasksCache.oldBaseToday || []).length;
+    updatePoteryashkiTabBadge(tmrUnc + revCnt + potNeed + obCnt);
+  }
+
   function markOldBaseWrittenAction(item, btnEl) {
     if (isSavingInProgress) return;
     if (btnEl) setBtnState(btnEl, 'saved', '✓ Написала');
     const todayIso = getTodayIsoMskLocal();
 
+    removeItemFromOldBaseCaches(item.rowNumber, item.client);
+    item.status = 'Написали';
+    item.actionIso = todayIso;
+    item.daysSinceAction = 0;
+
+    if (adminTasksCache) {
+      adminTasksCache.oldBaseWrittenTodayCount = (Number(adminTasksCache.oldBaseWrittenTodayCount) || 0) + 1;
+      expandedOldBaseTodayRow = null;
+      renderOldBaseTodayCard(adminTasksCache);
+      recalcTasksBadgeNow();
+    }
     if (oldBaseDataCache) {
-      ['warm', 'long', 'onetime'].forEach(k => {
-        oldBaseDataCache[k] = (oldBaseDataCache[k] || []).filter(x => x.rowNumber !== item.rowNumber);
-      });
-      item.status = 'Написали';
-      item.actionIso = todayIso;
-      oldBaseDataCache.contacted = [item].concat(oldBaseDataCache.contacted || []);
+      oldBaseDataCache.recentContacted = [item].concat(oldBaseDataCache.recentContacted || []);
       expandedOldBaseRowNumber = null;
       renderOldBaseData(oldBaseDataCache);
     }
-    showToast('✓ Перенесено в «Уже написали»');
+    showToast('✓ Отмечено: написали');
 
     enqueueBgSync(
       (done, fail) => {
         google.script.run
           .withSuccessHandler(done)
           .withFailureHandler(fail)
-          .markOldBaseContacted(item.rowNumber);
+          .markOldBaseContacted(item.rowNumber, item.client);
+      },
+      null
+    );
+  }
+
+  function postponeOldBaseAction(item, btnEl) {
+    if (isSavingInProgress) return;
+    if (btnEl) setBtnState(btnEl, 'saved', '✓ Через месяц');
+    const todayIso = getTodayIsoMskLocal();
+
+    removeItemFromOldBaseCaches(item.rowNumber, item.client);
+    item.status = 'Отложено';
+    item.actionIso = todayIso;
+    item.daysLeft = 30;
+
+    if (adminTasksCache) {
+      expandedOldBaseTodayRow = null;
+      renderOldBaseTodayCard(adminTasksCache);
+      recalcTasksBadgeNow();
+    }
+    if (oldBaseDataCache) {
+      oldBaseDataCache.postponed = [item].concat(oldBaseDataCache.postponed || []);
+      expandedOldBaseRowNumber = null;
+      renderOldBaseData(oldBaseDataCache);
+    }
+    showToast('✓ Напомнит через месяц');
+
+    enqueueBgSync(
+      (done, fail) => {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(fail)
+          .postponeOldBaseClient(item.rowNumber, item.client);
       },
       null
     );
