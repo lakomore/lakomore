@@ -333,6 +333,41 @@
     color: #fff;
   }
   .code-chip:active { background: #48484A; color: #fff; }
+  .sum-chip-prev {
+    background: rgba(48, 209, 88, 0.14);
+    border-color: rgba(48, 209, 88, 0.42);
+    color: #7ee89a;
+  }
+  .sum-chip-prev.active {
+    background: rgba(48, 209, 88, 0.28);
+    border-color: var(--ios-green);
+    color: #fff;
+  }
+  .sum-chip-promo {
+    background: rgba(212, 175, 55, 0.16);
+    border-color: rgba(251, 230, 155, 0.48);
+    color: var(--gold-light);
+  }
+  .sum-chip-promo.active {
+    background: rgba(212, 175, 55, 0.3);
+    border-color: var(--gold-light);
+    color: #fff;
+  }
+  .cc-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cc-stat-cell {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--ios-separator);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .cc-stat-lbl { font-size: 10.5px; color: var(--ios-muted); margin-bottom: 2px; }
+  .cc-stat-val { font-size: 14px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 
   /* Карточка выплат */
   .payout-card {
@@ -3097,7 +3132,8 @@
     <div id="sumInputBlock">
       <div class="field">
         <label id="paidSumLabel">Сумма оплаты (₽)</label>
-        <input type="number" class="ios-input" id="visitSumInput" placeholder="2500">
+        <input type="number" class="ios-input" id="visitSumInput" placeholder="2500" oninput="syncQuickSumChipsActive()">
+        <div id="quickSumChipsRow" class="code-chips-row" style="margin-top:7px; display:none;"></div>
       </div>
 
       <!-- Простой переключатель скидки от студии -->
@@ -3319,6 +3355,7 @@
     </div>
 
     <button type="button" class="ios-btn ios-btn-green" id="btnSaveVisitEdit" onclick="submitEditVisitAction()">Сохранить</button>
+    <button type="button" class="ios-btn ios-btn-ghost" style="margin-bottom:8px; color:#8ec8ff;" onclick="openMergeFromActiveVisit()">Склеить / сменить фамилию по всей базе</button>
     <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('editVisitModal')">Отмена</button>
   </div>
 </div>
@@ -3422,6 +3459,80 @@
   </div>
 </div>
 
+<!-- ОКНО 10: СКЛЕЙКА / ПЕРЕИМЕНОВАНИЕ КЛИЕНТА ПО ВСЕЙ БАЗЕ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="mergeClientModal">
+  <div class="ios-modal" style="max-width:440px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h3 style="margin:0;">Склеить / сменить фамилию</h3>
+      <button type="button" class="ios-btn-small" onclick="closeModal('mergeClientModal')">✕</button>
+    </div>
+    <div style="font-size:12.5px; color:var(--ios-muted); margin-bottom:12px; line-height:1.4;">
+      Заменит старое имя во всех листах с 2023 года и объединит историю с новым клиентом.
+    </div>
+
+    <div class="field ac-wrap">
+      <label>1. Кого заменить (старая фамилия / дубль)</label>
+      <input type="text" class="ios-input" id="mergeSourceInput" placeholder="Начните вводить имя или телефон..." autocomplete="off" oninput="onMergeSearchInput('source')" onfocus="onMergeSearchInput('source')">
+      <div class="ac-dropdown" id="mergeSourceDropdown"></div>
+      <div id="mergeSourcePickedInfo" style="font-size:11.5px; color:var(--ios-muted); margin-top:4px; display:none;"></div>
+    </div>
+
+    <div class="field ac-wrap">
+      <label>2. В кого объединить (новое имя / фамилия)</label>
+      <input type="text" class="ios-input" id="mergeTargetInput" placeholder="Выберите клиента или введите новое имя..." autocomplete="off" oninput="onMergeSearchInput('target')" onfocus="onMergeSearchInput('target')">
+      <div class="ac-dropdown" id="mergeTargetDropdown"></div>
+      <div id="mergeTargetPickedInfo" style="font-size:11.5px; color:var(--ios-green); margin-top:4px; display:none;"></div>
+    </div>
+
+    <div class="field">
+      <label>3. Общий контакт (оставить во всех строках)</label>
+      <input type="text" class="ios-input" id="mergeTargetContactInput" placeholder="+7 999 000-00-00 или vk.com/..." oninput="resetMergePreviewState()">
+    </div>
+
+    <div class="mk-toggle-row discount-toggle active" id="mergeUpdateContactToggle" onclick="toggleMergeUpdateContact()">
+      <span class="mk-toggle-label" style="font-size:13px;">Обновить контакт во всех старых строках</span>
+      <span class="mk-toggle-pill"></span>
+    </div>
+
+    <div id="mergePreviewBox" style="display:none; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:11px 12px; margin-bottom:10px; font-size:12.5px; line-height:1.45; color:#EBEBF0;"></div>
+
+    <button type="button" class="ios-btn ios-btn-blue" id="btnPreviewMerge" onclick="runPreviewMergeClient()">Проверить, что изменится</button>
+    <button type="button" class="ios-btn ios-btn-green" id="btnConfirmMerge" style="display:none; background:#248A3D; border-color:transparent;" onclick="runExecuteMergeClient()">Склеить и обновить базу</button>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('mergeClientModal')">Закрыть</button>
+  </div>
+</div>
+
+<!-- ОКНО 11: ЕДИНАЯ КАРТОЧКА КЛИЕНТА ИЗ ПОИСКА В СТУДИИ (АДМИН / ЛИДА) -->
+<div class="backdrop" id="clientCardModal">
+  <div class="ios-modal" style="max-width:440px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+      <div style="min-width:0; flex:1;">
+        <h3 id="ccModalTitle" style="margin:0 0 3px; word-break:break-word;">Клиент</h3>
+        <div id="ccModalContact" style="font-size:12.5px; color:#EBEBF0; font-weight:500; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+      </div>
+      <button type="button" class="ios-btn-small" onclick="closeModal('clientCardModal')">✕</button>
+    </div>
+
+    <div id="ccNextBookingBanner" style="display:none; background:rgba(10, 132, 255, 0.14); border:1px solid rgba(10, 132, 255, 0.38); border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:12.5px; color:#8ec8ff;"></div>
+
+    <div id="ccStatsWrap" style="margin-bottom:10px;"></div>
+
+    <div class="admin-tools-card" style="padding:10px; margin-bottom:10px;">
+      <div style="font-size:11.5px; color:var(--ios-muted); margin-bottom:7px;">Быстрая связь</div>
+      <div id="ccMessengerRow" class="msg-channels-row"></div>
+    </div>
+
+    <div style="font-size:12px; font-weight:600; color:var(--ios-muted); margin-bottom:5px;" id="ccHistoryHeading">История визитов</div>
+    <div id="ccHistoryBox" class="visit-hist-box open" style="max-height:200px;"></div>
+
+    <div class="pot-actions-primary" style="margin-bottom:8px;">
+      <button type="button" class="pot-btn pot-btn-primary" id="ccBtnBook" onclick="bookFromClientCardModal()">＋ Записать</button>
+      <button type="button" class="pot-btn pot-btn-neutral" id="ccBtnMerge" onclick="mergeFromClientCardModal()">Склеить / имя</button>
+    </div>
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('clientCardModal')">Закрыть</button>
+  </div>
+</div>
+
 <!-- ИНТЕРАКТИВНАЯ ПЛАШКА БЫСТРОЙ ОТМЕТКИ ПОСЛЕ МЕССЕНДЖЕРА -->
 <div id="quickMarkBar" class="quick-mark-bar">
   <span id="quickMarkText" class="quick-mark-text">Отметить, что написала?</span>
@@ -3448,12 +3559,12 @@
   const DEFAULT_MSG_TEMPLATES = {
     reminder: "{имя}, здравствуйте! 🤍 Напоминаем о записи {дата} в {время} к {мастер} в студию «Лакоморье» 💅 Подтвердите, пожалуйста, визит ✨",
     poteryashka: "{имя}, здравствуйте! 🤍 Это студия «Лакоморье». Прошло чуть больше месяца после визита к {мастер} — надеемся, покрытие отлично носилось 💅 Подобрать удобное время?",
-    poteryashkaFinal: "{имя}, здравствуйте! 🤍 Это студия «Лакоморье». До конца недели для вас ещё действует комплимент — скидка 50% на маникюр у любого мастера ✨ Будем рады вас видеть 💅 Подобрать удобное время?",
+    poteryashkaFinal: "{имя}, здравствуйте! 🤍 Это студия «Лакоморье». Снова открыли для вас скидку 50% на маникюр у любого мастера ✨ Записаться можно до конца недели — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
     review: "{имя}, здравствуйте! 🤍 Спасибо за визит к {мастер} в студию «Лакоморье» ✨ Будем очень благодарны за пару честных слов на Яндекс Картах — подарим 300 ₽ на следующий маникюр 🎁 {ссылка}",
     reviewLink: YANDEX_REVIEWS_DEFAULT_URL,
-    oldBaseWarm: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?",
-    oldBaseLong: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?",
-    oldBaseOneTime: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Предложение действует 10 дней 💅 Подобрать удобное время?"
+    oldBaseWarm: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
+    oldBaseLong: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
+    oldBaseOneTime: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?"
   };
 
   let tasksSubView = 'today'; // 'today' | 'oldbase'
@@ -3610,6 +3721,11 @@
   const adminDaysOffCacheByMode = {};
   let poteryashkiDataCache = null;
   let potPostponedExpanded = false;
+  let potWaitingExpanded = false;
+  let masterTopSums30d = [];
+  let studioMasterTopSumsMap = {};
+  let activeClientCardObj = null;
+  const clientCardSummaryCache = {};
   let expandedPotRowNumber = null;
   const btnResetTimers = new WeakMap();
 
@@ -3878,6 +3994,10 @@
     expandedOldBaseRowNumber = null;
     openOldBaseHistRowNumber = null;
     Object.keys(visitHistoryCache).forEach(k => delete visitHistoryCache[k]);
+    Object.keys(clientCardSummaryCache).forEach(k => delete clientCardSummaryCache[k]);
+    potWaitingExpanded = false;
+    masterTopSums30d = [];
+    studioMasterTopSumsMap = {};
     tasksSubView = 'today';
     oldBaseSegmentFilter = 'all';
     oldBaseContactedExpanded = false;
@@ -3964,6 +4084,8 @@
     closeModal('templatesModal');
     closeModal('deleteReasonModal');
     closeModal('advanceModal');
+    closeModal('mergeClientModal');
+    closeModal('clientCardModal');
     hideQuickMarkBar();
     showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
   }
@@ -3989,8 +4111,10 @@
 
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.ac-wrap')) {
-          const dd = document.getElementById('clientAcDropdown');
-          if (dd) dd.style.display = 'none';
+          ['clientAcDropdown', 'mergeSourceDropdown', 'mergeTargetDropdown'].forEach(id => {
+            const dd = document.getElementById(id);
+            if (dd) dd.style.display = 'none';
+          });
         }
       });
 
@@ -4395,6 +4519,7 @@
     status.style.display = 'none';
     feedDays = data.days || [];
     salaryMonthsData = data.salaryMonths || [];
+    masterTopSums30d = Array.isArray(data.masterTopSums) ? data.masterTopSums : [];
     daysOffCalData = data.daysOffCalendar || null;
     calendarBusyMap = data.calendarBusyMap || {};
     const curSheetForBusy = document.getElementById('sheetSelect').value;
@@ -4976,14 +5101,23 @@
     }
 
     if (waitingReply.length > 0) {
-      const h2 = document.createElement('div');
-      h2.className = 'pot-group-title';
-      h2.textContent = 'Ждём ответа · ' + waitingReply.length;
-      box.appendChild(h2);
-      const grp2 = document.createElement('div');
-      grp2.className = 'ios-list-group';
-      waitingReply.forEach(item => grp2.appendChild(buildPoteryashkaRow(item)));
-      box.appendChild(grp2);
+      const toggleWaitBtn = document.createElement('button');
+      toggleWaitBtn.type = 'button';
+      toggleWaitBtn.className = 'pot-postponed-toggle';
+      toggleWaitBtn.style.marginTop = needWrite.length > 0 ? '10px' : '0';
+      toggleWaitBtn.innerHTML = `<span>Ждём ответа (${waitingReply.length})</span><span>${potWaitingExpanded ? '▴' : '▾'}</span>`;
+      toggleWaitBtn.onclick = () => {
+        potWaitingExpanded = !potWaitingExpanded;
+        renderPoteryashkiData(poteryashkiDataCache);
+      };
+      box.appendChild(toggleWaitBtn);
+
+      if (potWaitingExpanded) {
+        const grp2 = document.createElement('div');
+        grp2.className = 'ios-list-group';
+        waitingReply.forEach(item => grp2.appendChild(buildPoteryashkaRow(item)));
+        box.appendChild(grp2);
+      }
     }
 
     if (postponedList.length > 0) {
@@ -5100,12 +5234,14 @@
       infoLine.appendChild(contSpan);
       drawer.appendChild(infoLine);
 
-      const stageHint = document.createElement('div');
-      stageHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
-      stageHint.innerHTML = (stageNum >= 2)
-        ? 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)'
-        : 'Мягкое напоминание без скидки (на 60-й день придёт −50%)';
-      drawer.appendChild(stageHint);
+      if (!item.isContacted) {
+        const stageHint = document.createElement('div');
+        stageHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
+        stageHint.innerHTML = (stageNum >= 2)
+          ? 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)'
+          : 'Мягкое напоминание без скидки (на 60-й день придёт −50%)';
+        drawer.appendChild(stageHint);
+      }
 
       if (cleanNote) {
         const noteEl = document.createElement('div');
@@ -5114,48 +5250,66 @@
         drawer.appendChild(noteEl);
       }
 
-      const msgStrip = document.createElement('div');
-      msgStrip.className = 'msg-channels-row';
-      msgStrip.style.marginBottom = '10px';
-      const potMsgText = buildPoteryashkaMessageText(item);
-      renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
-        compact: true,
-        onChannelTap: () => {
-          if (stageNum >= 2) {
-            registerPromoSentSilently(item.client, item.contact, 'return50');
-          }
-          if (!item.isContacted) {
+      if (!item.isContacted) {
+        const msgStrip = document.createElement('div');
+        msgStrip.className = 'msg-channels-row';
+        msgStrip.style.marginBottom = '10px';
+        const potMsgText = buildPoteryashkaMessageText(item);
+        renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
+          compact: true,
+          onChannelTap: () => {
+            if (stageNum >= 2) {
+              registerPromoSentSilently(item.client, item.contact, 'return50');
+            }
             showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => potAction(null, item.rowNumber, 'contacted'));
           }
-        }
-      });
-      drawer.appendChild(msgStrip);
+        });
+        drawer.appendChild(msgStrip);
+      }
 
       const primaryRow = document.createElement('div');
-      primaryRow.className = 'pot-actions-primary';
+      primaryRow.className = item.isContacted ? '' : 'pot-actions-primary';
+      if (item.isContacted) primaryRow.style.marginBottom = '6px';
 
       const btnBook = document.createElement('button');
       btnBook.type = 'button';
       btnBook.className = 'pot-btn pot-btn-primary';
+      if (item.isContacted) btnBook.style.width = '100%';
       btnBook.textContent = 'Записать';
       btnBook.onclick = (e) => { e.stopPropagation(); openBookingFromPoteryashka(item); };
       primaryRow.appendChild(btnBook);
 
-      const btnMsg = document.createElement('button');
-      btnMsg.type = 'button';
-      btnMsg.className = 'pot-btn pot-btn-neutral';
-      btnMsg.textContent = item.isContacted ? 'Написала снова' : '✓ Написала';
-      btnMsg.onclick = (e) => { e.stopPropagation(); potAction(btnMsg, item.rowNumber, 'contacted'); };
-      primaryRow.appendChild(btnMsg);
+      if (!item.isContacted) {
+        const btnMsg = document.createElement('button');
+        btnMsg.type = 'button';
+        btnMsg.className = 'pot-btn pot-btn-neutral';
+        btnMsg.textContent = '✓ Написала';
+        btnMsg.onclick = (e) => { e.stopPropagation(); potAction(btnMsg, item.rowNumber, 'contacted'); };
+        primaryRow.appendChild(btnMsg);
+      }
       drawer.appendChild(primaryRow);
+
+      const secRowPot = document.createElement('div');
+      secRowPot.className = 'pot-actions-secondary';
+
+      const btnMergePot = document.createElement('button');
+      btnMergePot.type = 'button';
+      btnMergePot.className = 'pot-btn pot-btn-quiet';
+      btnMergePot.textContent = 'Склеить / имя';
+      btnMergePot.onclick = (e) => {
+        e.stopPropagation();
+        openMergeClientModal({ key: '', client: item.client, contact: item.contact || '' });
+      };
+      secRowPot.appendChild(btnMergePot);
 
       const btnStop = document.createElement('button');
       btnStop.type = 'button';
       btnStop.className = 'pot-btn pot-btn-quiet-danger';
-      btnStop.style.width = '100%';
-      btnStop.textContent = 'Отказ (в стоп-лист)';
+      btnStop.textContent = 'Отказ';
       btnStop.onclick = (e) => { e.stopPropagation(); potAction(btnStop, item.rowNumber, 'reject'); };
-      drawer.appendChild(btnStop);
+      secRowPot.appendChild(btnStop);
+
+      drawer.appendChild(secRowPot);
     }
 
     wrap.appendChild(drawer);
@@ -5670,6 +5824,10 @@
     if (!isStudioDiscountSelected) {
       document.getElementById('visitFullPriceInput').value = '';
     }
+    if (activeItem && !activeItem.sumLocked && !(IS_ADMIN && !IS_OWNER)) {
+      const mBase = activeItem.masterName || (activeItem.sheetName || document.getElementById('sheetSelect').value || '').replace(/^\d+\s+/, '');
+      renderQuickSumChipsForActiveItem(mBase);
+    }
   }
 
   function toggleStudioDiscountMode() {
@@ -5836,6 +5994,7 @@
         document.getElementById('sumLockedBlock').style.display = 'none';
         document.getElementById('visitSumInput').value = '';
         document.getElementById('visitFullPriceInput').value = '';
+        renderQuickSumChipsForActiveItem(masterBase);
       }
     }
 
@@ -7610,6 +7769,9 @@
         if (refreshBtn) refreshBtn.classList.remove('is-spinning');
         stEl.style.display = 'none';
         studioDataCache = data;
+        if (data && data.masterTopSumsByMaster) {
+          studioMasterTopSumsMap = data.masterTopSumsByMaster;
+        }
         if (data.messageTemplates) {
           messageTemplates = { ...DEFAULT_MSG_TEMPLATES, ...data.messageTemplates };
         }
@@ -7988,17 +8150,20 @@
       matchedClients.forEach(c => {
         const row = document.createElement('div');
         row.className = 'search-res-row';
+        const subBits = [];
+        if (c.visits > 0) subBits.push(c.visits + ' виз.');
+        if (c.lastMaster) subBits.push(c.lastMaster);
+        subBits.push(c.contact || 'Без контакта');
         row.innerHTML = `
           <div class="search-res-main">
             <div class="search-res-title">${escapeHtmlText(c.name)}</div>
-            <div class="search-res-sub">${escapeHtmlText(c.contact || 'Без контакта')}</div>
+            <div class="search-res-sub">${escapeHtmlText(subBits.join(' · '))}</div>
           </div>
-          <span class="search-res-tag">＋ Записать</span>
+          <span class="search-res-tag">Карточка ›</span>
         `;
         row.onclick = () => {
           clearStudioSearch();
-          const defSheet = document.getElementById('newBookMasterSelect').value || document.getElementById('sheetSelect').value;
-          openNewBookingModalPreset(defSheet, studioSelectedIso || '', '', '', c.name, c.contact || '');
+          openClientCardModal(c);
         };
         resBox.appendChild(row);
       });
@@ -8961,7 +9126,7 @@
     const btnDone = document.createElement('button');
     btnDone.type = 'button';
     btnDone.className = 'pipe-st-btn review-accent';
-    btnDone.textContent = '✓ Попросила';
+    btnDone.textContent = '✓ Написала';
     btnDone.onclick = (e) => { e.stopPropagation(); markReviewDoneAction(item, btnDone); };
     top.appendChild(btnDone);
     row.appendChild(top);
@@ -8973,7 +9138,7 @@
       compact: true,
       onChannelTap: () => {
         registerPromoSentSilently(item.client, item.contact, 'review');
-        showQuickMarkBar('Отметить: Попросила отзыв (' + item.client + ')?', '✓ Попросила', () => markReviewDoneAction(item, null));
+        showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => markReviewDoneAction(item, null));
       }
     });
     row.appendChild(msgRow);
@@ -9041,6 +9206,7 @@
         adminTasksCache = null;
         openOldBaseHistRowNumber = null;
         Object.keys(visitHistoryCache).forEach(k => delete visitHistoryCache[k]);
+        Object.keys(clientCardSummaryCache).forEach(k => delete clientCardSummaryCache[k]);
         setBtnState(btn, 'saved', '✓ Обновлено', 2000, 'Обновить базу');
         showToast(`✓ База обновлена (клиентов: ${res && res.clientsTotal ? res.clientsTotal : '—'})`);
         loadOldBaseAdmin(true);
@@ -9473,18 +9639,28 @@
       }
       drawer.appendChild(actRow);
 
+      const subRowOb = document.createElement('div');
+      subRowOb.className = (!isAlreadyContacted && !isPostponed) ? 'pot-actions-secondary' : '';
+      subRowOb.style.marginTop = '8px';
       if (!isAlreadyContacted && !isPostponed) {
-        const subRow = document.createElement('div');
-        subRow.style.marginTop = '8px';
         const btnPost2 = document.createElement('button');
         btnPost2.type = 'button';
-        btnPost2.className = 'pot-btn pot-btn-subtle';
-        btnPost2.style.width = '100%';
+        btnPost2.className = 'pot-btn pot-btn-quiet';
         btnPost2.textContent = 'Через месяц';
         btnPost2.onclick = (e) => { e.stopPropagation(); postponeOldBaseAction(item, btnPost2); };
-        subRow.appendChild(btnPost2);
-        drawer.appendChild(subRow);
+        subRowOb.appendChild(btnPost2);
       }
+      const btnMergeOb = document.createElement('button');
+      btnMergeOb.type = 'button';
+      btnMergeOb.className = 'pot-btn pot-btn-quiet';
+      if (isAlreadyContacted || isPostponed) btnMergeOb.style.width = '100%';
+      btnMergeOb.textContent = 'Склеить / имя';
+      btnMergeOb.onclick = (e) => {
+        e.stopPropagation();
+        openMergeClientModal({ key: item.canonicalKey || '', client: item.client, contact: item.contact || '' });
+      };
+      subRowOb.appendChild(btnMergeOb);
+      drawer.appendChild(subRowOb);
     }
 
     wrap.appendChild(drawer);
@@ -10170,6 +10346,539 @@
     note.className = 'an-footnote';
     note.textContent = 'Возвращаемость — доля визитов (старше 45 дн.), после которых клиентка вернулась в течение 60 дней. Сравнение текущего года и месяца с прошлым — за ровно такой же прошедший период.';
     content.appendChild(note);
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.13: ОКНО «СКЛЕИТЬ / СМЕНИТЬ ФАМИЛИЮ» ПО ВСЕЙ БАЗЕ (2023+)
+  // =========================================================================
+  let mergeAllClientsCache = null;
+  let mergeSourceSelected = null; // { key, client, contact }
+  let mergeTargetSelected = null; // { key, client, contact }
+  let mergeUpdateContactFlag = true;
+  let mergePreviewReady = false;
+
+  function normalizeFuzzyRuSearch(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/и/g, 'е')
+      .replace(/ы/g, 'е')
+      .replace(/о/g, 'а')
+      .trim();
+  }
+
+  function resetMergePreviewState() {
+    mergePreviewReady = false;
+    const prevBox = document.getElementById('mergePreviewBox');
+    const btnConf = document.getElementById('btnConfirmMerge');
+    const btnPrev = document.getElementById('btnPreviewMerge');
+    if (prevBox) { prevBox.style.display = 'none'; prevBox.innerHTML = ''; }
+    if (btnConf) { btnConf.style.display = 'none'; setBtnState(btnConf, 'idle', 'Склеить и обновить базу'); }
+    if (btnPrev) { btnPrev.style.display = 'inline-flex'; setBtnState(btnPrev, 'idle', 'Проверить, что изменится'); }
+  }
+
+  function toggleMergeUpdateContact() {
+    mergeUpdateContactFlag = !mergeUpdateContactFlag;
+    document.getElementById('mergeUpdateContactToggle').classList.toggle('active', mergeUpdateContactFlag);
+    resetMergePreviewState();
+  }
+
+  function openMergeFromActiveVisit() {
+    if (!activeItem) return;
+    closeModal('editVisitModal');
+    openMergeClientModal({
+      key: activeItem.clientCanonicalKey || '',
+      client: activeItem.client || '',
+      contact: activeItem.contact || ''
+    });
+  }
+
+  function openMergeClientModal(prefillSource) {
+    if (!IS_ADMIN) return;
+    mergeSourceSelected = null;
+    mergeTargetSelected = null;
+    mergeUpdateContactFlag = true;
+    document.getElementById('mergeUpdateContactToggle').classList.add('active');
+    document.getElementById('mergeSourceInput').value = '';
+    document.getElementById('mergeTargetInput').value = '';
+    document.getElementById('mergeTargetContactInput').value = '';
+    document.getElementById('mergeSourcePickedInfo').style.display = 'none';
+    document.getElementById('mergeTargetPickedInfo').style.display = 'none';
+    document.getElementById('mergeSourceDropdown').style.display = 'none';
+    document.getElementById('mergeTargetDropdown').style.display = 'none';
+    resetMergePreviewState();
+
+    if (prefillSource && prefillSource.client) {
+      mergeSourceSelected = {
+        key: prefillSource.key || '',
+        client: prefillSource.client,
+        contact: prefillSource.contact || ''
+      };
+      document.getElementById('mergeSourceInput').value = prefillSource.client;
+      const infoEl = document.getElementById('mergeSourcePickedInfo');
+      infoEl.textContent = prefillSource.contact ? ('Контакт: ' + prefillSource.contact) : 'Выбрано из карточки';
+      infoEl.style.display = 'block';
+      if (prefillSource.contact) {
+        document.getElementById('mergeTargetContactInput').value = prefillSource.contact;
+      }
+    }
+
+    openModalWithHistory('mergeClientModal');
+
+    if (!mergeAllClientsCache) {
+      google.script.run
+        .withSuccessHandler(res => {
+          mergeAllClientsCache = (res && Array.isArray(res.clients)) ? res.clients : [];
+          if (mergeSourceSelected && !mergeSourceSelected.key && mergeSourceSelected.client) {
+            const low = mergeSourceSelected.client.toLowerCase();
+            const found = mergeAllClientsCache.find(c => c.client.toLowerCase() === low);
+            if (found) {
+              mergeSourceSelected.key = found.key;
+              if (!mergeSourceSelected.contact && found.contact) {
+                mergeSourceSelected.contact = found.contact;
+                if (!document.getElementById('mergeTargetContactInput').value) {
+                  document.getElementById('mergeTargetContactInput').value = found.contact;
+                }
+              }
+            }
+          }
+        })
+        .withFailureHandler(() => { mergeAllClientsCache = []; })
+        .getAllClientsForMergeSearch();
+    }
+  }
+
+  function onMergeSearchInput(side) {
+    const isSrc = (side === 'source');
+    const inp = document.getElementById(isSrc ? 'mergeSourceInput' : 'mergeTargetInput');
+    const dd = document.getElementById(isSrc ? 'mergeSourceDropdown' : 'mergeTargetDropdown');
+    const infoEl = document.getElementById(isSrc ? 'mergeSourcePickedInfo' : 'mergeTargetPickedInfo');
+
+    if (isSrc) {
+      if (mergeSourceSelected && mergeSourceSelected.client !== inp.value.trim()) {
+        mergeSourceSelected = null;
+        infoEl.style.display = 'none';
+      }
+    } else {
+      if (mergeTargetSelected && mergeTargetSelected.client !== inp.value.trim()) {
+        mergeTargetSelected = null;
+        infoEl.style.display = 'none';
+      }
+    }
+    resetMergePreviewState();
+
+    const q = inp.value.trim().toLowerCase();
+    const list = mergeAllClientsCache || [];
+    if (q.length < 2 || list.length === 0) {
+      dd.style.display = 'none';
+      return;
+    }
+
+    const qFuzzy = normalizeFuzzyRuSearch(q);
+    const qDigits = q.replace(/\D/g, '');
+    const matches = list.filter(c => {
+      const nameLow = c.client.toLowerCase();
+      if (nameLow.indexOf(q) !== -1) return true;
+      if (qFuzzy.length >= 3 && normalizeFuzzyRuSearch(c.client).indexOf(qFuzzy) !== -1) return true;
+      if (c.contact) {
+        if (c.contact.toLowerCase().indexOf(q) !== -1) return true;
+        if (qDigits.length >= 4 && c.contact.replace(/\D/g, '').indexOf(qDigits) !== -1) return true;
+      }
+      return false;
+    }).slice(0, 10);
+
+    if (matches.length === 0) {
+      dd.style.display = 'none';
+      return;
+    }
+
+    dd.innerHTML = '';
+    matches.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'ac-item';
+      const lastYr = item.lastVisitIso ? (item.lastVisitIso.slice(5, 7) + '.' + item.lastVisitIso.slice(2, 4)) : '';
+      const subBits = [item.visits + ' виз.'];
+      if (item.lastMaster) subBits.push(item.lastMaster);
+      if (lastYr) subBits.push(lastYr);
+      if (item.contact) subBits.push(item.contact);
+      row.innerHTML = `
+        <div style="min-width:0; flex:1;">
+          <div class="ac-name">${escapeHtmlText(item.client)}</div>
+          <div style="font-size:11.5px; color:var(--ios-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtmlText(subBits.join(' · '))}</div>
+        </div>
+      `;
+      row.onclick = () => {
+        inp.value = item.client;
+        dd.style.display = 'none';
+        if (isSrc) {
+          mergeSourceSelected = { key: item.key, client: item.client, contact: item.contact || '' };
+          infoEl.textContent = `Выбрано: ${item.visits} виз.${item.contact ? (' · ' + item.contact) : ''}`;
+          infoEl.style.display = 'block';
+          const contInp = document.getElementById('mergeTargetContactInput');
+          if (!contInp.value.trim() && item.contact) contInp.value = item.contact;
+        } else {
+          mergeTargetSelected = { key: item.key, client: item.client, contact: item.contact || '' };
+          infoEl.textContent = `Объединим с существующей карточкой (${item.visits} виз.)`;
+          infoEl.style.display = 'block';
+          const contInp = document.getElementById('mergeTargetContactInput');
+          if (item.contact) contInp.value = item.contact;
+        }
+        resetMergePreviewState();
+      };
+      dd.appendChild(row);
+    });
+    dd.style.display = 'block';
+  }
+
+  function buildMergePayloadFromModal() {
+    const srcInputVal = document.getElementById('mergeSourceInput').value.trim();
+    const tgtInputVal = document.getElementById('mergeTargetInput').value.trim();
+    const tgtContVal = document.getElementById('mergeTargetContactInput').value.trim();
+
+    const srcObj = (mergeSourceSelected && mergeSourceSelected.client === srcInputVal)
+      ? mergeSourceSelected
+      : { key: '', client: srcInputVal, contact: '' };
+
+    const tgtObj = {
+      key: (mergeTargetSelected && mergeTargetSelected.client === tgtInputVal) ? mergeTargetSelected.key : '',
+      client: tgtInputVal,
+      contact: tgtContVal
+    };
+    return { srcObj, tgtObj, updateContact: mergeUpdateContactFlag };
+  }
+
+  function runPreviewMergeClient() {
+    if (!IS_ADMIN || isSavingInProgress) return;
+    const { srcObj, tgtObj, updateContact } = buildMergePayloadFromModal();
+    if (!srcObj.client) { alert('Выберите клиента, которого нужно заменить.'); return; }
+    if (!tgtObj.client) { alert('Введите новое имя или выберите клиента для объединения.'); return; }
+
+    const btn = document.getElementById('btnPreviewMerge');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Ищу записи...', 0, 'Проверить, что изменится');
+
+    google.script.run
+      .withSuccessHandler(res => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Проверить снова');
+        const box = document.getElementById('mergePreviewBox');
+        const btnConf = document.getElementById('btnConfirmMerge');
+
+        const totalAll = (res.totalSheetRows || 0) + (res.potCount || 0) + (res.oldBaseCount || 0) + (res.stopCount || 0);
+        if (totalAll === 0) {
+          box.innerHTML = `<div style="color:var(--ios-orange); font-weight:600;">Строк для замены не найдено.</div><div style="color:var(--ios-muted); margin-top:4px;">Проверьте написание старого имени или выберите клиента из выпадающего списка.</div>`;
+          box.style.display = 'block';
+          btnConf.style.display = 'none';
+          mergePreviewReady = false;
+          return;
+        }
+
+        const sheetsHtml = (res.bySheet || []).map(s => `${escapeHtmlText(s.sheetName)} (${s.count})`).join(', ');
+        const namesHtml = (res.matchedNames || []).slice(0, 6).map(n => `«${escapeHtmlText(n)}»`).join(', ');
+        const extraLists = [];
+        if (res.oldBaseCount > 0) extraLists.push('Старая база (' + res.oldBaseCount + ')');
+        if (res.potCount > 0) extraLists.push('Потеряшки (' + res.potCount + ')');
+        if (res.stopCount > 0) extraLists.push('Стоп-лист (' + res.stopCount + ')');
+
+        const activeNote = res.targetIsActive
+          ? `<div style="color:var(--ios-green); margin-top:6px;">✓ У «${escapeHtmlText(res.targetName)}» есть недавние или будущие визиты — после склейки старая карточка исчезнет из Старой базы и Потеряшек.</div>`
+          : `<div style="color:var(--ios-muted); margin-top:6px;">История визитов объединится в одну карточку «${escapeHtmlText(res.targetName)}».</div>`;
+
+        box.innerHTML = `
+          <div style="font-weight:700; color:#fff; margin-bottom:5px;">Найдено записей в расписании: ${res.totalSheetRows}</div>
+          ${sheetsHtml ? `<div style="color:var(--ios-muted); font-size:12px;">Листы: ${sheetsHtml}</div>` : ''}
+          ${namesHtml ? `<div style="color:var(--ios-muted); font-size:12px; margin-top:3px;">Заменятся имена: ${namesHtml}</div>` : ''}
+          ${extraLists.length ? `<div style="color:var(--ios-muted); font-size:12px; margin-top:3px;">Также обновится: ${escapeHtmlText(extraLists.join(', '))}</div>` : ''}
+          <div style="margin-top:6px; color:#fff;">Станет: <b>${escapeHtmlText(res.targetName)}</b>${res.targetContact ? (' · ' + escapeHtmlText(res.targetContact)) : ''}</div>
+          ${activeNote}
+        `;
+        box.style.display = 'block';
+        btnConf.style.display = 'inline-flex';
+        setBtnState(btnConf, 'idle', `Склеить (${res.totalSheetRows} зап.)`);
+        mergePreviewReady = true;
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Проверить, что изменится');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .previewMergeClientServer(srcObj, tgtObj, updateContact);
+  }
+
+  function runExecuteMergeClient() {
+    if (!IS_ADMIN || isSavingInProgress || !mergePreviewReady) return;
+    const { srcObj, tgtObj, updateContact } = buildMergePayloadFromModal();
+    const btn = document.getElementById('btnConfirmMerge');
+    isSavingInProgress = true;
+    setBtnState(btn, 'loading', 'Объединяю и пересобираю базу...', 0, 'Склеить и обновить базу');
+
+    google.script.run
+      .withSuccessHandler(res => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'saved', '✓ Склеено');
+        mergeAllClientsCache = null;
+        oldBaseDataCache = null;
+        adminTasksCache = null;
+        poteryashkiDataCache = null;
+        studioDataCache = null;
+        clientDirectory = [];
+        Object.keys(feedCacheBySheet).forEach(k => delete feedCacheBySheet[k]);
+        Object.keys(visitHistoryCache).forEach(k => delete visitHistoryCache[k]);
+        showToast(`✓ Объединено: ${srcObj.client} → ${tgtObj.client} (${res && res.updatedRows ? res.updatedRows : 0} зап.)`, 3400);
+        setTimeout(() => {
+          closeModal('mergeClientModal');
+          if (document.getElementById('visitModal').classList.contains('active')) {
+            closeModal('visitModal');
+          }
+          refreshActiveView(false);
+        }, 420);
+      })
+      .withFailureHandler(e => {
+        isSavingInProgress = false;
+        setBtnState(btn, 'idle', 'Склеить и обновить базу');
+        alert(e && e.message ? e.message : String(e));
+      })
+      .executeMergeClientServer(srcObj, tgtObj, updateContact);
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.14: ДИНАМИЧЕСКИЕ ЧИПЫ ПОПУЛЯРНЫХ СУММ (30 ДН. ПО МАСТЕРУ + ПРОШЛАЯ КЛИЕНТА)
+  // И ЕДИНАЯ КАРТОЧКА КЛИЕНТА ИЗ ПОИСКА В СТУДИИ
+  // =========================================================================
+  function getTopSumsForMasterName(masterBase) {
+    const clean = String(masterBase || '').trim().replace(/^\d+\s+/, '');
+    if (clean && studioMasterTopSumsMap && Array.isArray(studioMasterTopSumsMap[clean]) && studioMasterTopSumsMap[clean].length > 0) {
+      return studioMasterTopSumsMap[clean];
+    }
+    const low = clean.toLowerCase();
+    if (low && studioMasterTopSumsMap) {
+      for (const k in studioMasterTopSumsMap) {
+        if (k.toLowerCase() === low && Array.isArray(studioMasterTopSumsMap[k]) && studioMasterTopSumsMap[k].length > 0) {
+          return studioMasterTopSumsMap[k];
+        }
+      }
+    }
+    if (Array.isArray(masterTopSums30d) && masterTopSums30d.length > 0) return masterTopSums30d;
+    return [];
+  }
+
+  function renderQuickSumChipsForActiveItem(masterBase) {
+    const row = document.getElementById('quickSumChipsRow');
+    if (!row) return;
+    row.innerHTML = '';
+    if (!activeItem || activeItem.sumLocked || (IS_ADMIN && !IS_OWNER)) {
+      row.style.display = 'none';
+      return;
+    }
+
+    const clientPrev = Math.round(Number(activeItem.clientLastPaid) || 0);
+    const masterTop = getTopSumsForMasterName(masterBase);
+    const hasHalfPromo = !!(activeItem.isFifthVisit || /возврат\s*[-–—]\s*50%/i.test(activeItem.comment || ''));
+
+    const chips = [];
+    const seenSums = new Set();
+
+    // Если активна скидка -50% (5-й визит или Возврат -50%) — первым даём умный чип -50% от прошлой/частой цены
+    if (isStudioDiscountSelected && hasHalfPromo) {
+      const baseFull = clientPrev > 0 ? clientPrev : (masterTop[0] || 2500);
+      const halfVal = Math.round(baseFull / 2);
+      chips.push({
+        label: `${halfVal.toLocaleString('ru-RU')} / ${baseFull.toLocaleString('ru-RU')} (−50%)`,
+        paidVal: halfVal,
+        fullVal: baseFull,
+        cls: 'sum-chip-promo'
+      });
+    }
+
+    if (clientPrev >= 300) {
+      seenSums.add(clientPrev);
+      chips.push({
+        label: `Прошлая: ${clientPrev.toLocaleString('ru-RU')} ₽`,
+        paidVal: clientPrev,
+        fullVal: 0,
+        cls: 'sum-chip-prev'
+      });
+    }
+
+    for (let i = 0; i < masterTop.length; i++) {
+      const s = Math.round(Number(masterTop[i]) || 0);
+      if (s < 300 || seenSums.has(s)) continue;
+      seenSums.add(s);
+      chips.push({
+        label: `${s.toLocaleString('ru-RU')} ₽`,
+        paidVal: s,
+        fullVal: 0,
+        cls: ''
+      });
+      if (chips.length >= 5) break;
+    }
+
+    if (chips.length === 0) {
+      row.style.display = 'none';
+      return;
+    }
+
+    chips.forEach(ch => {
+      const el = document.createElement('span');
+      el.className = 'code-chip' + (ch.cls ? (' ' + ch.cls) : '');
+      el.textContent = ch.label;
+      el.dataset.paid = String(ch.paidVal);
+      el.dataset.full = String(ch.fullVal || 0);
+      el.onclick = () => {
+        document.getElementById('visitSumInput').value = String(ch.paidVal);
+        if (ch.fullVal > 0 && isStudioDiscountSelected) {
+          document.getElementById('visitFullPriceInput').value = String(ch.fullVal);
+        }
+        syncQuickSumChipsActive();
+      };
+      row.appendChild(el);
+    });
+
+    row.style.display = 'flex';
+    syncQuickSumChipsActive();
+  }
+
+  function syncQuickSumChipsActive() {
+    const row = document.getElementById('quickSumChipsRow');
+    if (!row) return;
+    const curVal = document.getElementById('visitSumInput').value.trim();
+    row.querySelectorAll('.code-chip').forEach(ch => {
+      ch.classList.toggle('active', curVal !== '' && ch.dataset.paid === curVal);
+    });
+  }
+
+  // --- ЕДИНАЯ КАРТОЧКА КЛИЕНТА ИЗ ПОИСКА В «СТУДИИ» ---
+  function openClientCardModal(clientObj) {
+    if (!IS_ADMIN || !clientObj) return;
+    activeClientCardObj = {
+      key: clientObj.key || '',
+      client: clientObj.name || clientObj.client || '',
+      contact: clientObj.contact || '',
+      lastMaster: clientObj.lastMaster || ''
+    };
+
+    document.getElementById('ccModalTitle').textContent = activeClientCardObj.client || 'Клиент';
+    const parsedC = parseClientContactSmart(activeClientCardObj.client, activeClientCardObj.contact);
+    const contDisp = parsedC.phoneDisplay || (parsedC.tgUser ? ('@' + parsedC.tgUser) : (parsedC.vkHandle ? ('vk.com/' + parsedC.vkHandle) : (parsedC.raw || 'Контакт не указан')));
+    const contEl = document.getElementById('ccModalContact');
+    contEl.textContent = contDisp;
+    contEl.onclick = () => {
+      if (parsedC.phoneClean || parsedC.raw) {
+        copyTextToClipboard(parsedC.phoneClean ? ('+' + parsedC.phoneClean) : parsedC.raw);
+        showToast('✓ Контакт скопирован');
+      }
+    };
+
+    const nextBanner = document.getElementById('ccNextBookingBanner');
+    nextBanner.style.display = 'none';
+    nextBanner.textContent = '';
+
+    const firstNm = extractCleanFirstNameClientSide(activeClientCardObj.client);
+    const greetText = firstNm ? `${firstNm}, здравствуйте! 🤍 Это студия «Лакоморье». ` : 'Здравствуйте! 🤍 Это студия «Лакоморье». ';
+    renderMessengerButtonsInto(
+      document.getElementById('ccMessengerRow'),
+      activeClientCardObj.client,
+      activeClientCardObj.contact,
+      greetText,
+      { compact: false }
+    );
+
+    const statsWrap = document.getElementById('ccStatsWrap');
+    const histBox = document.getElementById('ccHistoryBox');
+    const histHeading = document.getElementById('ccHistoryHeading');
+    histHeading.textContent = 'История визитов';
+
+    const cacheKey = (activeClientCardObj.key || activeClientCardObj.client.toLowerCase()) + '::' + (IS_OWNER ? '1' : '0');
+    if (clientCardSummaryCache[cacheKey]) {
+      renderClientCardSummaryUI(clientCardSummaryCache[cacheKey]);
+    } else {
+      statsWrap.innerHTML = '<div style="font-size:12.5px; color:var(--ios-muted); padding:6px 0;">Загружаю карточку...</div>';
+      histBox.innerHTML = '<div class="visit-hist-empty">Загрузка истории визитов...</div>';
+    }
+
+    openModalWithHistory('clientCardModal');
+
+    google.script.run
+      .withSuccessHandler(res => {
+        if (!res) return;
+        clientCardSummaryCache[cacheKey] = res;
+        if (activeClientCardObj && activeClientCardObj.client === (clientObj.name || clientObj.client || '')) {
+          activeClientCardObj.key = res.canonicalKey || activeClientCardObj.key;
+          if (res.contact) activeClientCardObj.contact = res.contact;
+          if (res.lastMaster) activeClientCardObj.lastMaster = res.lastMaster;
+          renderClientCardSummaryUI(res);
+        }
+      })
+      .withFailureHandler(err => {
+        statsWrap.innerHTML = '';
+        histBox.innerHTML = '<div class="visit-hist-empty" style="color:var(--ios-red);">' + escapeHtmlText(err && err.message ? err.message : String(err)) + '</div>';
+      })
+      .getClientCardSummary(activeClientCardObj.key, activeClientCardObj.client, activeClientCardObj.contact);
+  }
+
+  function renderClientCardSummaryUI(res) {
+    const statsWrap = document.getElementById('ccStatsWrap');
+    const histBox = document.getElementById('ccHistoryBox');
+    const nextBanner = document.getElementById('ccNextBookingBanner');
+    const histHeading = document.getElementById('ccHistoryHeading');
+
+    if (res.nextBooking && res.nextBooking.humanDate) {
+      nextBanner.style.display = 'block';
+      nextBanner.innerHTML = `Ближайшая запись: <b style="color:#fff;">${escapeHtmlText(res.nextBooking.humanDate)}</b>${res.nextBooking.master ? (' · ' + escapeHtmlText(res.nextBooking.master)) : ''}${res.nextBooking.comment ? (' (' + escapeHtmlText(res.nextBooking.comment) + ')') : ''}`;
+    } else {
+      nextBanner.style.display = 'none';
+    }
+
+    const lastDateStr = res.lastVisitIso ? (res.lastVisitIso.slice(8, 10) + '.' + res.lastVisitIso.slice(5, 7) + '.' + res.lastVisitIso.slice(2, 4)) : '—';
+    const thirdCellLbl = IS_OWNER ? 'Всего сумма' : 'Посл. мастер';
+    const thirdCellVal = IS_OWNER
+      ? (res.totalPaid > 0 ? (Math.round(res.totalPaid).toLocaleString('ru-RU') + ' ₽') : '—')
+      : (res.lastMaster || '—');
+
+    let statsHtml = `
+      <div class="cc-stat-grid">
+        <div class="cc-stat-cell">
+          <div class="cc-stat-lbl">Визитов</div>
+          <div class="cc-stat-val">${res.totalVisits || 0}</div>
+        </div>
+        <div class="cc-stat-cell">
+          <div class="cc-stat-lbl">Посл. визит</div>
+          <div class="cc-stat-val">${escapeHtmlText(lastDateStr)}</div>
+        </div>
+        <div class="cc-stat-cell">
+          <div class="cc-stat-lbl">${escapeHtmlText(thirdCellLbl)}</div>
+          <div class="cc-stat-val" style="font-size:13px;">${escapeHtmlText(thirdCellVal)}</div>
+        </div>
+      </div>
+    `;
+    const metaTags = [];
+    if (IS_OWNER && res.lastMaster) metaTags.push(`Мастер: <b style="color:#fff;">${escapeHtmlText(res.lastMaster)}</b>`);
+    if (res.lastService) metaTags.push(`Услуга: <b style="color:#fff;">${escapeHtmlText(res.lastService)}</b>`);
+    if (res.noShows > 0) metaTags.push(`<span class="noshow-pill" style="margin-left:0;">⚠️ Неявок: ${res.noShows}</span>`);
+    if (metaTags.length > 0) {
+      statsHtml += `<div style="font-size:12px; color:var(--ios-muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${metaTags.join(' · ')}</div>`;
+    }
+    statsWrap.innerHTML = statsHtml;
+
+    histHeading.textContent = `История визитов (${(res.visits || []).length})`;
+    renderVisitHistoryListInto(histBox, { visits: res.visits || [] });
+  }
+
+  function bookFromClientCardModal() {
+    if (!activeClientCardObj) return;
+    const obj = { ...activeClientCardObj };
+    closeModal('clientCardModal');
+    const matchedSheet = obj.lastMaster ? findMasterSheetOptionByName(obj.lastMaster) : (document.getElementById('newBookMasterSelect').value || document.getElementById('sheetSelect').value);
+    openNewBookingModalPreset(matchedSheet, studioSelectedIso || '', '', '', obj.client, obj.contact || '');
+  }
+
+  function mergeFromClientCardModal() {
+    if (!activeClientCardObj) return;
+    const obj = { ...activeClientCardObj };
+    closeModal('clientCardModal');
+    openMergeClientModal({ key: obj.key || '', client: obj.client || '', contact: obj.contact || '' });
   }
 
   window.addEventListener('DOMContentLoaded', initApp);
