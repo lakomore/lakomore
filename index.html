@@ -3485,12 +3485,13 @@
     </div>
 
     <div class="field">
-      <label>3. Общий контакт (оставить во всех строках)</label>
-      <input type="text" class="ios-input" id="mergeTargetContactInput" placeholder="+7 999 000-00-00 или vk.com/..." oninput="resetMergePreviewState()">
+      <label>3. Итоговые контакты (телефон, WA, TG, VK — все сохранятся)</label>
+      <input type="text" class="ios-input" id="mergeTargetContactInput" placeholder="+7 999 000-00-00, vk.com/..." oninput="syncMergeContactChipsActive(); resetMergePreviewState()">
+      <div id="mergeContactChipsRow" class="code-chips-row" style="margin-top:6px; display:none;"></div>
     </div>
 
     <div class="mk-toggle-row discount-toggle active" id="mergeUpdateContactToggle" onclick="toggleMergeUpdateContact()">
-      <span class="mk-toggle-label" style="font-size:13px;">Обновить контакт во всех старых строках</span>
+      <span class="mk-toggle-label" style="font-size:13px;">Записать общие контакты во все строки обоих клиентов</span>
       <span class="mk-toggle-pill"></span>
     </div>
 
@@ -3616,8 +3617,16 @@
 
   // Регистрация Service Worker для полноценной установки PWA на Android и iOS
   if ('serviceWorker' in navigator) {
+    let swRefreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swRefreshing || isSavingInProgress || pendingBgTasksCount > 0) return;
+      swRefreshing = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        try { reg.update(); } catch (e) {}
+      }).catch(() => {});
     });
   }
 
@@ -5216,7 +5225,7 @@
 
     if (isExpanded) {
       const parsedCont = parseClientContactSmart(item.client, item.contact);
-      const contLabel = parsedCont.phoneDisplay || (parsedCont.tgUser ? ('@' + parsedCont.tgUser) : (parsedCont.vkHandle ? ('vk.com/' + parsedCont.vkHandle) : (parsedCont.raw || 'Контакт не указан')));
+      const contLabel = formatParsedContactSummary(parsedCont);
 
       const infoLine = document.createElement('div');
       infoLine.className = 'pot-drawer-info';
@@ -7354,9 +7363,10 @@
     const phoneSource = waPhoneM ? waPhoneM[1] : contStr;
     // Вырезаем даты и VK id перед поиском цифр телефона
     const cleanedForDigits = phoneSource
+      .replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/(?:vk\.com|vk\.me|vk\.ru|t\.me|telegram\.me|instagram\.com|max\.ru)\/\S+/gi, ' ')
       .replace(/id\d{4,}/gi, ' ')
-      .replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, ' ')
-      .replace(/https?:\/\/\S+/gi, ' ');
+      .replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, ' ');
     const phoneCandidates = cleanedForDigits.match(/(?:\+?\d[\d\s\-().]{8,}\d)/g) || [];
     let rawDigits = '';
     for (let i = 0; i < phoneCandidates.length; i++) {
@@ -7401,6 +7411,69 @@
       preferred: preferred,
       hasRecognized: hasRecognized
     };
+  }
+
+  function formatParsedContactSummary(parsed) {
+    if (!parsed) return 'Контакт не указан';
+    const parts = [];
+    if (parsed.phoneDisplay) parts.push(parsed.phoneDisplay);
+    if (parsed.vkHandle) parts.push('vk.com/' + parsed.vkHandle);
+    if (parsed.tgUser) parts.push('@' + parsed.tgUser);
+    if (parsed.maxUrl) parts.push(parsed.maxUrl.replace(/^https?:\/\//i, ''));
+    if (parts.length > 0) return parts.join(' · ');
+    return parsed.raw ? ('Контакт: ' + parsed.raw) : 'Контакт не указан';
+  }
+
+  function combineContactsSmartClient(contA, contB) {
+    const a = String(contA || '').trim();
+    const b = String(contB || '').trim();
+    if (!a) return b;
+    if (!b) return a;
+    if (a.toLowerCase() === b.toLowerCase()) return a;
+
+    const splitParts = (s) => String(s || '')
+      .split(/(?:\s*[,;\n|]+\s*|\s+\/\s+)/)
+      .map(x => x.trim())
+      .filter(x => x.length >= 3);
+
+    const allParts = splitParts(a).concat(splitParts(b));
+    const out = [];
+    const seenPhones = new Set();
+    const seenVks = new Set();
+    const seenTgs = new Set();
+    const seenMax = new Set();
+    const seenRaw = new Set();
+
+    allParts.forEach(part => {
+      const p = parseClientContactSmart('', part);
+      const low = part.toLowerCase();
+      if (!p.hasRecognized) {
+        if (!seenRaw.has(low)) {
+          seenRaw.add(low);
+          out.push(part);
+        }
+        return;
+      }
+      const pPhone = p.phoneClean ? p.phoneClean.slice(-10) : '';
+      const pVk = p.vkHandle ? p.vkHandle.toLowerCase() : '';
+      const pTg = p.tgUser ? p.tgUser.toLowerCase() : '';
+      const pMax = p.maxUrl ? p.maxUrl.toLowerCase() : '';
+
+      let hasNew = false;
+      if (pPhone && !seenPhones.has(pPhone)) hasNew = true;
+      if (pVk && !seenVks.has(pVk)) hasNew = true;
+      if (pTg && !seenTgs.has(pTg)) hasNew = true;
+      if (pMax && !seenMax.has(pMax)) hasNew = true;
+      if (!hasNew) return;
+
+      if (pPhone) seenPhones.add(pPhone);
+      if (pVk) seenVks.add(pVk);
+      if (pTg) seenTgs.add(pTg);
+      if (pMax) seenMax.add(pMax);
+      out.push(part);
+    });
+
+    return out.join(', ');
   }
 
   function openMessengerAppDirect(nativeUrl, webUrl, androidIntentUrl) {
@@ -7680,17 +7753,7 @@
 
     const parsed = parseClientContactSmart(activeItem.client, activeItem.contact);
     const contDisp = document.getElementById('visitContactDisplay');
-    if (parsed.phoneDisplay) {
-      contDisp.textContent = parsed.phoneDisplay + (parsed.tgUser ? (' · @' + parsed.tgUser) : '');
-    } else if (parsed.tgUser) {
-      contDisp.textContent = '@' + parsed.tgUser;
-    } else if (parsed.vkHandle) {
-      contDisp.textContent = 'vk.com/' + parsed.vkHandle;
-    } else if (parsed.raw) {
-      contDisp.textContent = 'Контакт: ' + parsed.raw;
-    } else {
-      contDisp.textContent = 'Контакт не указан';
-    }
+    contDisp.textContent = formatParsedContactSummary(parsed);
 
     const msgText = buildReminderMessageText(activeItem);
     const rowEl = document.getElementById('visitMessengerRow');
@@ -10423,6 +10486,7 @@
         document.getElementById('mergeTargetContactInput').value = prefillSource.contact;
       }
     }
+    refreshMergeContactFieldAndChips(false);
 
     openModalWithHistory('mergeClientModal');
 
@@ -10435,11 +10499,9 @@
             const found = mergeAllClientsCache.find(c => c.client.toLowerCase() === low);
             if (found) {
               mergeSourceSelected.key = found.key;
-              if (!mergeSourceSelected.contact && found.contact) {
-                mergeSourceSelected.contact = found.contact;
-                if (!document.getElementById('mergeTargetContactInput').value) {
-                  document.getElementById('mergeTargetContactInput').value = found.contact;
-                }
+              if (found.contact) {
+                mergeSourceSelected.contact = combineContactsSmartClient(mergeSourceSelected.contact, found.contact);
+                refreshMergeContactFieldAndChips(true);
               }
             }
           }
@@ -10447,6 +10509,59 @@
         .withFailureHandler(() => { mergeAllClientsCache = []; })
         .getAllClientsForMergeSearch();
     }
+  }
+
+  function refreshMergeContactFieldAndChips(autoSetCombined) {
+    const srcCont = (mergeSourceSelected && mergeSourceSelected.contact) ? mergeSourceSelected.contact.trim() : '';
+    const tgtCont = (mergeTargetSelected && mergeTargetSelected.contact) ? mergeTargetSelected.contact.trim() : '';
+    const combined = combineContactsSmartClient(srcCont, tgtCont);
+
+    const contInp = document.getElementById('mergeTargetContactInput');
+    if (autoSetCombined) {
+      contInp.value = combined;
+    }
+
+    const chipsRow = document.getElementById('mergeContactChipsRow');
+    if (!chipsRow) return;
+    chipsRow.innerHTML = '';
+
+    const hasTwoDistinct = !!(srcCont && tgtCont && combined.toLowerCase() !== srcCont.toLowerCase() && combined.toLowerCase() !== tgtCont.toLowerCase());
+    if (!hasTwoDistinct) {
+      chipsRow.style.display = 'none';
+      return;
+    }
+
+    const srcShort = (mergeSourceSelected.client || 'старого').split(/\s+/)[0];
+    const tgtShort = (mergeTargetSelected.client || 'нового').split(/\s+/)[0];
+    const options = [
+      { label: 'Оба контакта (все каналы)', val: combined, cls: 'sum-chip-prev' },
+      { label: 'Только от «' + srcShort + '»', val: srcCont, cls: '' },
+      { label: 'Только от «' + tgtShort + '»', val: tgtCont, cls: '' }
+    ];
+    options.forEach(opt => {
+      const chip = document.createElement('span');
+      chip.className = 'code-chip' + (opt.cls ? (' ' + opt.cls) : '');
+      chip.textContent = opt.label;
+      chip.dataset.val = opt.val;
+      chip.onclick = () => {
+        contInp.value = opt.val;
+        syncMergeContactChipsActive();
+        resetMergePreviewState();
+      };
+      chipsRow.appendChild(chip);
+    });
+    chipsRow.style.display = 'flex';
+    syncMergeContactChipsActive();
+  }
+
+  function syncMergeContactChipsActive() {
+    const chipsRow = document.getElementById('mergeContactChipsRow');
+    const contInp = document.getElementById('mergeTargetContactInput');
+    if (!chipsRow || !contInp) return;
+    const cur = contInp.value.trim();
+    chipsRow.querySelectorAll('.code-chip').forEach(ch => {
+      ch.classList.toggle('active', ch.dataset.val === cur);
+    });
   }
 
   function onMergeSearchInput(side) {
@@ -10515,15 +10630,12 @@
           mergeSourceSelected = { key: item.key, client: item.client, contact: item.contact || '' };
           infoEl.textContent = `Выбрано: ${item.visits} виз.${item.contact ? (' · ' + item.contact) : ''}`;
           infoEl.style.display = 'block';
-          const contInp = document.getElementById('mergeTargetContactInput');
-          if (!contInp.value.trim() && item.contact) contInp.value = item.contact;
         } else {
           mergeTargetSelected = { key: item.key, client: item.client, contact: item.contact || '' };
-          infoEl.textContent = `Объединим с существующей карточкой (${item.visits} виз.)`;
+          infoEl.textContent = `Объединим с существующей карточкой (${item.visits} виз.${item.contact ? (' · ' + item.contact) : ''})`;
           infoEl.style.display = 'block';
-          const contInp = document.getElementById('mergeTargetContactInput');
-          if (item.contact) contInp.value = item.contact;
         }
+        refreshMergeContactFieldAndChips(true);
         resetMergePreviewState();
       };
       dd.appendChild(row);
@@ -10543,7 +10655,8 @@
     const tgtObj = {
       key: (mergeTargetSelected && mergeTargetSelected.client === tgtInputVal) ? mergeTargetSelected.key : '',
       client: tgtInputVal,
-      contact: tgtContVal
+      contact: tgtContVal,
+      origContact: (mergeTargetSelected && mergeTargetSelected.client === tgtInputVal) ? (mergeTargetSelected.contact || '') : ''
     };
     return { srcObj, tgtObj, updateContact: mergeUpdateContactFlag };
   }
@@ -10585,12 +10698,26 @@
           ? `<div style="color:var(--ios-green); margin-top:6px;">✓ У «${escapeHtmlText(res.targetName)}» есть недавние или будущие визиты — после склейки старая карточка исчезнет из Старой базы и Потеряшек.</div>`
           : `<div style="color:var(--ios-muted); margin-top:6px;">История визитов объединится в одну карточку «${escapeHtmlText(res.targetName)}».</div>`;
 
+        const parsedFinalC = parseClientContactSmart(res.targetName, res.targetContact || '');
+        const chLabels = [];
+        if (parsedFinalC.phoneClean) { chLabels.push('WA'); chLabels.push('TG'); chLabels.push('Тел'); }
+        else if (parsedFinalC.tgUser) chLabels.push('TG');
+        if (parsedFinalC.vkHandle) chLabels.push('VK');
+        if (parsedFinalC.maxUrl) chLabels.push('MAX');
+        const chBadgeStr = chLabels.length ? (' · каналы: ' + chLabels.join(', ')) : '';
+
+        const tgtContUpdLine = (res.targetContactRowsCount > 0)
+          ? `<div style="color:#8ec8ff; font-size:12px; margin-top:3px;">Допишется общий контакт в строках «${escapeHtmlText(res.targetName)}»: ${res.targetContactRowsCount}</div>`
+          : '';
+
         box.innerHTML = `
-          <div style="font-weight:700; color:#fff; margin-bottom:5px;">Найдено записей в расписании: ${res.totalSheetRows}</div>
+          <div style="font-weight:700; color:#fff; margin-bottom:5px;">Обновится записей в расписании: ${res.totalSheetRows}</div>
           ${sheetsHtml ? `<div style="color:var(--ios-muted); font-size:12px;">Листы: ${sheetsHtml}</div>` : ''}
-          ${namesHtml ? `<div style="color:var(--ios-muted); font-size:12px; margin-top:3px;">Заменятся имена: ${namesHtml}</div>` : ''}
+          ${namesHtml ? `<div style="color:var(--ios-muted); font-size:12px; margin-top:3px;">Заменятся имена (${res.sourceRowsCount || 0}): ${namesHtml}</div>` : ''}
+          ${tgtContUpdLine}
           ${extraLists.length ? `<div style="color:var(--ios-muted); font-size:12px; margin-top:3px;">Также обновится: ${escapeHtmlText(extraLists.join(', '))}</div>` : ''}
           <div style="margin-top:6px; color:#fff;">Станет: <b>${escapeHtmlText(res.targetName)}</b>${res.targetContact ? (' · ' + escapeHtmlText(res.targetContact)) : ''}</div>
+          ${chBadgeStr ? `<div style="color:var(--ios-green); font-size:11.5px; margin-top:2px;">✓ Сохранятся кнопки связи${escapeHtmlText(chBadgeStr)}</div>` : ''}
           ${activeNote}
         `;
         box.style.display = 'block';
@@ -10761,7 +10888,7 @@
 
     document.getElementById('ccModalTitle').textContent = activeClientCardObj.client || 'Клиент';
     const parsedC = parseClientContactSmart(activeClientCardObj.client, activeClientCardObj.contact);
-    const contDisp = parsedC.phoneDisplay || (parsedC.tgUser ? ('@' + parsedC.tgUser) : (parsedC.vkHandle ? ('vk.com/' + parsedC.vkHandle) : (parsedC.raw || 'Контакт не указан')));
+    const contDisp = formatParsedContactSummary(parsedC);
     const contEl = document.getElementById('ccModalContact');
     contEl.textContent = contDisp;
     contEl.onclick = () => {
