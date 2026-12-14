@@ -1,5 +1,5 @@
-// Service Worker — Лакоморье PWA v8.15.0
-const CACHE_NAME = 'lakomorye-pwa-v8-15-0';
+// Service Worker — Лакоморье PWA v8.16.1
+const CACHE_NAME = 'lakomorye-pwa-v8-16-1';
 const STATIC_ASSETS = [
   './',
   './index.html',

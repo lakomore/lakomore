@@ -440,6 +440,246 @@
   .slot-right-col { text-align: right; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
   .sum-done-text { font-size: 14px; font-weight: 600; color: var(--ios-muted); font-variant-numeric: tabular-nums; }
   .mk-mini-pill { background: rgba(255, 159, 10, 0.2); color: var(--ios-orange); padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; }
+  .cash-mini-pill { background: rgba(48, 209, 88, 0.18); color: var(--ios-green); padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; }
+
+  /* Переключатель способа оплаты: Карта | Наличка | МК */
+  .pay-method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pay-method-grid.two-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pay-method-btn {
+    border: 1px solid var(--ios-separator);
+    background: var(--ios-elevated);
+    color: var(--ios-muted);
+    padding: 9px 6px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .pay-method-btn:active { transform: scale(0.97); }
+  .pay-method-btn.active-card {
+    background: rgba(10, 132, 255, 0.16);
+    border-color: rgba(10, 132, 255, 0.55);
+    color: #8ec8ff;
+  }
+  .pay-method-btn.active-cash {
+    background: rgba(48, 209, 88, 0.16);
+    border-color: rgba(48, 209, 88, 0.55);
+    color: #7ee89a;
+  }
+  .pay-method-btn.active-mk {
+    background: rgba(255, 159, 10, 0.16);
+    border-color: rgba(255, 159, 10, 0.55);
+    color: #ffd080;
+  }
+
+  /* Строка разбивки денег за день под заголовком дня */
+  .day-money-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--ios-separator);
+    border-radius: 11px;
+    font-size: 12px;
+    color: var(--ios-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .dm-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .dm-item b { color: #FFFFFF; font-weight: 600; }
+  .dm-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+  .dm-dot.card { background: var(--ios-blue); }
+  .dm-dot.cash { background: var(--ios-green); }
+  .dm-dot.mk { background: var(--ios-orange); }
+
+  /* Кликабельные ячейки периодов (1-15 / 16-30 / За месяц) и раскрывающаяся разбивка */
+  .payout-cell.clickable {
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+  }
+  .payout-cell.clickable:active { transform: scale(0.97); }
+  .payout-cell.clickable.active-period {
+    border-color: rgba(10, 132, 255, 0.65);
+    background: rgba(10, 132, 255, 0.12);
+  }
+  .payout-tap-hint {
+    font-size: 11px;
+    color: var(--ios-dim);
+    text-align: center;
+    margin-top: 7px;
+  }
+  .payout-breakdown-box {
+    display: none;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ios-separator);
+  }
+  .pb-title { font-size: 13px; font-weight: 700; color: #FFFFFF; }
+  .pb-close {
+    background: transparent;
+    border: none;
+    color: var(--ios-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .pb-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3.5px 0;
+    color: var(--ios-muted);
+  }
+  .pb-row b { color: #FFFFFF; font-weight: 600; }
+  .pb-row.total-row {
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--ios-separator);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .pb-row.total-row b { font-size: 13.5px; color: var(--ios-green); }
+  .pb-row.total-row b.negative { color: var(--ios-orange); }
+  .pb-open-recon-btn {
+    width: 100%;
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #3A3A3C;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pb-open-recon-btn:active { opacity: 0.8; transform: scale(0.985); }
+
+  /* Модалка «Сверка» за полмесяца / месяц */
+  .recon-summary-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 11px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .recon-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .recon-chip {
+    background: var(--ios-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--ios-muted);
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .recon-chip.active {
+    background: #3A3A3C;
+    border-color: rgba(255, 255, 255, 0.36);
+    color: #FFFFFF;
+  }
+  .recon-list-scroll {
+    max-height: 46vh;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--ios-separator);
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .recon-day-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--ios-separator);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .recon-day-title { font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+  .recon-day-meta { color: var(--ios-muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recon-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .recon-row:last-child { border-bottom: none; }
+  .recon-row:active { background: var(--ios-elevated); }
+  .recon-row.adv-row { background: rgba(255, 159, 10, 0.06); cursor: default; }
+  .recon-row-main { min-width: 0; flex: 1; }
+  .recon-row-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+  .recon-time { color: var(--ios-muted); font-weight: 600; font-size: 12px; }
+  .recon-row-sub {
+    font-size: 11px;
+    color: var(--ios-muted);
+    margin-top: 2px;
+  }
+  .recon-net {
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .recon-net.pos { color: var(--ios-green); }
+  .recon-net.neg { color: var(--ios-orange); }
+  .recon-net.neu { color: #FFFFFF; }
+  .disc-mini-pill {
+    background: rgba(10, 132, 255, 0.18);
+    color: #8ec8ff;
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+  }
   .ios-slot-row.training-row { background: rgba(191, 90, 242, 0.08); }
   .ios-slot-row.training-row .slot-time-col { color: var(--ios-purple); }
   .ios-slot-row.training-row .slot-client-name { color: #e5b8ff; font-weight: 600; }
@@ -2839,22 +3079,24 @@
           <button type="button" class="ios-btn-small" id="btnOpenAdvanceModal" style="display:none; padding:5px 10px; font-size:12px;" onclick="event.stopPropagation(); openAdvanceModal();">＋ Аванс</button>
         </div>
         <div class="payout-grid">
-          <div class="payout-cell">
+          <div class="payout-cell clickable" id="stCellP1" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('studio', 'p1');">
             <div class="payout-period" id="stSalLabel1">1–15</div>
             <div class="payout-val" id="stSalPay1">0 ₽</div>
             <div class="payout-sub" id="stSalSub1"></div>
           </div>
-          <div class="payout-cell">
+          <div class="payout-cell clickable" id="stCellP2" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('studio', 'p2');">
             <div class="payout-period" id="stSalLabel2">16–30</div>
             <div class="payout-val" id="stSalPay2">0 ₽</div>
             <div class="payout-sub" id="stSalSub2"></div>
           </div>
-          <div class="payout-cell highlight">
+          <div class="payout-cell highlight clickable" id="stCellAll" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('studio', 'all');">
             <div class="payout-period">За месяц</div>
             <div class="payout-val" id="stSalPayTotal">0 ₽</div>
             <div class="payout-sub" id="stSalSubTotal"></div>
           </div>
         </div>
+        <div class="payout-tap-hint" id="studioPayoutTapHint">Нажмите на период, чтобы открыть разбивку (Карта / Нал / МК)</div>
+        <div id="studioPayoutBreakdownBox" class="payout-breakdown-box"></div>
         <div id="studioPayoutMkNote" class="payout-mk-note"></div>
         <div id="studioAdvancesBox" class="advances-box"></div>
       </div>
@@ -2902,22 +3144,24 @@
           <button type="button" class="ios-btn-small" id="btnOpenScheduleAdvanceModal" style="display:none; padding:5px 10px; font-size:12px;" onclick="event.stopPropagation(); openAdvanceModalFromSchedule();">＋ Аванс</button>
         </div>
         <div class="payout-grid">
-          <div class="payout-cell">
+          <div class="payout-cell clickable" id="salCellP1" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('schedule', 'p1');">
             <div class="payout-period" id="salLabel1">1–15</div>
             <div class="payout-val" id="salPay1">0 ₽</div>
             <div class="payout-sub" id="salSub1"></div>
           </div>
-          <div class="payout-cell">
+          <div class="payout-cell clickable" id="salCellP2" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('schedule', 'p2');">
             <div class="payout-period" id="salLabel2">16–30</div>
             <div class="payout-val" id="salPay2">0 ₽</div>
             <div class="payout-sub" id="salSub2"></div>
           </div>
-          <div class="payout-cell highlight">
+          <div class="payout-cell highlight clickable" id="salCellAll" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('schedule', 'all');">
             <div class="payout-period">За месяц</div>
             <div class="payout-val" id="salPayTotal">0 ₽</div>
             <div class="payout-sub" id="salSubTotal"></div>
           </div>
         </div>
+        <div class="payout-tap-hint" id="payoutTapHint">Нажмите на период, чтобы открыть разбивку (Карта / Нал / МК)</div>
+        <div id="payoutBreakdownBox" class="payout-breakdown-box"></div>
         <div id="payoutMkNote" class="payout-mk-note"></div>
         <div id="masterAdvancesBox" class="advances-box"></div>
       </div>
@@ -3147,11 +3391,13 @@
         <input type="number" class="ios-input" id="visitFullPriceInput" placeholder="2500">
       </div>
 
-      <!-- Простой переключатель МК — всегда на всю сумму (скрывается для Лиды, показывается для Вероники и Люды) -->
-      <div id="mkSectionWrap" style="display:none;">
-        <div class="mk-toggle-row" id="mkToggleRow" onclick="toggleMasterCardMode()">
-          <span class="mk-toggle-label">На карту мастера (МК)</span>
-          <span class="mk-toggle-pill"></span>
+      <!-- Выбор способа оплаты: Карта | Наличка | МК (МК скрывается для Лиды) -->
+      <div class="field" id="payMethodWrap" style="margin-bottom:10px;">
+        <label>Способ оплаты</label>
+        <div class="pay-method-grid" id="payMethodGrid">
+          <button type="button" class="pay-method-btn active-card" id="btnPayCard" onclick="setSelectedPaymentMethod('card')">Карта</button>
+          <button type="button" class="pay-method-btn" id="btnPayCash" onclick="setSelectedPaymentMethod('cash')">Наличка</button>
+          <button type="button" class="pay-method-btn" id="btnPayMk" onclick="setSelectedPaymentMethod('mk')">МК</button>
         </div>
       </div>
 
@@ -3534,6 +3780,26 @@
   </div>
 </div>
 
+
+<!-- ОКНО 12: ПРОЗРАЧНАЯ СВЕРКА СЕАНСОВ ЗА ПОЛМЕСЯЦА / МЕСЯЦ -->
+<div class="backdrop" id="reconciliationModal">
+  <div class="ios-modal" style="max-width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+      <div style="min-width:0; flex:1;">
+        <h3 id="reconModalTitle" style="margin:0 0 2px;">Сверка</h3>
+        <div id="reconModalSub" style="font-size:12px; color:var(--ios-muted);"></div>
+      </div>
+      <button type="button" class="ios-btn-small" onclick="closeModal('reconciliationModal')">✕</button>
+    </div>
+
+    <div id="reconSummaryCard" class="recon-summary-card"></div>
+    <div id="reconChipsRow" class="recon-chips-row"></div>
+    <div id="reconListContainer" class="recon-list-scroll"></div>
+
+    <button type="button" class="ios-btn ios-btn-ghost" onclick="closeModal('reconciliationModal')">Закрыть</button>
+  </div>
+</div>
+
 <!-- ИНТЕРАКТИВНАЯ ПЛАШКА БЫСТРОЙ ОТМЕТКИ ПОСЛЕ МЕССЕНДЖЕРА -->
 <div id="quickMarkBar" class="quick-mark-bar">
   <span id="quickMarkText" class="quick-mark-text">Отметить, что написала?</span>
@@ -3818,7 +4084,11 @@
   let activeItem = null;
   let pendingPaymentActive = false;
   let isStudioDiscountSelected = false;
-  let isMasterCardSelected = false;
+  let selectedPaymentMethod = 'card'; // 'card' | 'cash' | 'mk'
+  let activeSchedulePayoutPeriod = ''; // '' | 'p1' | 'p2' | 'all'
+  let activeStudioPayoutPeriod = '';
+  let activeReconCtx = null; // { scope, periodKey, st, isLida, masterName }
+  let activeReconFilter = 'all'; // 'all' | 'card' | 'cash' | 'mk' | 'disc' | 'adv'
   let activeVisitWonPrize = null; // { title, condition } из встроенной рулетки
   let currentViewMode = 'schedule';
   let reminderShownOnce = false;
@@ -4095,6 +4365,7 @@
     closeModal('advanceModal');
     closeModal('mergeClientModal');
     closeModal('clientCardModal');
+    closeModal('reconciliationModal');
     hideQuickMarkBar();
     showPinKeypadUI(reasonMsg || 'Введите PIN-код', true);
   }
@@ -5515,6 +5786,7 @@
     }
 
     const ded1 = [];
+    if (st.cash1_15 > 0) ded1.push('Нал ' + st.cash1_15.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
     elSub1.style.display = ded1.length ? 'block' : 'none';
@@ -5522,6 +5794,7 @@
     elSub1.textContent = ded1.join(' · ');
 
     const ded2 = [];
+    if (st.cash16_end > 0) ded2.push('Нал ' + st.cash16_end.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
     elSub2.style.display = ded2.length ? 'block' : 'none';
@@ -5595,6 +5868,8 @@
         sumMkEl.style.display = 'none';
       }
     }
+
+    renderPayoutBreakdownDrawer('schedule', st, isCurrentMasterLida);
   }
 
   const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -5638,7 +5913,7 @@
       } else {
         rightHtml = `
           <div class="slot-right-col">
-            ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+            ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : (item.cashAmount > 0 ? '<span class="cash-mini-pill">Нал</span>' : '')}
             ${item.sumLocked
               ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
               : `<span class="sum-add-pill">+ Сумма</span>`
@@ -5712,6 +5987,9 @@
       `;
       section.appendChild(titleRow);
 
+      const dayMoneyBarFeed = buildDayMoneyBreakdownEl(dayObj, isCurrentMasterLida);
+      if (dayMoneyBarFeed) section.appendChild(dayMoneyBarFeed);
+
       const group = document.createElement('div');
       group.className = 'ios-list-group';
 
@@ -5772,6 +6050,9 @@
       ${metaText ? `<div class="focus-day-meta">${escapeHtmlText(metaText)}</div>` : ''}
     `;
     container.appendChild(hdr);
+
+    const dayMoneyBarFocus = buildDayMoneyBreakdownEl(dayObj, isCurrentMasterLida);
+    if (dayMoneyBarFocus) container.appendChild(dayMoneyBarFocus);
 
     // Если день пустой (или выходной без клиентов)
     const realVisibleItems = items.filter(it => !it.isDayOff);
@@ -5849,9 +6130,14 @@
     }
   }
 
-  function toggleMasterCardMode() {
-    isMasterCardSelected = !isMasterCardSelected;
-    document.getElementById('mkToggleRow').classList.toggle('active', isMasterCardSelected);
+  function setSelectedPaymentMethod(method) {
+    selectedPaymentMethod = (method === 'cash' || method === 'mk') ? method : 'card';
+    const bCard = document.getElementById('btnPayCard');
+    const bCash = document.getElementById('btnPayCash');
+    const bMk = document.getElementById('btnPayMk');
+    if (bCard) bCard.className = 'pay-method-btn' + (selectedPaymentMethod === 'card' ? ' active-card' : '');
+    if (bCash) bCash.className = 'pay-method-btn' + (selectedPaymentMethod === 'cash' ? ' active-cash' : '');
+    if (bMk) bMk.className = 'pay-method-btn' + (selectedPaymentMethod === 'mk' ? ' active-mk' : '');
   }
 
   function resetInlineRouletteUI() {
@@ -5963,6 +6249,9 @@
       .replace(/(?:\s*[\/|]\s*)\b(?:spa|спа)\b/gi, '')
       .replace(/^\s*(?:spa|спа)\s*$/gi, '')
       .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
+      .replace(/(?:\s*[·\/|]\s*)?(?:нал\.?|налич(?:к[аеуи]|ные|ными)?)(?:\s*\d+)?/gi, '')
+      .replace(/(?:\s*[·\/|]\s*)н\.?(?=$|[\s·\/|])/gi, '')
+      .replace(/^\s*(?:нал\.?|наличк[аеуи]|н\.?)\s*$/gi, '')
       .replace(/^[\s\/|·]+|[\s\/|·]+$/g, '')
       .trim();
     document.getElementById('rebookCommentInput').value = cleanBaseComment;
@@ -5970,10 +6259,12 @@
     const hasStudioDiscountPromoTag = /возврат\s*[-–—]\s*(?:50%|1000)|отзыв\s*[-–—]?\s*300/i.test(activeItem.comment || '');
     setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && (!!activeItem.isFifthVisit || hasStudioDiscountPromoTag));
 
-    // Сброс переключателя МК (для Лиды скрыт, для остальных мастеров доступен)
-    isMasterCardSelected = false;
-    document.getElementById('mkToggleRow').classList.remove('active');
-    document.getElementById('mkSectionWrap').style.display = isItemLida ? 'none' : 'block';
+    // Сброс способа оплаты: Карта | Наличка | МК (МК скрыт для Лиды)
+    const pmGrid = document.getElementById('payMethodGrid');
+    const bMkPay = document.getElementById('btnPayMk');
+    if (pmGrid) pmGrid.classList.toggle('two-cols', isItemLida);
+    if (bMkPay) bMkPay.style.display = isItemLida ? 'none' : 'block';
+    setSelectedPaymentMethod('card');
 
     // Блок оплаты: для Жени (remote admin) показываем ТОЛЬКО статус (внесла мастер сумму или нет), без рублей и без ввода
     const adminPayBar = document.getElementById('adminPayStatusBar');
@@ -5997,7 +6288,8 @@
         document.getElementById('sumInputBlock').style.display = 'none';
         const lockedEl = document.getElementById('sumLockedBlock');
         lockedEl.style.display = 'block';
-        lockedEl.textContent = `Сумма ${activeItem.sum || activeItem.masterPay} ₽ зафиксирована` + (activeItem.mkAmount > 0 ? ' (МК)' : '');
+        const payTagLocked = activeItem.mkAmount > 0 ? ' (МК)' : (activeItem.cashAmount > 0 ? ' (Нал)' : ' (Карта)');
+        lockedEl.textContent = `Сумма ${activeItem.sum || activeItem.masterPay} ₽ зафиксирована${payTagLocked}`;
       } else {
         document.getElementById('sumInputBlock').style.display = 'block';
         document.getElementById('sumLockedBlock').style.display = 'none';
@@ -6219,16 +6511,20 @@
     }
     const targetSheetName = activeItem.sheetName || document.getElementById('sheetSelect').value;
     const rowNum = activeItem.rowNumber;
-    const mkFlag = isMasterCardSelected;
+    const itemMasterLow = String(activeItem.masterName || targetSheetName).replace(/^\d+\s+/, '').trim().toLowerCase();
+    const isLidaTarget = (itemMasterLow.indexOf('лид') === 0);
+    const chosenPayMethod = (selectedPaymentMethod === 'mk' && !isLidaTarget)
+      ? 'mk'
+      : (selectedPaymentMethod === 'cash' ? 'cash' : 'card');
 
     // Мгновенно обновляем локальный UI (без ожидания!)
     const btn = document.getElementById('btnSaveSum');
     pendingPaymentActive = true;
     activeItem.sum = String(numPaid);
     activeItem.sumLocked = true;
-    if (mkFlag && !isCurrentMasterLida) {
-      activeItem.mkAmount = Math.round(numPaid);
-    }
+    activeItem.paymentMethod = chosenPayMethod;
+    activeItem.mkAmount = (chosenPayMethod === 'mk') ? Math.round(numPaid) : 0;
+    activeItem.cashAmount = (chosenPayMethod === 'cash') ? Math.round(numPaid) : 0;
     setBtnState(btn, 'saved', '✓ Сохранено');
 
     setTimeout(() => {
@@ -6236,9 +6532,10 @@
       document.getElementById('sumInputBlock').style.display = 'none';
       const lockedEl = document.getElementById('sumLockedBlock');
       lockedEl.style.display = 'block';
+      const payLbl = chosenPayMethod === 'mk' ? ' (МК)' : (chosenPayMethod === 'cash' ? ' (Нал)' : '');
       lockedEl.textContent = ROULETTE_ENABLED
-        ? '✓ Сумма внесена. Покрутите рулетку или выберите дату ниже.'
-        : '✓ Сумма внесена. Выберите дату записи или «Запишется позже».';
+        ? `✓ Сумма внесена${payLbl}. Покрутите рулетку или выберите дату ниже.`
+        : `✓ Сумма внесена${payLbl}. Выберите дату записи или «Запишется позже».`;
     }, 320);
 
     // Отправляем в Google Таблицу через последовательную очередь в фоне
@@ -6247,7 +6544,7 @@
         google.script.run
           .withSuccessHandler(done)
           .withFailureHandler(fail)
-          .saveVisitSumOnce(targetSheetName, rowNum, sumVal, fullVal, mkFlag);
+          .saveVisitSumOnce(targetSheetName, rowNum, sumVal, fullVal, chosenPayMethod);
       },
       () => syncActiveViewAfterMutation()
     );
@@ -7265,6 +7562,7 @@
     const cleanSvc = String(item.comment || '')
       .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
       .replace(/(?:\s*·\s*)?мк(?:\s*\d+)?/gi, '')
+      .replace(/(?:\s*[·\/|]\s*)?(?:нал\.?|налич(?:к[аеуи]|ные|ными)?)(?:\s*\d+)?/gi, '')
       .trim();
 
     return applyTemplateWithSmartName(tpl, firstName, {
@@ -8104,7 +8402,7 @@
             }
           } else {
             rightCol.innerHTML = `
-              ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : ''}
+              ${item.mkAmount > 0 ? '<span class="mk-mini-pill">МК</span>' : (item.cashAmount > 0 ? '<span class="cash-mini-pill">Нал</span>' : '')}
               ${item.sumLocked
                 ? `<span class="sum-done-text">${item.sum || item.masterPay} ₽</span>`
                 : `<span class="sum-add-pill">+ Сумма</span>`
@@ -9927,6 +10225,7 @@
     const subT = document.getElementById('stSalSubTotal');
 
     const ded1 = [];
+    if (st.cash1_15 > 0) ded1.push('Нал ' + st.cash1_15.toLocaleString('ru-RU'));
     if (!isLidaSel && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
     if (!isLidaSel && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
     sub1.style.display = ded1.length ? 'block' : 'none';
@@ -9934,6 +10233,7 @@
     sub1.textContent = ded1.join(' · ');
 
     const ded2 = [];
+    if (st.cash16_end > 0) ded2.push('Нал ' + st.cash16_end.toLocaleString('ru-RU'));
     if (!isLidaSel && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
     if (!isLidaSel && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
     sub2.style.display = ded2.length ? 'block' : 'none';
@@ -9998,6 +10298,7 @@
       const inp = document.getElementById('advanceAmountInput');
       if (inp) inp.focus();
     }, 80);
+    renderPayoutBreakdownDrawer('studio', st, isLidaSel);
   }
 
   function openAdvanceModal() {
@@ -11006,6 +11307,391 @@
     const obj = { ...activeClientCardObj };
     closeModal('clientCardModal');
     openMergeClientModal({ key: obj.key || '', client: obj.client || '', contact: obj.contact || '' });
+  }
+
+
+  // =========================================================================
+  // ВЕРСИЯ 8.16: РАЗБИВКА ОПЛАТ (КАРТА / НАЛИЧКА / МК) И ПРОЗРАЧНАЯ СВЕРКА
+  // =========================================================================
+  function buildDayMoneyBreakdownEl(dayObj, isLidaMaster) {
+    if (IS_ADMIN && !IS_OWNER) return null;
+    if (!dayObj || !(dayObj.totalSum > 0)) return null;
+
+    let card = Number(dayObj.cardSum) || 0;
+    let cash = Number(dayObj.cashSum) || 0;
+    let mk = isLidaMaster ? 0 : (Number(dayObj.mkSum) || 0);
+    if (card === 0 && cash === 0 && mk === 0 && dayObj.totalSum > 0) {
+      card = Math.round(dayObj.totalSum);
+    }
+
+    const parts = [];
+    if (card > 0) parts.push(`<span class="dm-item"><span class="dm-dot card"></span>Карта <b>${card.toLocaleString('ru-RU')} ₽</b></span>`);
+    if (cash > 0) parts.push(`<span class="dm-item"><span class="dm-dot cash"></span>Нал <b>${cash.toLocaleString('ru-RU')} ₽</b></span>`);
+    if (!isLidaMaster && mk > 0) parts.push(`<span class="dm-item"><span class="dm-dot mk"></span>МК <b>${mk.toLocaleString('ru-RU')} ₽</b></span>`);
+    if (parts.length === 0) return null;
+
+    const bar = document.createElement('div');
+    bar.className = 'day-money-bar';
+    bar.innerHTML = parts.join('');
+    return bar;
+  }
+
+  function togglePayoutPeriodBreakdown(scope, periodKey) {
+    if (scope === 'studio') {
+      activeStudioPayoutPeriod = (activeStudioPayoutPeriod === periodKey) ? '' : periodKey;
+      renderStudioPayoutCard();
+    } else {
+      activeSchedulePayoutPeriod = (activeSchedulePayoutPeriod === periodKey) ? '' : periodKey;
+      renderSalaryStats();
+    }
+  }
+
+  function getPeriodSliceFromMonthStat(st, periodKey) {
+    const allSessions = Array.isArray(st.sessions) ? st.sessions : [];
+    const allAdvs = Array.isArray(st.advancesList) ? st.advancesList : [];
+
+    if (periodKey === 'p1') {
+      return {
+        title: st.period1Label || '1–15',
+        rev: Number(st.rev1_15) || 0,
+        card: Number(st.card1_15) || 0,
+        cash: Number(st.cash1_15) || 0,
+        mk: Number(st.mk1_15) || 0,
+        cnt: Number(st.cnt1_15) || 0,
+        earned: Number(st.earned1_15) || 0,
+        adv: Number(st.adv1_15) || 0,
+        pay: Number(st.pay1_15) || 0,
+        sessions: allSessions.filter(s => s.d <= 15),
+        advances: allAdvs.filter(a => a.day <= 15)
+      };
+    }
+    if (periodKey === 'p2') {
+      return {
+        title: st.period2Label || '16–30',
+        rev: Number(st.rev16_end) || 0,
+        card: Number(st.card16_end) || 0,
+        cash: Number(st.cash16_end) || 0,
+        mk: Number(st.mk16_end) || 0,
+        cnt: Number(st.cnt16_end) || 0,
+        earned: Number(st.earned16_end) || 0,
+        adv: Number(st.adv16_end) || 0,
+        pay: Number(st.pay16_end) || 0,
+        sessions: allSessions.filter(s => s.d >= 16),
+        advances: allAdvs.filter(a => a.day >= 16)
+      };
+    }
+    return {
+      title: st.label || 'За месяц',
+      rev: Number(st.revTotal) || 0,
+      card: Number(st.cardTotal) || 0,
+      cash: Number(st.cashTotal) || 0,
+      mk: Number(st.mkTotal) || 0,
+      cnt: Number(st.cntTotal) || 0,
+      earned: Number(st.earnedTotal) || 0,
+      adv: Number(st.advTotal) || 0,
+      pay: Number(st.payTotal) || 0,
+      sessions: allSessions,
+      advances: allAdvs
+    };
+  }
+
+  function renderPayoutBreakdownDrawer(scope, st, isLidaMaster) {
+    const isStudio = (scope === 'studio');
+    const activePeriod = isStudio ? activeStudioPayoutPeriod : activeSchedulePayoutPeriod;
+
+    const cellP1 = document.getElementById(isStudio ? 'stCellP1' : 'salCellP1');
+    const cellP2 = document.getElementById(isStudio ? 'stCellP2' : 'salCellP2');
+    const cellAll = document.getElementById(isStudio ? 'stCellAll' : 'salCellAll');
+    const box = document.getElementById(isStudio ? 'studioPayoutBreakdownBox' : 'payoutBreakdownBox');
+    const hint = document.getElementById(isStudio ? 'studioPayoutTapHint' : 'payoutTapHint');
+
+    if (cellP1) cellP1.classList.toggle('active-period', activePeriod === 'p1');
+    if (cellP2) cellP2.classList.toggle('active-period', activePeriod === 'p2');
+    if (cellAll) cellAll.classList.toggle('active-period', activePeriod === 'all');
+
+    if (!box) return;
+    if (!activePeriod || !st) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      if (hint) hint.style.display = 'block';
+      return;
+    }
+
+    if (hint) hint.style.display = 'none';
+    const sl = getPeriodSliceFromMonthStat(st, activePeriod);
+    const totalEntriesCount = sl.sessions.length + (isLidaMaster ? 0 : sl.advances.length);
+
+    let htmlOut = `
+      <div class="pb-hdr">
+        <span class="pb-title">Разбивка · ${escapeHtmlText(sl.title)}</span>
+        <button type="button" class="pb-close" onclick="event.stopPropagation(); togglePayoutPeriodBreakdown('${scope}', '${activePeriod}');" title="Скрыть">✕</button>
+      </div>
+      <div class="pb-row"><span>Принято всего${sl.cnt > 0 ? (' (' + sl.cnt + ' виз.)') : ''}</span><b>${sl.rev.toLocaleString('ru-RU')} ₽</b></div>
+      <div class="pb-row"><span class="dm-item"><span class="dm-dot card"></span>На карту студии</span><b>${sl.card.toLocaleString('ru-RU')} ₽</b></div>
+      <div class="pb-row"><span class="dm-item"><span class="dm-dot cash"></span>Наличка</span><b>${sl.cash.toLocaleString('ru-RU')} ₽</b></div>
+    `;
+
+    if (!isLidaMaster) {
+      htmlOut += `<div class="pb-row"><span class="dm-item"><span class="dm-dot mk"></span>На карту мастера (МК)</span><b>${sl.mk.toLocaleString('ru-RU')} ₽</b></div>`;
+      htmlOut += `<div style="height:1px; background:var(--ios-separator); margin:6px 0;"></div>`;
+      htmlOut += `<div class="pb-row"><span>Начислено (40%)</span><b>${sl.earned.toLocaleString('ru-RU')} ₽</b></div>`;
+      if (sl.mk > 0) htmlOut += `<div class="pb-row"><span>Минус МК</span><b style="color:#ffd080;">−${sl.mk.toLocaleString('ru-RU')} ₽</b></div>`;
+      if (sl.adv > 0) htmlOut += `<div class="pb-row"><span>Минус авансы</span><b style="color:#ffd080;">−${sl.adv.toLocaleString('ru-RU')} ₽</b></div>`;
+      const payLblFinal = sl.pay < 0 ? 'Перевести студии' : 'К выплате';
+      htmlOut += `<div class="pb-row total-row"><span>${payLblFinal}</span><b class="${sl.pay < 0 ? 'negative' : ''}">${formatSignedRub(sl.pay)}</b></div>`;
+    }
+
+    if (totalEntriesCount > 0) {
+      htmlOut += `
+        <button type="button" class="pb-open-recon-btn" onclick="event.stopPropagation(); openReconciliationModal('${scope}', '${activePeriod}');">
+          <span>Показать все сеансы (${sl.sessions.length}${(!isLidaMaster && sl.advances.length > 0) ? (' + ' + sl.advances.length + ' ав.') : ''})</span>
+          <span>›</span>
+        </button>
+      `;
+    }
+
+    box.innerHTML = htmlOut;
+    box.style.display = 'block';
+  }
+
+  function openReconciliationModal(scope, periodKey) {
+    let st = null;
+    let isLida = false;
+    let masterName = '';
+
+    if (scope === 'studio') {
+      if (!studioDataCache || studioMasterFilter === 'all') return;
+      masterName = studioMasterFilter;
+      isLida = (masterName.toLowerCase().indexOf('лид') === 0);
+      const selKey = document.getElementById('studioSalaryMonthSelect').value;
+      const arr = (studioDataCache.salaryByMaster && studioDataCache.salaryByMaster[masterName]) ? studioDataCache.salaryByMaster[masterName] : [];
+      st = arr.find(m => m.monthKey === selKey) || null;
+    } else {
+      const selKey = document.getElementById('salaryMonthSelect').value;
+      st = salaryMonthsData.find(m => m.monthKey === selKey) || null;
+      isLida = isCurrentMasterLida;
+      masterName = (document.getElementById('sheetSelect').value || LOCKED_MASTER || '').replace(/^\d+\s+/, '');
+    }
+
+    if (!st) return;
+    activeReconCtx = { scope, periodKey, st, isLida, masterName };
+    activeReconFilter = 'all';
+    renderReconciliationModalContent();
+    openModalWithHistory('reconciliationModal');
+  }
+
+  function setReconFilter(fKey) {
+    activeReconFilter = fKey;
+    renderReconciliationModalContent();
+  }
+
+  function jumpFromReconToDate(isoDate) {
+    if (!isoDate || !activeReconCtx) return;
+    const sc = activeReconCtx.scope;
+    closeModal('reconciliationModal');
+    if (sc === 'studio') {
+      selectStudioDate(isoDate);
+    } else {
+      selectMasterCalDate(isoDate);
+    }
+  }
+
+  function renderReconciliationModalContent() {
+    if (!activeReconCtx) return;
+    const { st, periodKey, isLida, masterName } = activeReconCtx;
+    const sl = getPeriodSliceFromMonthStat(st, periodKey);
+
+    document.getElementById('reconModalTitle').textContent = 'Сверка · ' + sl.title;
+    document.getElementById('reconModalSub').textContent = (masterName ? (masterName + ' · ') : '') + (st.label || '');
+
+    // Верхняя сводка
+    const sumCard = document.getElementById('reconSummaryCard');
+    const chParts = [];
+    if (sl.card > 0) chParts.push(`<span class="dm-item"><span class="dm-dot card"></span>Карта <b>${sl.card.toLocaleString('ru-RU')} ₽</b></span>`);
+    if (sl.cash > 0) chParts.push(`<span class="dm-item"><span class="dm-dot cash"></span>Нал <b>${sl.cash.toLocaleString('ru-RU')} ₽</b></span>`);
+    if (!isLida && sl.mk > 0) chParts.push(`<span class="dm-item"><span class="dm-dot mk"></span>МК <b>${sl.mk.toLocaleString('ru-RU')} ₽</b></span>`);
+
+    let sumHtml = `
+      <div class="pb-row" style="padding-top:0;"><span>Принято всего (${sl.cnt} виз.)</span><b>${sl.rev.toLocaleString('ru-RU')} ₽</b></div>
+      ${chParts.length ? `<div style="display:flex; flex-wrap:wrap; gap:6px 12px; margin:4px 0 2px; font-size:11.5px; color:var(--ios-muted);">${chParts.join('')}</div>` : ''}
+    `;
+    if (!isLida) {
+      const formulaParts = [`40%: ${sl.earned.toLocaleString('ru-RU')} ₽`];
+      if (sl.mk > 0) formulaParts.push(`− МК ${sl.mk.toLocaleString('ru-RU')} ₽`);
+      if (sl.adv > 0) formulaParts.push(`− Авансы ${sl.adv.toLocaleString('ru-RU')} ₽`);
+      const payLbl = sl.pay < 0 ? 'Перевести студии' : 'К выплате';
+      sumHtml += `
+        <div class="pb-row total-row" style="margin-top:6px;">
+          <span>${payLbl}</span>
+          <b class="${sl.pay < 0 ? 'negative' : ''}">${formatSignedRub(sl.pay)}</b>
+        </div>
+        <div style="font-size:11px; color:var(--ios-muted); margin-top:2px;">${escapeHtmlText(formulaParts.join(' · '))}</div>
+      `;
+    }
+    sumCard.innerHTML = sumHtml;
+
+    // Подсчёт фильтров
+    const cntCard = sl.sessions.filter(s => s.pm === 'card').length;
+    const cntCash = sl.sessions.filter(s => s.pm === 'cash').length;
+    const cntMk = isLida ? 0 : sl.sessions.filter(s => s.pm === 'mk').length;
+    const cntDisc = sl.sessions.filter(s => s.disc === 1).length;
+    const cntAdv = isLida ? 0 : sl.advances.length;
+    const cntAll = sl.sessions.length + cntAdv;
+
+    const filterDefs = [{ key: 'all', label: `Все (${cntAll})`, show: true }];
+    if (cntMk > 0) filterDefs.push({ key: 'mk', label: `МК (${cntMk})`, show: true });
+    if (cntCash > 0) filterDefs.push({ key: 'cash', label: `Нал (${cntCash})`, show: true });
+    if (cntCard > 0 && (cntMk > 0 || cntCash > 0 || cntDisc > 0 || cntAdv > 0)) {
+      filterDefs.push({ key: 'card', label: `Карта (${cntCard})`, show: true });
+    }
+    if (cntDisc > 0) filterDefs.push({ key: 'disc', label: `Скидки (${cntDisc})`, show: true });
+    if (cntAdv > 0) filterDefs.push({ key: 'adv', label: `Авансы (${cntAdv})`, show: true });
+
+    const chipsRow = document.getElementById('reconChipsRow');
+    chipsRow.innerHTML = '';
+    if (filterDefs.length > 1) {
+      chipsRow.style.display = 'flex';
+      filterDefs.forEach(fd => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'recon-chip' + (activeReconFilter === fd.key ? ' active' : '');
+        b.textContent = fd.label;
+        b.onclick = () => setReconFilter(fd.key);
+        chipsRow.appendChild(b);
+      });
+    } else {
+      chipsRow.style.display = 'none';
+    }
+
+    // Собираем отфильтрованный список и группируем по дате
+    const dayGroupsMap = {};
+    const dayOrder = [];
+
+    function ensureReconDay(iso, dNum) {
+      if (!dayGroupsMap[iso]) {
+        const pts = iso.split('-');
+        const mNum = parseInt(pts[1], 10) || 1;
+        dayGroupsMap[iso] = {
+          iso: iso,
+          title: `${dNum} ${MONTHS_GEN_RU[mNum] || ''}`,
+          card: 0, cash: 0, mk: 0, total: 0,
+          rows: []
+        };
+        dayOrder.push(iso);
+      }
+      return dayGroupsMap[iso];
+    }
+
+    if (activeReconFilter !== 'adv') {
+      sl.sessions.forEach(s => {
+        if (activeReconFilter === 'card' && s.pm !== 'card') return;
+        if (activeReconFilter === 'cash' && s.pm !== 'cash') return;
+        if (activeReconFilter === 'mk' && s.pm !== 'mk') return;
+        if (activeReconFilter === 'disc' && s.disc !== 1) return;
+
+        const grp = ensureReconDay(s.iso, s.d);
+        grp.total += s.p;
+        if (s.pm === 'mk') grp.mk += s.mk;
+        else if (s.pm === 'cash') grp.cash += s.ca;
+        else grp.card += s.p;
+        grp.rows.push({ kind: 'session', data: s });
+      });
+    }
+
+    if (!isLida && (activeReconFilter === 'all' || activeReconFilter === 'adv')) {
+      sl.advances.forEach(a => {
+        const grp = ensureReconDay(a.isoDate, a.day);
+        grp.rows.push({ kind: 'advance', data: a });
+      });
+    }
+
+    dayOrder.sort();
+    const listBox = document.getElementById('reconListContainer');
+    listBox.innerHTML = '';
+
+    if (dayOrder.length === 0) {
+      listBox.innerHTML = '<div style="padding:18px; text-align:center; color:var(--ios-muted); font-size:13px;">Записей в этой категории нет</div>';
+      return;
+    }
+
+    dayOrder.forEach(iso => {
+      const grp = dayGroupsMap[iso];
+      const dayMetaBits = [];
+      if (grp.card > 0) dayMetaBits.push('Карта ' + grp.card.toLocaleString('ru-RU'));
+      if (grp.cash > 0) dayMetaBits.push('Нал ' + grp.cash.toLocaleString('ru-RU'));
+      if (!isLida && grp.mk > 0) dayMetaBits.push('МК ' + grp.mk.toLocaleString('ru-RU'));
+
+      const hdr = document.createElement('div');
+      hdr.className = 'recon-day-hdr';
+      hdr.innerHTML = `
+        <span class="recon-day-title">${escapeHtmlText(grp.title)}</span>
+        <span class="recon-day-meta">${escapeHtmlText(dayMetaBits.join(' · ') || 'Аванс')}</span>
+      `;
+      listBox.appendChild(hdr);
+
+      grp.rows.forEach(entry => {
+        const rowEl = document.createElement('div');
+        if (entry.kind === 'advance') {
+          const a = entry.data;
+          rowEl.className = 'recon-row adv-row';
+          rowEl.innerHTML = `
+            <div class="recon-row-main">
+              <div class="recon-row-top">
+                <span class="mk-mini-pill">Аванс</span>
+                <span>${escapeHtmlText(a.comment || 'Выдача аванса')}</span>
+              </div>
+            </div>
+            <div class="recon-net neg">−${a.amount.toLocaleString('ru-RU')} ₽</div>
+          `;
+        } else {
+          const s = entry.data;
+          rowEl.className = 'recon-row';
+          rowEl.onclick = () => jumpFromReconToDate(s.iso);
+
+          const badges = [];
+          if (s.pm === 'cash') badges.push('<span class="cash-mini-pill">Нал</span>');
+          if (!isLida && s.pm === 'mk') badges.push('<span class="mk-mini-pill">МК</span>');
+          if (s.disc === 1) badges.push('<span class="disc-mini-pill">Скидка</span>');
+
+          let subLine = '';
+          let rightValHtml = '';
+
+          if (isLida) {
+            rightValHtml = `<div class="recon-net neu">${s.p.toLocaleString('ru-RU')} ₽</div>`;
+            if (s.disc === 1) subLine = 'Визит со скидкой';
+          } else {
+            if (s.pm === 'mk') {
+              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% = ${s.mp.toLocaleString('ru-RU')} ₽ (забрала ${s.mk.toLocaleString('ru-RU')} ₽)`;
+            } else if (s.disc === 1) {
+              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% от прайса`;
+            } else {
+              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽`;
+            }
+
+            if (s.net > 0) {
+              rightValHtml = `<div class="recon-net pos">+${s.net.toLocaleString('ru-RU')} ₽</div>`;
+            } else if (s.net < 0) {
+              rightValHtml = `<div class="recon-net neg">−${Math.abs(s.net).toLocaleString('ru-RU')} ₽</div>`;
+            } else {
+              rightValHtml = `<div class="recon-net neu">0 ₽</div>`;
+            }
+          }
+
+          rowEl.innerHTML = `
+            <div class="recon-row-main">
+              <div class="recon-row-top">
+                ${s.t ? `<span class="recon-time">${escapeHtmlText(s.t)}</span>` : ''}
+                <span>${escapeHtmlText(s.c)}</span>
+                ${badges.join('')}
+              </div>
+              ${subLine ? `<div class="recon-row-sub">${escapeHtmlText(subLine)}</div>` : ''}
+            </div>
+            ${rightValHtml}
+          `;
+        }
+        listBox.appendChild(rowEl);
+      });
+    });
   }
 
   window.addEventListener('DOMContentLoaded', initApp);
