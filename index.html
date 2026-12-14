@@ -680,6 +680,49 @@
     font-size: 10px;
     font-weight: 700;
   }
+  #reconciliationModal { z-index: 95; }
+  .pb-unpaid-warn {
+    margin-top: 7px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(255, 69, 58, 0.14);
+    border: 1px solid rgba(255, 69, 58, 0.38);
+    color: #ff9a93;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .recon-chip.warn-chip {
+    background: rgba(255, 69, 58, 0.14);
+    border-color: rgba(255, 69, 58, 0.42);
+    color: #ff9a93;
+  }
+  .recon-chip.warn-chip.active {
+    background: rgba(255, 69, 58, 0.28);
+    border-color: var(--ios-red);
+    color: #FFFFFF;
+  }
+  .recon-row.unpaid-row {
+    background: rgba(255, 159, 10, 0.09);
+    border-left: 3px solid var(--ios-orange);
+  }
+  .recon-row.unpaid-row:active {
+    background: rgba(255, 159, 10, 0.18);
+  }
+  .recon-add-pill {
+    background: rgba(255, 159, 10, 0.22);
+    border: 1px solid rgba(255, 159, 10, 0.52);
+    color: #ffd080;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .ios-slot-row.training-row { background: rgba(191, 90, 242, 0.08); }
   .ios-slot-row.training-row .slot-time-col { color: var(--ios-purple); }
   .ios-slot-row.training-row .slot-client-name { color: #e5b8ff; font-weight: 600; }
@@ -4840,6 +4883,7 @@
     }
     populateSalaryMonthSelect(prevMonth || data.currentMonthKey);
     renderSalaryStats();
+    refreshReconciliationIfOpen('schedule');
     renderMasterCalendar();
     renderFeed(lastFeedTodayIso);
     if (!IS_ADMIN && !silentBackground) renderDaysOffCalendar();
@@ -5786,6 +5830,7 @@
     }
 
     const ded1 = [];
+    if (st.unpaid1_15 > 0) ded1.push('⚠️ ' + st.unpaid1_15 + ' без опл.');
     if (st.cash1_15 > 0) ded1.push('Нал ' + st.cash1_15.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
@@ -5794,6 +5839,7 @@
     elSub1.textContent = ded1.join(' · ');
 
     const ded2 = [];
+    if (st.unpaid16_end > 0) ded2.push('⚠️ ' + st.unpaid16_end + ' без опл.');
     if (st.cash16_end > 0) ded2.push('Нал ' + st.cash16_end.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
     if (!isCurrentMasterLida && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
@@ -6525,6 +6571,7 @@
     activeItem.paymentMethod = chosenPayMethod;
     activeItem.mkAmount = (chosenPayMethod === 'mk') ? Math.round(numPaid) : 0;
     activeItem.cashAmount = (chosenPayMethod === 'cash') ? Math.round(numPaid) : 0;
+    applyOptimisticSumToReconciliation(targetSheetName, rowNum, numPaid, (has1 && has2) ? Math.max(n1, n2) : 0, chosenPayMethod, isLidaTarget);
     setBtnState(btn, 'saved', '✓ Сохранено');
 
     setTimeout(() => {
@@ -8160,6 +8207,7 @@
           studioCalMonth = Number(pts[1]);
         }
         renderStudioView();
+        refreshReconciliationIfOpen('studio');
       })
       .withFailureHandler(err => {
         if (refreshBtn) refreshBtn.classList.remove('is-spinning');
@@ -10225,6 +10273,7 @@
     const subT = document.getElementById('stSalSubTotal');
 
     const ded1 = [];
+    if (st.unpaid1_15 > 0) ded1.push('⚠️ ' + st.unpaid1_15 + ' без опл.');
     if (st.cash1_15 > 0) ded1.push('Нал ' + st.cash1_15.toLocaleString('ru-RU'));
     if (!isLidaSel && st.mk1_15 > 0) ded1.push('МК ' + st.mk1_15.toLocaleString('ru-RU'));
     if (!isLidaSel && st.adv1_15 > 0) ded1.push('Ав ' + st.adv1_15.toLocaleString('ru-RU'));
@@ -10233,6 +10282,7 @@
     sub1.textContent = ded1.join(' · ');
 
     const ded2 = [];
+    if (st.unpaid16_end > 0) ded2.push('⚠️ ' + st.unpaid16_end + ' без опл.');
     if (st.cash16_end > 0) ded2.push('Нал ' + st.cash16_end.toLocaleString('ru-RU'));
     if (!isLidaSel && st.mk16_end > 0) ded2.push('МК ' + st.mk16_end.toLocaleString('ru-RU'));
     if (!isLidaSel && st.adv16_end > 0) ded2.push('Ав ' + st.adv16_end.toLocaleString('ru-RU'));
@@ -11311,7 +11361,7 @@
 
 
   // =========================================================================
-  // ВЕРСИЯ 8.16: РАЗБИВКА ОПЛАТ (КАРТА / НАЛИЧКА / МК) И ПРОЗРАЧНАЯ СВЕРКА
+  // ВЕРСИЯ 8.17: РАЗБИВКА ОПЛАТ, ПРОЗРАЧНАЯ СВЕРКА И ПОДСВЕТКА НЕВНЕСЁННЫХ СУММ
   // =========================================================================
   function buildDayMoneyBreakdownEl(dayObj, isLidaMaster) {
     if (IS_ADMIN && !IS_OWNER) return null;
@@ -11351,6 +11401,7 @@
     const allAdvs = Array.isArray(st.advancesList) ? st.advancesList : [];
 
     if (periodKey === 'p1') {
+      const sArr = allSessions.filter(s => s.d <= 15);
       return {
         title: st.period1Label || '1–15',
         rev: Number(st.rev1_15) || 0,
@@ -11358,14 +11409,16 @@
         cash: Number(st.cash1_15) || 0,
         mk: Number(st.mk1_15) || 0,
         cnt: Number(st.cnt1_15) || 0,
+        unpaid: sArr.filter(s => s.unpaid === 1).length,
         earned: Number(st.earned1_15) || 0,
         adv: Number(st.adv1_15) || 0,
         pay: Number(st.pay1_15) || 0,
-        sessions: allSessions.filter(s => s.d <= 15),
+        sessions: sArr,
         advances: allAdvs.filter(a => a.day <= 15)
       };
     }
     if (periodKey === 'p2') {
+      const sArr = allSessions.filter(s => s.d >= 16);
       return {
         title: st.period2Label || '16–30',
         rev: Number(st.rev16_end) || 0,
@@ -11373,10 +11426,11 @@
         cash: Number(st.cash16_end) || 0,
         mk: Number(st.mk16_end) || 0,
         cnt: Number(st.cnt16_end) || 0,
+        unpaid: sArr.filter(s => s.unpaid === 1).length,
         earned: Number(st.earned16_end) || 0,
         adv: Number(st.adv16_end) || 0,
         pay: Number(st.pay16_end) || 0,
-        sessions: allSessions.filter(s => s.d >= 16),
+        sessions: sArr,
         advances: allAdvs.filter(a => a.day >= 16)
       };
     }
@@ -11387,6 +11441,7 @@
       cash: Number(st.cashTotal) || 0,
       mk: Number(st.mkTotal) || 0,
       cnt: Number(st.cntTotal) || 0,
+      unpaid: allSessions.filter(s => s.unpaid === 1).length,
       earned: Number(st.earnedTotal) || 0,
       adv: Number(st.advTotal) || 0,
       pay: Number(st.payTotal) || 0,
@@ -11441,10 +11496,21 @@
       htmlOut += `<div class="pb-row total-row"><span>${payLblFinal}</span><b class="${sl.pay < 0 ? 'negative' : ''}">${formatSignedRub(sl.pay)}</b></div>`;
     }
 
-    if (totalEntriesCount > 0) {
+    if (sl.unpaid > 0) {
       htmlOut += `
-        <button type="button" class="pb-open-recon-btn" onclick="event.stopPropagation(); openReconciliationModal('${scope}', '${activePeriod}');">
-          <span>Показать все сеансы (${sl.sessions.length}${(!isLidaMaster && sl.advances.length > 0) ? (' + ' + sl.advances.length + ' ав.') : ''})</span>
+        <div class="pb-unpaid-warn" style="cursor:pointer;" onclick="event.stopPropagation(); openReconciliationModal('${scope}', '${activePeriod}', 'unpaid');">
+          <span>⚠️ Не внесена сумма: ${sl.unpaid} виз.</span>
+          <span style="text-decoration:underline;">Внести ›</span>
+        </div>
+      `;
+    }
+
+    if (totalEntriesCount > 0) {
+      const unpaidSuffix = sl.unpaid > 0 ? ` · ⚠️ ${sl.unpaid} без опл.` : '';
+      const advSuffix = (!isLidaMaster && sl.advances.length > 0) ? ` + ${sl.advances.length} ав.` : '';
+      htmlOut += `
+        <button type="button" class="pb-open-recon-btn" onclick="event.stopPropagation(); openReconciliationModal('${scope}', '${activePeriod}', 'all');">
+          <span>Показать все сеансы (${sl.sessions.length}${advSuffix}${unpaidSuffix})</span>
           <span>›</span>
         </button>
       `;
@@ -11454,7 +11520,7 @@
     box.style.display = 'block';
   }
 
-  function openReconciliationModal(scope, periodKey) {
+  function openReconciliationModal(scope, periodKey, initialFilter) {
     let st = null;
     let isLida = false;
     let masterName = '';
@@ -11474,10 +11540,29 @@
     }
 
     if (!st) return;
-    activeReconCtx = { scope, periodKey, st, isLida, masterName };
-    activeReconFilter = 'all';
+    activeReconCtx = { scope, periodKey, monthKey: st.monthKey, st, isLida, masterName };
+    activeReconFilter = initialFilter || 'all';
     renderReconciliationModalContent();
     openModalWithHistory('reconciliationModal');
+  }
+
+  function refreshReconciliationIfOpen(scope) {
+    const modalEl = document.getElementById('reconciliationModal');
+    if (!modalEl || !modalEl.classList.contains('active') || !activeReconCtx) return;
+    if (scope && activeReconCtx.scope !== scope) return;
+
+    let freshSt = null;
+    if (activeReconCtx.scope === 'studio') {
+      const arr = (studioDataCache && studioDataCache.salaryByMaster && studioDataCache.salaryByMaster[activeReconCtx.masterName])
+        ? studioDataCache.salaryByMaster[activeReconCtx.masterName] : [];
+      freshSt = arr.find(m => m.monthKey === activeReconCtx.monthKey) || null;
+    } else {
+      freshSt = salaryMonthsData.find(m => m.monthKey === activeReconCtx.monthKey) || null;
+    }
+    if (freshSt) {
+      activeReconCtx.st = freshSt;
+      renderReconciliationModalContent();
+    }
   }
 
   function setReconFilter(fKey) {
@@ -11496,10 +11581,143 @@
     }
   }
 
+  function openVisitModalFromRecon(sess) {
+    if (!sess || !activeReconCtx) return;
+    const fallbackSheet = (activeReconCtx.scope === 'studio' && studioDataCache && studioDataCache.masters)
+      ? ((studioDataCache.masters.find(m => m.name === activeReconCtx.masterName) || {}).sheetName || '')
+      : (document.getElementById('sheetSelect').value || '');
+    const targetSheet = sess.sh || fallbackSheet;
+    const targetRow = Number(sess.rn) || -1;
+
+    // Сначала ищем полную карточку в уже загруженных данных (чтобы подтянулись контакты, 5-й визит, прошлый чек)
+    let foundItem = null;
+    const dayInFeed = feedDays.find(d => d.isoDate === sess.iso);
+    if (dayInFeed && dayInFeed.items) {
+      foundItem = dayInFeed.items.find(it => (it.sheetName === targetSheet && it.rowNumber === targetRow))
+        || dayInFeed.items.find(it => (it.rowNumber === targetRow && it.client === sess.c))
+        || null;
+    }
+    if (!foundItem && studioDataCache && studioDataCache.byDate && studioDataCache.byDate[sess.iso]) {
+      const mb = studioDataCache.byDate[sess.iso][activeReconCtx.masterName];
+      if (mb && mb.items) {
+        foundItem = mb.items.find(it => (it.sheetName === targetSheet && it.rowNumber === targetRow))
+          || mb.items.find(it => (it.rowNumber === targetRow && it.client === sess.c))
+          || null;
+      }
+    }
+
+    if (!foundItem) {
+      foundItem = {
+        sheetName: targetSheet,
+        masterName: activeReconCtx.masterName || targetSheet.replace(/^\d+\s+/, ''),
+        isoDate: sess.iso,
+        rowNumber: targetRow,
+        colBText: sess.cb || (sess.ds + (sess.t ? (' ' + sess.t) : '')),
+        time: sess.t || '',
+        timeExact: sess.t || '',
+        comment: sess.cm || '',
+        client: sess.c || 'Клиент',
+        contact: '',
+        isDayOff: false,
+        isTraining: false,
+        sum: sess.unpaid === 1 ? '' : String(sess.p || ''),
+        mkAmount: sess.mk || 0,
+        cashAmount: sess.ca || 0,
+        paymentMethod: sess.pm || '',
+        masterPay: sess.mp > 0 ? String(sess.mp) : '',
+        sumLocked: (sess.unpaid !== 1),
+        visitStatus: '',
+        roulettePrize: null
+      };
+    }
+
+    openVisitModalForItem(foundItem, sess.iso);
+  }
+
+  function applyOptimisticSumToReconciliation(targetSheetName, rowNum, numPaid, numFull, chosenPayMethod, isLidaTarget) {
+    const paidRound = Math.round(Number(numPaid) || 0);
+    const fullRound = (numFull && numFull > paidRound) ? Math.round(Number(numFull)) : 0;
+    const effBase = fullRound > 0 ? fullRound : paidRound;
+    const masterShare = isLidaTarget ? paidRound : Math.round(effBase * 0.40);
+    const mkAmt = (!isLidaTarget && chosenPayMethod === 'mk') ? paidRound : 0;
+    const cashAmt = (mkAmt === 0 && chosenPayMethod === 'cash') ? paidRound : 0;
+    const cardAmt = Math.max(0, paidRound - mkAmt - cashAmt);
+    const netPay = masterShare - mkAmt;
+    const isDisc = fullRound > paidRound;
+
+    function patchMonthList(monthsArr) {
+      if (!Array.isArray(monthsArr)) return false;
+      let changedAny = false;
+      monthsArr.forEach(m => {
+        if (!m || !Array.isArray(m.sessions)) return;
+        const sess = m.sessions.find(s => s.sh === targetSheetName && s.rn === rowNum && s.unpaid === 1);
+        if (!sess) return;
+        sess.unpaid = 0;
+        sess.p = paidRound;
+        sess.mp = masterShare;
+        sess.mk = mkAmt;
+        sess.ca = cashAmt;
+        sess.net = netPay;
+        sess.pm = chosenPayMethod;
+        sess.disc = isDisc ? 1 : 0;
+
+        if (sess.d <= 15) {
+          m.unpaid1_15 = Math.max(0, (m.unpaid1_15 || 1) - 1);
+          m.cnt1_15 = (m.cnt1_15 || 0) + 1;
+          m.rev1_15 = (m.rev1_15 || 0) + paidRound;
+          m.card1_15 = (m.card1_15 || 0) + cardAmt;
+          m.cash1_15 = (m.cash1_15 || 0) + cashAmt;
+          m.mk1_15 = (m.mk1_15 || 0) + mkAmt;
+          m.earned1_15 = (m.earned1_15 || 0) + masterShare;
+          m.pay1_15 = (m.pay1_15 || 0) + netPay;
+        } else {
+          m.unpaid16_end = Math.max(0, (m.unpaid16_end || 1) - 1);
+          m.cnt16_end = (m.cnt16_end || 0) + 1;
+          m.rev16_end = (m.rev16_end || 0) + paidRound;
+          m.card16_end = (m.card16_end || 0) + cardAmt;
+          m.cash16_end = (m.cash16_end || 0) + cashAmt;
+          m.mk16_end = (m.mk16_end || 0) + mkAmt;
+          m.earned16_end = (m.earned16_end || 0) + masterShare;
+          m.pay16_end = (m.pay16_end || 0) + netPay;
+        }
+        m.unpaidTotal = Math.max(0, (m.unpaidTotal || 1) - 1);
+        m.cntTotal = (m.cntTotal || 0) + 1;
+        m.revTotal = (m.revTotal || 0) + paidRound;
+        m.cardTotal = (m.cardTotal || 0) + cardAmt;
+        m.cashTotal = (m.cashTotal || 0) + cashAmt;
+        m.mkTotal = (m.mkTotal || 0) + mkAmt;
+        m.earnedTotal = (m.earnedTotal || 0) + masterShare;
+        m.payTotal = (m.payTotal || 0) + netPay;
+        changedAny = true;
+      });
+      return changedAny;
+    }
+
+    const chFeed = patchMonthList(salaryMonthsData);
+    let chStudio = false;
+    if (studioDataCache && studioDataCache.salaryByMaster) {
+      Object.keys(studioDataCache.salaryByMaster).forEach(mk => {
+        if (patchMonthList(studioDataCache.salaryByMaster[mk])) chStudio = true;
+      });
+    }
+
+    if (chFeed) renderSalaryStats();
+    if (chStudio) renderStudioPayoutCard();
+    const reconModal = document.getElementById('reconciliationModal');
+    if ((chFeed || chStudio) && reconModal && reconModal.classList.contains('active') && activeReconCtx) {
+      renderReconciliationModalContent();
+    }
+  }
+
   function renderReconciliationModalContent() {
     if (!activeReconCtx) return;
     const { st, periodKey, isLida, masterName } = activeReconCtx;
     const sl = getPeriodSliceFromMonthStat(st, periodKey);
+
+    // Если на фильтре «Нет оплаты» только что закрыли последний долг — переключаемся на «Все»
+    if (activeReconFilter === 'unpaid' && sl.unpaid === 0) {
+      activeReconFilter = 'all';
+    }
 
     document.getElementById('reconModalTitle').textContent = 'Сверка · ' + sl.title;
     document.getElementById('reconModalSub').textContent = (masterName ? (masterName + ' · ') : '') + (st.label || '');
@@ -11528,24 +11746,33 @@
         <div style="font-size:11px; color:var(--ios-muted); margin-top:2px;">${escapeHtmlText(formulaParts.join(' · '))}</div>
       `;
     }
+    if (sl.unpaid > 0) {
+      sumHtml += `
+        <div class="pb-unpaid-warn" style="margin-top:8px;">
+          <span>⚠️ Не внесена сумма: ${sl.unpaid} виз. — нажмите, чтобы ввести</span>
+        </div>
+      `;
+    }
     sumCard.innerHTML = sumHtml;
 
     // Подсчёт фильтров
-    const cntCard = sl.sessions.filter(s => s.pm === 'card').length;
-    const cntCash = sl.sessions.filter(s => s.pm === 'cash').length;
-    const cntMk = isLida ? 0 : sl.sessions.filter(s => s.pm === 'mk').length;
-    const cntDisc = sl.sessions.filter(s => s.disc === 1).length;
+    const cntUnpaid = sl.unpaid;
+    const cntCard = sl.sessions.filter(s => s.unpaid !== 1 && s.pm === 'card').length;
+    const cntCash = sl.sessions.filter(s => s.unpaid !== 1 && s.pm === 'cash').length;
+    const cntMk = isLida ? 0 : sl.sessions.filter(s => s.unpaid !== 1 && s.pm === 'mk').length;
+    const cntDisc = sl.sessions.filter(s => s.unpaid !== 1 && s.disc === 1).length;
     const cntAdv = isLida ? 0 : sl.advances.length;
     const cntAll = sl.sessions.length + cntAdv;
 
-    const filterDefs = [{ key: 'all', label: `Все (${cntAll})`, show: true }];
-    if (cntMk > 0) filterDefs.push({ key: 'mk', label: `МК (${cntMk})`, show: true });
-    if (cntCash > 0) filterDefs.push({ key: 'cash', label: `Нал (${cntCash})`, show: true });
-    if (cntCard > 0 && (cntMk > 0 || cntCash > 0 || cntDisc > 0 || cntAdv > 0)) {
-      filterDefs.push({ key: 'card', label: `Карта (${cntCard})`, show: true });
+    const filterDefs = [{ key: 'all', label: `Все (${cntAll})`, warn: false }];
+    if (cntUnpaid > 0) filterDefs.push({ key: 'unpaid', label: `⚠️ Нет оплаты (${cntUnpaid})`, warn: true });
+    if (cntMk > 0) filterDefs.push({ key: 'mk', label: `МК (${cntMk})`, warn: false });
+    if (cntCash > 0) filterDefs.push({ key: 'cash', label: `Нал (${cntCash})`, warn: false });
+    if (cntCard > 0 && (cntUnpaid > 0 || cntMk > 0 || cntCash > 0 || cntDisc > 0 || cntAdv > 0)) {
+      filterDefs.push({ key: 'card', label: `Карта (${cntCard})`, warn: false });
     }
-    if (cntDisc > 0) filterDefs.push({ key: 'disc', label: `Скидки (${cntDisc})`, show: true });
-    if (cntAdv > 0) filterDefs.push({ key: 'adv', label: `Авансы (${cntAdv})`, show: true });
+    if (cntDisc > 0) filterDefs.push({ key: 'disc', label: `Скидки (${cntDisc})`, warn: false });
+    if (cntAdv > 0) filterDefs.push({ key: 'adv', label: `Авансы (${cntAdv})`, warn: false });
 
     const chipsRow = document.getElementById('reconChipsRow');
     chipsRow.innerHTML = '';
@@ -11554,7 +11781,7 @@
       filterDefs.forEach(fd => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'recon-chip' + (activeReconFilter === fd.key ? ' active' : '');
+        b.className = 'recon-chip' + (fd.warn ? ' warn-chip' : '') + (activeReconFilter === fd.key ? ' active' : '');
         b.textContent = fd.label;
         b.onclick = () => setReconFilter(fd.key);
         chipsRow.appendChild(b);
@@ -11574,7 +11801,7 @@
         dayGroupsMap[iso] = {
           iso: iso,
           title: `${dNum} ${MONTHS_GEN_RU[mNum] || ''}`,
-          card: 0, cash: 0, mk: 0, total: 0,
+          card: 0, cash: 0, mk: 0, total: 0, unpaidCnt: 0,
           rows: []
         };
         dayOrder.push(iso);
@@ -11584,16 +11811,22 @@
 
     if (activeReconFilter !== 'adv') {
       sl.sessions.forEach(s => {
-        if (activeReconFilter === 'card' && s.pm !== 'card') return;
-        if (activeReconFilter === 'cash' && s.pm !== 'cash') return;
-        if (activeReconFilter === 'mk' && s.pm !== 'mk') return;
-        if (activeReconFilter === 'disc' && s.disc !== 1) return;
+        const isUnp = (s.unpaid === 1);
+        if (activeReconFilter === 'unpaid' && !isUnp) return;
+        if (activeReconFilter === 'card' && (isUnp || s.pm !== 'card')) return;
+        if (activeReconFilter === 'cash' && (isUnp || s.pm !== 'cash')) return;
+        if (activeReconFilter === 'mk' && (isUnp || s.pm !== 'mk')) return;
+        if (activeReconFilter === 'disc' && (isUnp || s.disc !== 1)) return;
 
         const grp = ensureReconDay(s.iso, s.d);
-        grp.total += s.p;
-        if (s.pm === 'mk') grp.mk += s.mk;
-        else if (s.pm === 'cash') grp.cash += s.ca;
-        else grp.card += s.p;
+        if (isUnp) {
+          grp.unpaidCnt++;
+        } else {
+          grp.total += s.p;
+          if (s.pm === 'mk') grp.mk += s.mk;
+          else if (s.pm === 'cash') grp.cash += s.ca;
+          else grp.card += s.p;
+        }
         grp.rows.push({ kind: 'session', data: s });
       });
     }
@@ -11620,6 +11853,7 @@
       if (grp.card > 0) dayMetaBits.push('Карта ' + grp.card.toLocaleString('ru-RU'));
       if (grp.cash > 0) dayMetaBits.push('Нал ' + grp.cash.toLocaleString('ru-RU'));
       if (!isLida && grp.mk > 0) dayMetaBits.push('МК ' + grp.mk.toLocaleString('ru-RU'));
+      if (grp.unpaidCnt > 0) dayMetaBits.push('⚠️ ' + grp.unpaidCnt + ' без опл.');
 
       const hdr = document.createElement('div');
       hdr.className = 'recon-day-hdr';
@@ -11645,49 +11879,66 @@
           `;
         } else {
           const s = entry.data;
-          rowEl.className = 'recon-row';
-          rowEl.onclick = () => jumpFromReconToDate(s.iso);
+          const isUnp = (s.unpaid === 1);
 
-          const badges = [];
-          if (s.pm === 'cash') badges.push('<span class="cash-mini-pill">Нал</span>');
-          if (!isLida && s.pm === 'mk') badges.push('<span class="mk-mini-pill">МК</span>');
-          if (s.disc === 1) badges.push('<span class="disc-mini-pill">Скидка</span>');
-
-          let subLine = '';
-          let rightValHtml = '';
-
-          if (isLida) {
-            rightValHtml = `<div class="recon-net neu">${s.p.toLocaleString('ru-RU')} ₽</div>`;
-            if (s.disc === 1) subLine = 'Визит со скидкой';
-          } else {
-            if (s.pm === 'mk') {
-              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% = ${s.mp.toLocaleString('ru-RU')} ₽ (забрала ${s.mk.toLocaleString('ru-RU')} ₽)`;
-            } else if (s.disc === 1) {
-              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% от прайса`;
-            } else {
-              subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽`;
-            }
-
-            if (s.net > 0) {
-              rightValHtml = `<div class="recon-net pos">+${s.net.toLocaleString('ru-RU')} ₽</div>`;
-            } else if (s.net < 0) {
-              rightValHtml = `<div class="recon-net neg">−${Math.abs(s.net).toLocaleString('ru-RU')} ₽</div>`;
-            } else {
-              rightValHtml = `<div class="recon-net neu">0 ₽</div>`;
-            }
-          }
-
-          rowEl.innerHTML = `
-            <div class="recon-row-main">
-              <div class="recon-row-top">
-                ${s.t ? `<span class="recon-time">${escapeHtmlText(s.t)}</span>` : ''}
-                <span>${escapeHtmlText(s.c)}</span>
-                ${badges.join('')}
+          if (isUnp) {
+            rowEl.className = 'recon-row unpaid-row';
+            rowEl.onclick = () => openVisitModalFromRecon(s);
+            rowEl.innerHTML = `
+              <div class="recon-row-main">
+                <div class="recon-row-top">
+                  ${s.t ? `<span class="recon-time">${escapeHtmlText(s.t)}</span>` : ''}
+                  <span>${escapeHtmlText(s.c)}</span>
+                </div>
+                <div class="recon-row-sub" style="color:#ffd080;">Сумма не внесена${s.cm ? (' · ' + escapeHtmlText(s.cm)) : ''}</div>
               </div>
-              ${subLine ? `<div class="recon-row-sub">${escapeHtmlText(subLine)}</div>` : ''}
-            </div>
-            ${rightValHtml}
-          `;
+              <span class="recon-add-pill">＋ Сумма</span>
+            `;
+          } else {
+            rowEl.className = 'recon-row';
+            rowEl.onclick = () => jumpFromReconToDate(s.iso);
+
+            const badges = [];
+            if (s.pm === 'cash') badges.push('<span class="cash-mini-pill">Нал</span>');
+            if (!isLida && s.pm === 'mk') badges.push('<span class="mk-mini-pill">МК</span>');
+            if (s.disc === 1) badges.push('<span class="disc-mini-pill">Скидка</span>');
+
+            let subLine = '';
+            let rightValHtml = '';
+
+            if (isLida) {
+              rightValHtml = `<div class="recon-net neu">${s.p.toLocaleString('ru-RU')} ₽</div>`;
+              if (s.disc === 1) subLine = 'Визит со скидкой';
+            } else {
+              if (s.pm === 'mk') {
+                subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% = ${s.mp.toLocaleString('ru-RU')} ₽ (забрала ${s.mk.toLocaleString('ru-RU')} ₽)`;
+              } else if (s.disc === 1) {
+                subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽ · 40% от прайса`;
+              } else {
+                subLine = `Оплата ${s.p.toLocaleString('ru-RU')} ₽`;
+              }
+
+              if (s.net > 0) {
+                rightValHtml = `<div class="recon-net pos">+${s.net.toLocaleString('ru-RU')} ₽</div>`;
+              } else if (s.net < 0) {
+                rightValHtml = `<div class="recon-net neg">−${Math.abs(s.net).toLocaleString('ru-RU')} ₽</div>`;
+              } else {
+                rightValHtml = `<div class="recon-net neu">0 ₽</div>`;
+              }
+            }
+
+            rowEl.innerHTML = `
+              <div class="recon-row-main">
+                <div class="recon-row-top">
+                  ${s.t ? `<span class="recon-time">${escapeHtmlText(s.t)}</span>` : ''}
+                  <span>${escapeHtmlText(s.c)}</span>
+                  ${badges.join('')}
+                </div>
+                ${subLine ? `<div class="recon-row-sub">${escapeHtmlText(subLine)}</div>` : ''}
+              </div>
+              ${rightValHtml}
+            `;
+          }
         }
         listBox.appendChild(rowEl);
       });
