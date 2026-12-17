@@ -3679,11 +3679,13 @@
         <span class="tpl-tag-chip" onclick="insertTemplateTag('tplReviewInput', '{ссылка}')">{ссылка}</span>
       </div>
       <input type="text" class="ios-input" id="tplReviewLinkInput" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;" placeholder="Ссылка на отзывы Яндекс Карт" oninput="updateTemplatePreviews()">
+      <input type="text" class="ios-input" id="tplReviewTagInput" style="font-size:12px; padding:7px 10px; margin-bottom:4px;" placeholder="Метка в таблицу (пусто = авто из текста)" oninput="updateTemplatePreviews()">
+      <div id="tplReviewTagPreview" style="font-size:11px; color:var(--ios-green); margin-bottom:6px;"></div>
       <div class="tpl-preview-box" id="tplReviewPreview"></div>
     </div>
 
     <div class="field">
-      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 40 дней <span class="ob-seg-pill returned">Без скидки</span></label>
+      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 40 дней <span class="ob-seg-pill returned" id="tplPot40Pill">Без скидки и карты</span></label>
       <textarea class="tpl-textarea" id="tplPoteryashkaInput" oninput="updateTemplatePreviews()"></textarea>
       <div class="tpl-tags-row">
         <span class="tpl-tag-chip" onclick="insertTemplateTag('tplPoteryashkaInput', '{имя}')">{имя}</span>
@@ -3693,15 +3695,17 @@
     </div>
 
     <div class="field">
-      <label style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">Возврат −50% <span class="ob-seg-pill warm">60 дней</span><span class="ob-seg-pill onetime">Вся Старая база</span></label>
-      <textarea class="tpl-textarea" style="min-height:82px;" id="tplOldWarmInput"></textarea>
-      <div style="font-size:11px; color:var(--ios-green); margin-top:4px;">Авто-метка при записи: <b>Возврат -50%</b> (запускает счётчик 1→5)</div>
+      <label style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">Возврат <span class="ob-seg-pill warm" id="tplOldWarmPill">60 дней</span><span class="ob-seg-pill onetime">Вся Старая база</span></label>
+      <textarea class="tpl-textarea" style="min-height:82px;" id="tplOldWarmInput" oninput="updateTemplatePreviews()"></textarea>
+      <input type="text" class="ios-input" id="tplReturnTagInput" style="font-size:12px; padding:7px 10px; margin-top:6px;" placeholder="Метка в таблицу (пусто = авто из текста)" oninput="updateTemplatePreviews()">
+      <div id="tplReturnTagPreview" style="font-size:11px; color:var(--ios-green); margin-top:4px;"></div>
     </div>
 
     <div class="field">
-      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 90 дней <span class="ob-seg-pill long">Финал −50%</span></label>
-      <textarea class="tpl-textarea" style="min-height:74px;" id="tplPotFinalInput"></textarea>
-      <div style="font-size:11px; color:var(--ios-green); margin-top:4px;">Авто-метка при записи: <b>Возврат -50%</b> (запускает счётчик 1→5)</div>
+      <label style="display:flex; align-items:center; gap:6px;">Потеряшки · 90 дней <span class="ob-seg-pill long" id="tplPotFinalPill">Финал</span></label>
+      <textarea class="tpl-textarea" style="min-height:74px;" id="tplPotFinalInput" oninput="updateTemplatePreviews()"></textarea>
+      <input type="text" class="ios-input" id="tplPotFinalTagInput" style="font-size:12px; padding:7px 10px; margin-top:6px;" placeholder="Метка в таблицу (пусто = авто из текста)" oninput="updateTemplatePreviews()">
+      <div id="tplPotFinalTagPreview" style="font-size:11px; color:var(--ios-green); margin-top:4px;"></div>
     </div>
 
     <div class="tpl-preview-box" style="margin-bottom:10px; font-size:11.5px; line-height:1.45;">
@@ -3874,7 +3878,10 @@
     reviewLink: YANDEX_REVIEWS_DEFAULT_URL,
     oldBaseWarm: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
     oldBaseLong: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
-    oldBaseOneTime: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?"
+    oldBaseOneTime: "{имя}, добрый день! 🤍 Это студия «Лакоморье». Давно не было повода вас порадовать — дарим скидку 50% на маникюр у любого мастера ✨ С однотонным покрытием выйдет 1 250 ₽ вместо 2 500 ₽. Записаться со скидкой можно в течение 10 дней — на любую дату, даже на месяц вперёд 💅 Подобрать удобное время?",
+    returnTagOverride: "",
+    potFinalTagOverride: "",
+    reviewTagOverride: ""
   };
 
   let tasksSubView = 'today'; // 'today' | 'oldbase'
@@ -5500,9 +5507,12 @@
     if (item.service) subParts.push(item.service);
 
     const stageNum = item.stage || (item.daysPassed >= 90 ? 3 : (item.daysPassed >= 60 ? 2 : 1));
-    let stagePillHtml = '<span class="ob-seg-pill returned">40 дн</span>';
-    if (stageNum === 2) stagePillHtml = '<span class="ob-seg-pill warm">60 дн · −50%</span>';
-    else if (stageNum === 3) stagePillHtml = '<span class="ob-seg-pill long">90 дн · Финал −50%</span>';
+    const pot60Info = getActiveTemplatePromoInfo('pot60');
+    const pot90Info = getActiveTemplatePromoInfo('pot90');
+    const pot40Info = getActiveTemplatePromoInfo('pot40');
+    let stagePillHtml = `<span class="ob-seg-pill returned">40 дн${pot40Info.short ? (' · ' + escapeHtmlText(pot40Info.short)) : ''}</span>`;
+    if (stageNum === 2) stagePillHtml = `<span class="ob-seg-pill warm">60 дн${pot60Info.short ? (' · ' + escapeHtmlText(pot60Info.short)) : ''}</span>`;
+    else if (stageNum === 3) stagePillHtml = `<span class="ob-seg-pill long">90 дн · Финал${pot90Info.short ? (' ' + escapeHtmlText(pot90Info.short)) : ''}</span>`;
 
     let rightLabel = '';
     let isWarnRight = false;
@@ -5559,11 +5569,18 @@
       drawer.appendChild(infoLine);
 
       if (!item.isContacted) {
+        const curStagePromo = stageNum === 3 ? pot90Info : (stageNum === 2 ? pot60Info : pot40Info);
         const stageHint = document.createElement('div');
         stageHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
-        stageHint.innerHTML = (stageNum >= 2)
-          ? 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)'
-          : 'Мягкое напоминание без скидки (на 60-й день придёт −50%)';
+        if (stageNum >= 2 && curStagePromo.tag) {
+          stageHint.innerHTML = `Авто-акция при записи: <b style="color:#fff;">${escapeHtmlText(curStagePromo.tag)}</b> (+ карта 1→5)`;
+        } else if (stageNum === 1 && curStagePromo.tag) {
+          stageHint.innerHTML = `Авто-акция при записи: <b style="color:#fff;">${escapeHtmlText(curStagePromo.tag)}</b> (без карты 1→5)`;
+        } else if (stageNum === 1) {
+          stageHint.textContent = `Мягкое напоминание без скидки и без карты 1→5${pot60Info.short ? (' (на 60-й день придёт ' + pot60Info.short + ')') : ''}`;
+        } else {
+          stageHint.textContent = 'Без авто-метки скидки (добавьте скидку или подарок в шаблон)';
+        }
         drawer.appendChild(stageHint);
       }
 
@@ -5582,8 +5599,9 @@
         renderMessengerButtonsInto(msgStrip, item.client, item.contact, potMsgText, {
           compact: true,
           onChannelTap: () => {
-            if (stageNum >= 2) {
-              registerPromoSentSilently(item.client, item.contact, 'return50');
+            const potSendType = stageNum === 3 ? 'poteryashka_90' : (stageNum === 2 ? 'poteryashka_60' : 'poteryashka_40');
+            if (stageNum >= 2 || pot40Info.tag) {
+              registerPromoSentSilently(item.client, item.contact, potSendType);
             }
             showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => potAction(null, item.rowNumber, 'contacted'));
           }
@@ -5938,7 +5956,9 @@
     }
 
     const stBadgeHtml = (!isDayOff && !isTraining && !isEmptySlot) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
-    const fifthTagHtml = (!isDayOff && !isTraining && !isEmptySlot && item.isFifthVisit && !item.sumLocked) ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+    const fifthTagHtml = (!isDayOff && !isTraining && !isEmptySlot && !item.sumLocked)
+      ? (item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : ''))
+      : '';
     const noShowTagHtml = (IS_ADMIN && !isDayOff && !isTraining && !isEmptySlot && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
     const nextTagHtml = isNextClient ? '<span class="next-client-tag">Следующая</span>' : '';
     const isRemoteAdminOnly = (IS_ADMIN && !IS_OWNER);
@@ -6259,6 +6279,10 @@
         statParts.push('<span class="fifth-visit-pill" style="margin-left:0;">5-й визит · скидка 50%</span>');
       } else if (activeItem.returnCycleNum >= 1 && activeItem.returnCycleNum <= 4) {
         statParts.push(`<span class="ob-seg-pill warm">Карта возврата: ${activeItem.returnCycleNum}/5</span>`);
+      } else if (activeItem.isNewClient) {
+        statParts.push('<span class="ob-seg-pill onetime">Новый клиент · карта 1/5</span>');
+      } else if (activeItem.visitNumber >= 2 && activeItem.visitNumber <= 4) {
+        statParts.push(`<span class="ob-seg-pill warm">Карта: ${activeItem.visitNumber}/5</span>`);
       }
       if (IS_ADMIN && activeItem.clientNoShows > 0) {
         const nsWord = activeItem.clientNoShows === 1 ? 'неявка' : (activeItem.clientNoShows < 5 ? 'неявки' : 'неявок');
@@ -6289,8 +6313,9 @@
 
     const cleanBaseComment = (activeItem.comment || '')
       .replace(/(?:\s*[\/|]\s*)?рулетка\s*:[^\n]*/gi, '')
-      .replace(/(?:\s*[\/|]\s*)?возврат\s*[-–—]\s*(?:50%|1000₽?)(?:\s*\([^)]*\))?/gi, '')
-      .replace(/(?:\s*[\/|]\s*)?(?:за\s*)?отзыв\s*[-–—]?\s*300₽?(?:\s*\([^)]*\))?/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?возврат\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?(?:за\s*)?отзыв\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
+      .replace(/(?:\s*[\/|]\s*)?акция\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
       .replace(/(?:\s*[\/|]\s*)?потеряшка\s*:[^\/|\n]*/gi, '')
       .replace(/(?:\s*[\/|]\s*)\b(?:spa|спа)\b/gi, '')
       .replace(/^\s*(?:spa|спа)\s*$/gi, '')
@@ -6302,7 +6327,7 @@
       .trim();
     document.getElementById('rebookCommentInput').value = cleanBaseComment;
     syncServiceCodeChips('rebookCommentInput');
-    const hasStudioDiscountPromoTag = /возврат\s*[-–—]\s*(?:50%|1000)|отзыв\s*[-–—]?\s*300/i.test(activeItem.comment || '');
+    const hasStudioDiscountPromoTag = /(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*\d+(?:\s*%|\s*(?:₽|руб|р))/i.test(activeItem.comment || '');
     setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && (!!activeItem.isFifthVisit || hasStudioDiscountPromoTag));
 
     // Сброс способа оплаты: Карта | Наличка | МК (МК скрыт для Лиды)
@@ -8404,7 +8429,9 @@
           const isFutureDay = (studioSelectedIso > todayIso);
           const showInlineConfirmBtns = !item.isTraining && (isFutureDay || (isRemoteAdminOnly && !item.sumLocked && studioSelectedIso === todayIso));
           const stBadgeHtml = (!item.isTraining && !showInlineConfirmBtns) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
-          const fifthTagHtml = (!item.isTraining && item.isFifthVisit && !item.sumLocked) ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+          const fifthTagHtml = (!item.isTraining && !item.sumLocked)
+            ? (item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : ''))
+            : '';
           const noShowTagHtml = (!item.isTraining && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
 
           row.innerHTML = `
@@ -8822,15 +8849,113 @@
   }
 
   // --- РЕДАКТОР ШАБЛОНОВ СООБЩЕНИЙ (v8.3) ---
+  function extractPromoInfoFromTemplateTextClient(tplText, kind, customOverride) {
+    const prefix = (kind === 'review') ? 'Отзыв' : ((kind === 'promo40') ? 'Акция' : 'Возврат');
+    const ov = String(customOverride || '').trim();
+    if (ov) {
+      if (/^(?:нет|без\s+скидки|-|none)$/i.test(ov)) return { tag: '', short: '' };
+      const hasPref = /^(?:возврат|отзыв|акция)(?:\s*[-–—\u2212:])/i.test(ov);
+      const fullTag = hasPref ? ov : (/^[-–—\u2212]/.test(ov) ? (prefix + ' ' + ov) : (prefix + ': ' + ov));
+      const shortLbl = ov.replace(/^(?:возврат|отзыв|акция)\s*[-–—\u2212:]\s*/i, '').trim() || ov;
+      return { tag: fullTag, short: shortLbl };
+    }
+
+    const s = String(tplText || '').trim();
+    if (!s) return { tag: '', short: '' };
+
+    let mPct = s.match(/(?:скидк[аеуи]?\s*(?:в\s+размере\s*|до\s*|на\s*)?[-–—\u2212]?\s*|[-–—\u2212]\s*)(\d{1,3})\s*%/i);
+    if (!mPct) {
+      mPct = s.match(/(?:^|[\s,(—–\u2212-])(\d{1,2})\s*%\s*(?:скидк|на\s+(?:маникюр|педикюр|комбо|покрыт|перв|следующ|люб|услуг|визит)|от\s+стоимост)/i);
+    }
+    if (!mPct) {
+      mPct = s.match(/(?:дарим|подарим)\s+(?:вам\s+)?(\d{1,2})\s*%/i);
+    }
+    if (mPct) {
+      const pct = parseInt(mPct[1], 10);
+      if (pct >= 5 && pct <= 100 && (pct < 100 || /скидк/i.test(mPct[0]))) {
+        return { tag: `${prefix} -${pct}%`, short: `−${pct}%` };
+      }
+    }
+
+    let mRub = s.match(/(?:скидк[аеуи]?|подар(?:им|ок|очек|ить)|дарим|выгод[аеу]|бонус(?:ом)?|купон|сертификат|комплимент|минус|[-–—\u2212])\s*(?:вам\s+)?(?:в\s+размере\s*|на\s+сумму\s*|на\s*|в\s+)?(\d{1,2}\s+\d{3}|\d{2,5})\s*(?:₽|руб(?:лей|ля|\.)?|р(?:\.|(?=$|[\s,.;:!?)])))/i);
+    if (!mRub) {
+      mRub = s.match(/(?:^|[\s,(—–\u2212-])(\d{1,2}\s+\d{3}|\d{2,5})\s*(?:₽|руб(?:лей|ля|\.)?|р\.)\s*(?:в\s+подарок|скидк|бонусом|за\s+отзыв|на\s+следующ)/i);
+    }
+    if (mRub) {
+      const amt = parseInt(String(mRub[1]).replace(/\s+/g, ''), 10);
+      if (amt >= 50 && amt <= 10000) return { tag: `${prefix} -${amt}₽`, short: `−${amt} ₽` };
+    }
+
+    const hasGiftCtx = /(?:подар|дарим|бесплатн|0\s*(?:₽|руб)|комплимент|в\s+честь|акци|бонус|за\s+наш\s+сч[её]т|без\s+доплат)/i.test(s);
+    const servicePatterns = [
+      [/(?:зимн[а-яё]*\s+)?(?:spa|спа)[\s-]*уход[а-яё]*/i, 'SPA-уход', true],
+      [/(?:^|[\s,(—–\u2212-])(?:spa|спа)(?=$|[\s,.;:!?)-])/i, 'SPA', true],
+      [/парафинотерап[а-яё]*|парафин[а-яё]*/i, 'Парафинотерапия', true],
+      [/бомбочк[а-яё]*/i, 'Бомбочки', true],
+      [/масл[оа]\s+для\s+кутикул[а-яё]*/i, 'Масло для кутикулы', true],
+      [/крем[а-яё]*\s+для\s+рук/i, 'Крем для рук', true],
+      [/бесплатн[а-яё]*\s+маникюр[а-яё]*|маникюр[а-яё]*\s+в\s+подарок|маникюр[а-яё]*\s+(?:за\s+)?0\s*(?:₽|руб)/i, 'Бесплатный маникюр', true],
+      [/бесплатн[а-яё]*\s+педикюр[а-яё]*|педикюр[а-яё]*\s+в\s+подарок|педикюр[а-яё]*\s+(?:за\s+)?0\s*(?:₽|руб)/i, 'Бесплатный педикюр', true],
+      [/японск[а-яё]*\s+маникюр[а-яё]*/i, 'Японский маникюр', false],
+      [/укреплен[а-яё]*(?:\s+гел[а-яё]*)?/i, 'Укрепление', false],
+      [/френч[а-яё]*|фрэнч[а-яё]*/i, 'Френч', false],
+      [/дизайн[а-яё]*/i, 'Дизайн', false],
+      [/сняти[еяю][а-яё]*/i, 'Снятие', false],
+      [/ремонт[а-яё]*(?:\s+ногт[а-яё]*)?/i, 'Ремонт', false],
+      [/массаж[а-яё]*/i, 'Массаж', false],
+      [/пилинг[а-яё]*|скраб[а-яё]*/i, 'Пилинг', false],
+      [/уход[а-яё]*(?:\s+для\s+рук)?/i, 'Уход для рук', false],
+      [/бесплатн[а-яё]*\s+покрыт[а-яё]*|покрыт[а-яё]*\s+в\s+подарок/i, 'Покрытие', true],
+      [/бесплатн[а-яё]*\s+наращив[а-яё]*|наращив[а-яё]*\s+в\s+подарок/i, 'Наращивание', true]
+    ];
+    for (let i = 0; i < servicePatterns.length; i++) {
+      if (servicePatterns[i][0].test(s) && (servicePatterns[i][2] || hasGiftCtx)) {
+        return { tag: `${prefix}: ${servicePatterns[i][1]}`, short: servicePatterns[i][1] };
+      }
+    }
+
+    let mGen = s.match(/(?:дарим|подарим)\s+(?:вам\s+)?([а-яёa-z][а-яёa-z0-9\s-]{2,26}?)(?=[.,!?\n✨🎁💅🤍—–\u2212]|(?:\s+(?:к|на|при|у|до|в\s+течение|от)(?=$|\s))|$)/i);
+    if (!mGen) mGen = s.match(/бесплатн(?:ый|ая|ое|ую|ые)\s+([а-яёa-z][а-яёa-z0-9\s-]{2,24}?)(?=[.,!?\n✨🎁💅🤍—–\u2212]|(?:\s+(?:к|на|при|у|до|в\s+течение|от)(?=$|\s))|$)/i);
+    if (!mGen) mGen = s.match(/(?:подар(?:ок|очек)\s*[:—–\u2212-]\s*)([а-яёa-z][а-яёa-z0-9\s-]{2,24}?)(?=[.,!?\n✨🎁💅🤍]|$)/i);
+    if (!mGen) mGen = s.match(/(?:^|[.,!?\n—–\u2212-]\s*)([а-яёa-z][а-яёa-z0-9\s-]{2,24}?)\s+(?:в\s+подарок|бесплатно|за\s+наш\s+сч[её]т)/i);
+    if (mGen) {
+      let phrase = String(mGen[1] || '').replace(/\s+/g, ' ').replace(/^[\s\-—–\u2212]+|[\s\-—–\u2212]+$/g, '');
+      if (phrase && !/^(?:вам|скидк[а-яё]*|наш[а-яё]*|это|всё|все|что|как)$/i.test(phrase)) {
+        phrase = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+        return { tag: `${prefix}: ${phrase}`, short: phrase };
+      }
+    }
+
+    if (kind === 'return') return { tag: 'Возврат: акция', short: 'акция' };
+    return { tag: '', short: '' };
+  }
+
+  function getActiveTemplatePromoInfo(kind) {
+    const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
+    if (kind === 'pot90' || kind === 'returnFinal') {
+      return extractPromoInfoFromTemplateTextClient(t.poteryashkaFinal || DEFAULT_MSG_TEMPLATES.poteryashkaFinal, 'return', t.potFinalTagOverride);
+    }
+    if (kind === 'pot40') {
+      return extractPromoInfoFromTemplateTextClient(t.poteryashka || DEFAULT_MSG_TEMPLATES.poteryashka, 'promo40', '');
+    }
+    if (kind === 'review') {
+      return extractPromoInfoFromTemplateTextClient(t.review || DEFAULT_MSG_TEMPLATES.review, 'review', t.reviewTagOverride);
+    }
+    return extractPromoInfoFromTemplateTextClient(t.oldBaseWarm || t.oldBaseLong || t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseWarm, 'return', t.returnTagOverride);
+  }
+
   function openTemplatesModal() {
     if (!IS_ADMIN) return;
     const t = messageTemplates || DEFAULT_MSG_TEMPLATES;
     document.getElementById('tplReminderInput').value = t.reminder || DEFAULT_MSG_TEMPLATES.reminder;
     document.getElementById('tplReviewInput').value = t.review || DEFAULT_MSG_TEMPLATES.review;
     document.getElementById('tplReviewLinkInput').value = t.reviewLink || DEFAULT_MSG_TEMPLATES.reviewLink;
+    document.getElementById('tplReviewTagInput').value = t.reviewTagOverride || '';
     document.getElementById('tplPoteryashkaInput').value = t.poteryashka || DEFAULT_MSG_TEMPLATES.poteryashka;
     document.getElementById('tplOldWarmInput').value = t.oldBaseWarm || t.oldBaseLong || t.oldBaseOneTime || DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    document.getElementById('tplReturnTagInput').value = t.returnTagOverride || '';
     document.getElementById('tplPotFinalInput').value = t.poteryashkaFinal || DEFAULT_MSG_TEMPLATES.poteryashkaFinal;
+    document.getElementById('tplPotFinalTagInput').value = t.potFinalTagOverride || '';
     setBtnState(document.getElementById('btnSaveTemplates'), 'idle', 'Сохранить шаблоны');
     updateTemplatePreviews();
     openModalWithHistory('templatesModal');
@@ -8855,7 +8980,12 @@
     const rTpl = document.getElementById('tplReminderInput').value || '';
     const revTpl = document.getElementById('tplReviewInput').value || '';
     const revLink = document.getElementById('tplReviewLinkInput').value.trim() || YANDEX_REVIEWS_DEFAULT_URL;
+    const revOv = document.getElementById('tplReviewTagInput').value.trim();
     const pTpl = document.getElementById('tplPoteryashkaInput').value || '';
+    const retTpl = document.getElementById('tplOldWarmInput').value || '';
+    const retOv = document.getElementById('tplReturnTagInput').value.trim();
+    const finTpl = document.getElementById('tplPotFinalInput').value || '';
+    const finOv = document.getElementById('tplPotFinalTagInput').value.trim();
 
     const rSample = rTpl
       .replace(/\{имя\}/gi, 'Анна')
@@ -8877,15 +9007,47 @@
     document.getElementById('tplReminderPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(rSample.replace(/\s{2,}/g, ' ').trim());
     document.getElementById('tplReviewPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(revSample.replace(/\s{2,}/g, ' ').trim());
     document.getElementById('tplPoteryashkaPreview').innerHTML = '<b>Пример:</b> ' + escapeHtmlText(pSample.replace(/\s{2,}/g, ' ').trim());
+
+    const revAuto = extractPromoInfoFromTemplateTextClient(revTpl, 'review', '');
+    const revFinal = extractPromoInfoFromTemplateTextClient(revTpl, 'review', revOv);
+    document.getElementById('tplReviewTagInput').placeholder = revAuto.tag ? `Авто из текста: ${revAuto.tag}` : 'Своя метка (например: Отзыв: SPA)';
+    document.getElementById('tplReviewTagPreview').innerHTML = revFinal.tag
+      ? `Метка на след. визит: <b>${escapeHtmlText(revFinal.tag)}</b> (без карты 1→5)`
+      : '<span style="color:var(--ios-muted);">Метка на след. визит: без акции</span>';
+
+    const pot40InfoTpl = extractPromoInfoFromTemplateTextClient(pTpl, 'promo40', '');
+    const pot40Pill = document.getElementById('tplPot40Pill');
+    if (pot40Pill) pot40Pill.textContent = pot40InfoTpl.short ? (pot40InfoTpl.short + ' · без карты') : 'Без скидки и карты';
+
+    const retAuto = extractPromoInfoFromTemplateTextClient(retTpl, 'return', '');
+    const retFinal = extractPromoInfoFromTemplateTextClient(retTpl, 'return', retOv);
+    const oldWarmPill = document.getElementById('tplOldWarmPill');
+    if (oldWarmPill) oldWarmPill.textContent = retFinal.short ? `60 дней · ${retFinal.short}` : '60 дней';
+    document.getElementById('tplReturnTagInput').placeholder = retAuto.tag ? `Авто из текста: ${retAuto.tag}` : 'Своя метка (например: Возврат: SPA-уход)';
+    document.getElementById('tplReturnTagPreview').innerHTML = retFinal.tag
+      ? `Метка при записи: <b>${escapeHtmlText(retFinal.tag)}</b> (запускает счётчик 1→5)`
+      : '<span style="color:var(--ios-muted);">Метка при записи: не найдена — укажите выше вручную, если нужна</span>';
+
+    const finAuto = extractPromoInfoFromTemplateTextClient(finTpl, 'return', '');
+    const finFinal = extractPromoInfoFromTemplateTextClient(finTpl, 'return', finOv);
+    const potFinPill = document.getElementById('tplPotFinalPill');
+    if (potFinPill) potFinPill.textContent = finFinal.short ? `Финал · ${finFinal.short}` : 'Финал';
+    document.getElementById('tplPotFinalTagInput').placeholder = finAuto.tag ? `Авто из текста: ${finAuto.tag}` : 'Своя метка (например: Возврат: SPA-уход)';
+    document.getElementById('tplPotFinalTagPreview').innerHTML = finFinal.tag
+      ? `Метка при записи: <b>${escapeHtmlText(finFinal.tag)}</b> (запускает счётчик 1→5)`
+      : '<span style="color:var(--ios-muted);">Метка при записи: не найдена — укажите выше вручную, если нужна</span>';
   }
 
   function resetDefaultTemplatesInModal() {
     document.getElementById('tplReminderInput').value = DEFAULT_MSG_TEMPLATES.reminder;
     document.getElementById('tplReviewInput').value = DEFAULT_MSG_TEMPLATES.review;
     document.getElementById('tplReviewLinkInput').value = DEFAULT_MSG_TEMPLATES.reviewLink;
+    document.getElementById('tplReviewTagInput').value = '';
     document.getElementById('tplPoteryashkaInput').value = DEFAULT_MSG_TEMPLATES.poteryashka;
     document.getElementById('tplOldWarmInput').value = DEFAULT_MSG_TEMPLATES.oldBaseWarm;
+    document.getElementById('tplReturnTagInput').value = '';
     document.getElementById('tplPotFinalInput').value = DEFAULT_MSG_TEMPLATES.poteryashkaFinal;
+    document.getElementById('tplPotFinalTagInput').value = '';
     updateTemplatePreviews();
   }
 
@@ -8900,7 +9062,10 @@
       poteryashkaFinal: document.getElementById('tplPotFinalInput').value.trim() || DEFAULT_MSG_TEMPLATES.poteryashkaFinal,
       oldBaseWarm: unifiedRet,
       oldBaseLong: unifiedRet,
-      oldBaseOneTime: unifiedRet
+      oldBaseOneTime: unifiedRet,
+      returnTagOverride: document.getElementById('tplReturnTagInput').value.trim(),
+      potFinalTagOverride: document.getElementById('tplPotFinalTagInput').value.trim(),
+      reviewTagOverride: document.getElementById('tplReviewTagInput').value.trim()
     };
     const btn = document.getElementById('btnSaveTemplates');
     isSavingInProgress = true;
@@ -9440,7 +9605,9 @@
     info.className = 'pipeline-info';
     info.onclick = () => openVisitModalForItem(item, item.isoDate);
 
-    const fifthHtml = item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : '';
+    const fifthHtml = item.isFifthVisit
+      ? '<span class="fifth-visit-pill">5-й · -50%</span>'
+      : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : '');
     const nsHtml = item.clientNoShows > 0 ? `<span class="noshow-pill">⚠️ ${item.clientNoShows}</span>` : '';
     const subStr = `${item.time} · ${item.masterName}` + (item.comment ? ` · ${item.comment}` : '');
     info.innerHTML = `
@@ -9525,10 +9692,12 @@
     const vpText = vp.length > 0
       ? vp.map((v, idx) => `${idx + 1}-й: ${v.dateRu}${v.master ? ' (' + v.master + ')' : ''}`).join(' · ')
       : '';
+    const revPromoInfo = getActiveTemplatePromoInfo('review');
     info.innerHTML = `
       <div class="pipeline-name">${escapeHtmlText(item.client)}</div>
       <div class="pipeline-sub">${escapeHtmlText(item.master)} · 2-й визит по студии</div>
       ${vpText ? `<div class="review-visits-line">${escapeHtmlText(vpText)}</div>` : ''}
+      ${revPromoInfo.tag ? `<div style="font-size:11px; color:var(--ios-muted); margin-top:3px;">Авто-метка на след. визит: <b style="color:#fff;">${escapeHtmlText(revPromoInfo.tag)}</b></div>` : ''}
     `;
     top.appendChild(info);
 
@@ -9996,9 +10165,12 @@
       }
 
       // Подсказка акции, которая сама пропишется в комментарий при записи этого клиента
+      const obPromoInfo = getActiveTemplatePromoInfo('returnMain');
       const promoHint = document.createElement('div');
       promoHint.style.cssText = 'font-size:11.5px; color:var(--ios-muted); margin-bottom:8px;';
-      promoHint.innerHTML = 'Авто-акция при записи: <b style="color:#fff;">Возврат -50%</b> (+ карта 1→5)';
+      promoHint.innerHTML = obPromoInfo.tag
+        ? `Авто-акция при записи: <b style="color:#fff;">${escapeHtmlText(obPromoInfo.tag)}</b> (+ карта 1→5)`
+        : 'Без авто-метки скидки (настраивается в «Шаблонах»)';
       drawer.appendChild(promoHint);
 
       // Мессенджеры (автоматически подставляют шаблон по цвету сегмента + запоминают акцию на сервере)
@@ -10009,7 +10181,7 @@
       renderMessengerButtonsInto(msgStrip, item.client, item.contact, msgText, {
         compact: true,
         onChannelTap: () => {
-          registerPromoSentSilently(item.client, item.contact, 'return50');
+          registerPromoSentSilently(item.client, item.contact, 'return_main');
           if (!isAlreadyContacted) {
             showQuickMarkBar('Отметить: Написала (' + item.client + ')?', '✓ Написала', () => markOldBaseWrittenAction(item, null));
           }
@@ -11153,21 +11325,35 @@
 
     const clientPrev = Math.round(Number(activeItem.clientLastPaid) || 0);
     const masterTop = getTopSumsForMasterName(masterBase);
-    const hasHalfPromo = !!(activeItem.isFifthVisit || /возврат\s*[-–—]\s*50%/i.test(activeItem.comment || ''));
+    const commTextChips = String(activeItem.comment || '');
+    const mCommPct = commTextChips.match(/(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*(\d{1,2})\s*%/i);
+    const mCommRub = !mCommPct ? commTextChips.match(/(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*(\d{2,5})\s*(?:₽|руб|р)/i) : null;
+    const promoPct = mCommPct ? parseInt(mCommPct[1], 10) : (activeItem.isFifthVisit ? 50 : 0);
+    const promoRub = (!promoPct && mCommRub) ? parseInt(mCommRub[1], 10) : 0;
 
     const chips = [];
     const seenSums = new Set();
 
-    // Если активна скидка -50% (5-й визит или Возврат -50%) — первым даём умный чип -50% от прошлой/частой цены
-    if (isStudioDiscountSelected && hasHalfPromo) {
+    // Если активна процентная или рублёвая акция (например Возврат -30%, Возврат -500₽, Отзыв -300₽ или 5-й визит -50%) — первым даём точный умный чип
+    if (isStudioDiscountSelected && (promoPct > 0 || promoRub > 0)) {
       const baseFull = clientPrev > 0 ? clientPrev : (masterTop[0] || 2500);
-      const halfVal = Math.round(baseFull / 2);
-      chips.push({
-        label: `${halfVal.toLocaleString('ru-RU')} / ${baseFull.toLocaleString('ru-RU')} (−50%)`,
-        paidVal: halfVal,
-        fullVal: baseFull,
-        cls: 'sum-chip-promo'
-      });
+      if (promoPct > 0 && promoPct < 100) {
+        const discVal = Math.round(baseFull * (100 - promoPct) / 100);
+        chips.push({
+          label: `${discVal.toLocaleString('ru-RU')} / ${baseFull.toLocaleString('ru-RU')} (−${promoPct}%)`,
+          paidVal: discVal,
+          fullVal: baseFull,
+          cls: 'sum-chip-promo'
+        });
+      } else if (promoRub > 0) {
+        const discVal = Math.max(0, baseFull - promoRub);
+        chips.push({
+          label: `${discVal.toLocaleString('ru-RU')} / ${baseFull.toLocaleString('ru-RU')} (−${promoRub} ₽)`,
+          paidVal: discVal,
+          fullVal: baseFull,
+          cls: 'sum-chip-promo'
+        });
+      }
     }
 
     if (clientPrev >= 300) {
