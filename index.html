@@ -5939,6 +5939,92 @@
   const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
   const MONTHS_GEN_RU = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
+  // Выделяет любые скидки/акции из комментария (Возврат -30%, Отзыв -300₽, Акция, Рулетка, ручные -30% / 30% / скидка 500)
+  // в заметные золотые бейджи рядом с именем клиента (как 5-й · -50%) и убирает дубль из серой строки комментария
+  function parseCommentPromoBadges(commentStr) {
+    const raw = String(commentStr || '').trim();
+    if (!raw) return { badges: [], rest: '', pct: 0, rub: 0 };
+
+    const badges = [];
+    let pct = 0;
+    let rub = 0;
+    let rest = raw;
+
+    const prefRe = /(?:^|[\/|·]\s*|\s+)(возврат|отзыв|акция|рулетка)\s*([-–—\u2212:])\s*([^\/|\n·]+)/gi;
+    let m;
+    while ((m = prefRe.exec(raw)) !== null) {
+      const kind = m[1].trim();
+      const sep = m[2];
+      let val = m[3].trim().replace(/\s+(?:мк|нал\.?|налич[а-яё]*)(?:\s+\d+)?$/i, '').trim();
+      if (!val) continue;
+      const kCap = kind.charAt(0).toUpperCase() + kind.slice(1).toLowerCase();
+      const mP = val.match(/^(\d{1,3})\s*%$/);
+      const mR = val.match(/^(\d{2,5})\s*(?:₽|руб\.?|р\.?)?$/i);
+      if (sep !== ':' && mP) {
+        const pNum = parseInt(mP[1], 10);
+        if (pNum >= 5 && pNum <= 100 && pct === 0) pct = pNum;
+        badges.push(`${kCap} −${pNum}%`);
+      } else if (sep !== ':' && mR) {
+        const rNum = parseInt(mR[1], 10);
+        if (rNum >= 50 && rNum <= 10000 && rub === 0) rub = rNum;
+        badges.push(`${kCap} −${rNum} ₽`);
+      } else {
+        const mp2 = val.match(/(\d{1,3})\s*%/);
+        const mr2 = val.match(/(\d{2,5})\s*(?:₽|руб\.?|р\.)/i);
+        if (mp2 && pct === 0) pct = parseInt(mp2[1], 10);
+        else if (mr2 && rub === 0) rub = parseInt(mr2[1], 10);
+        badges.push(sep === ':' ? `${kCap}: ${val}` : `${kCap} ${sep}${val}`);
+      }
+    }
+
+    rest = rest.replace(/(?:\s*[\/|·]\s*)?(?:возврат|отзыв|акция|рулетка)\s*[-–—\u2212:]\s*[^\/|\n·]+/gi, ' ');
+
+    if (badges.length === 0) {
+      const mManPct = rest.match(/(?:скидк[аеуи]?\s*)?[-–—\u2212]?\s*(\d{1,2})\s*%/i);
+      if (mManPct) {
+        const pVal = parseInt(mManPct[1], 10);
+        if (pVal >= 5 && pVal <= 99) {
+          pct = pVal;
+          badges.push(`Скидка −${pVal}%`);
+          rest = rest.replace(new RegExp('(?:\\s*[\\/|·]\\s*)?(?:скидк[аеуи]?\\s*)?[-–—\\u2212]?\\s*' + pVal + '\\s*%', 'i'), ' ');
+        }
+      }
+    }
+
+    if (badges.length === 0) {
+      const mManRub = rest.match(/(?:скидк[аеуи]?\s*[-–—\u2212]?\s*|[-–—\u2212]\s*)(\d{2,5})\s*(?:₽|руб(?:лей|ля|\.)?|р\.?)?/i);
+      if (mManRub) {
+        const fullM = mManRub[0];
+        const hasKw = /скидк/i.test(fullM);
+        const hasCur = /(?:₽|руб|р\.)/i.test(fullM);
+        const rVal = parseInt(mManRub[1], 10);
+        if ((hasKw || hasCur) && rVal >= 50 && rVal <= 10000) {
+          rub = rVal;
+          badges.push(`Скидка −${rVal} ₽`);
+          rest = rest.slice(0, mManRub.index) + ' ' + rest.slice(mManRub.index + fullM.length);
+        }
+      }
+    }
+
+    rest = rest
+      .replace(/\s*[\/|·]\s*(?=[\/|·]|$)/g, '')
+      .replace(/^[\s\/|·]+|[\s\/|·]+$/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    return { badges, rest, pct, rub };
+  }
+
+  function buildPromoBadgesHtmlForItem(item, skipFifthDuplicate) {
+    const info = parseCommentPromoBadges(item && item.comment ? item.comment : '');
+    const filtered = info.badges.filter(b => {
+      if (skipFifthDuplicate && /^Скидка\s*−50%$/i.test(b)) return false;
+      return true;
+    });
+    const html = filtered.map(b => `<span class="fifth-visit-pill">${escapeHtmlText(b)}</span>`).join('');
+    return { html, rest: info.rest, badges: filtered, pct: info.pct, rub: info.rub };
+  }
+
   function buildScheduleSlotRowEl(item, dayIsoDate, todayIso, isNextClient) {
     const isDayOff = !!item.isDayOff || (item.comment || '').toLowerCase().indexOf('вых') !== -1;
     const isTraining = !!item.isTraining;
@@ -5956,8 +6042,11 @@
     }
 
     const stBadgeHtml = (!isDayOff && !isTraining && !isEmptySlot) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+    const promoRowInfo = (!isDayOff && !isTraining && !isEmptySlot && !item.sumLocked)
+      ? buildPromoBadgesHtmlForItem(item, !!item.isFifthVisit)
+      : { html: '', rest: item.comment || '' };
     const fifthTagHtml = (!isDayOff && !isTraining && !isEmptySlot && !item.sumLocked)
-      ? (item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : ''))
+      ? ((item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : '')) + promoRowInfo.html)
       : '';
     const noShowTagHtml = (IS_ADMIN && !isDayOff && !isTraining && !isEmptySlot && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
     const nextTagHtml = isNextClient ? '<span class="next-client-tag">Следующая</span>' : '';
@@ -5993,7 +6082,7 @@
       <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
       <div class="slot-main-col">
         <div class="slot-client-name">${isDayOff ? 'Выходной' : (isTraining ? 'Тренировка' : (isEmptySlot ? 'Свободное окно' : escapeHtmlText(item.client)))}${stBadgeHtml}${fifthTagHtml}${noShowTagHtml}${nextTagHtml}</div>
-        ${item.comment && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
+        ${(promoRowInfo.rest || (item.sumLocked ? item.comment : '')) && !isDayOff && !isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.sumLocked ? item.comment : promoRowInfo.rest)}</div>` : ''}
       </div>
       ${rightHtml}
     `;
@@ -6275,6 +6364,7 @@
       if (IS_OWNER && activeItem.clientTotalPaid > 0) {
         statParts.push(`<span>· Принесла: <b style="color:#fff;">${Math.round(activeItem.clientTotalPaid).toLocaleString('ru-RU')} ₽</b></span>`);
       }
+      const modalPromoInfo = buildPromoBadgesHtmlForItem(activeItem, !!activeItem.isFifthVisit);
       if (activeItem.isFifthVisit) {
         statParts.push('<span class="fifth-visit-pill" style="margin-left:0;">5-й визит · скидка 50%</span>');
       } else if (activeItem.returnCycleNum >= 1 && activeItem.returnCycleNum <= 4) {
@@ -6284,6 +6374,9 @@
       } else if (activeItem.visitNumber >= 2 && activeItem.visitNumber <= 4) {
         statParts.push(`<span class="ob-seg-pill warm">Карта: ${activeItem.visitNumber}/5</span>`);
       }
+      modalPromoInfo.badges.forEach(b => {
+        statParts.push(`<span class="fifth-visit-pill" style="margin-left:0;">${escapeHtmlText(b)}</span>`);
+      });
       if (IS_ADMIN && activeItem.clientNoShows > 0) {
         const nsWord = activeItem.clientNoShows === 1 ? 'неявка' : (activeItem.clientNoShows < 5 ? 'неявки' : 'неявок');
         statParts.push(`<span class="noshow-pill" style="margin-left:0;">⚠️ ${activeItem.clientNoShows} ${nsWord}</span>`);
@@ -6316,6 +6409,8 @@
       .replace(/(?:\s*[\/|]\s*)?возврат\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
       .replace(/(?:\s*[\/|]\s*)?(?:за\s*)?отзыв\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
       .replace(/(?:\s*[\/|]\s*)?акция\s*[-–—\u2212:]\s*[^\/|\n]*/gi, '')
+      .replace(/(?:\s*[\/|·]\s*)?(?:скидк[аеуи]?\s*)?[-–—\u2212]?\s*\d{1,2}\s*%/gi, '')
+      .replace(/(?:\s*[\/|·]\s*)?скидк[аеуи]?\s*[-–—\u2212]?\s*\d{2,5}\s*(?:₽|руб(?:лей|ля|\.)?|р\.?)?/gi, '')
       .replace(/(?:\s*[\/|]\s*)?потеряшка\s*:[^\/|\n]*/gi, '')
       .replace(/(?:\s*[\/|]\s*)\b(?:spa|спа)\b/gi, '')
       .replace(/^\s*(?:spa|спа)\s*$/gi, '')
@@ -6327,7 +6422,7 @@
       .trim();
     document.getElementById('rebookCommentInput').value = cleanBaseComment;
     syncServiceCodeChips('rebookCommentInput');
-    const hasStudioDiscountPromoTag = /(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*\d+(?:\s*%|\s*(?:₽|руб|р))/i.test(activeItem.comment || '');
+    const hasStudioDiscountPromoTag = (modalPromoInfo.pct > 0 || modalPromoInfo.rub > 0);
     setStudioDiscountMode(!isRemoteAdminOnly && !activeItem.sumLocked && (!!activeItem.isFifthVisit || hasStudioDiscountPromoTag));
 
     // Сброс способа оплаты: Карта | Наличка | МК (МК скрыт для Лиды)
@@ -8429,16 +8524,20 @@
           const isFutureDay = (studioSelectedIso > todayIso);
           const showInlineConfirmBtns = !item.isTraining && (isFutureDay || (isRemoteAdminOnly && !item.sumLocked && studioSelectedIso === todayIso));
           const stBadgeHtml = (!item.isTraining && !showInlineConfirmBtns) ? renderVisitStatusBadgeHtml(item.visitStatus) : '';
+          const studioPromoInfo = (!item.isTraining && !item.sumLocked)
+            ? buildPromoBadgesHtmlForItem(item, !!item.isFifthVisit)
+            : { html: '', rest: item.comment || '' };
           const fifthTagHtml = (!item.isTraining && !item.sumLocked)
-            ? (item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : ''))
+            ? ((item.isFifthVisit ? '<span class="fifth-visit-pill">5-й · -50%</span>' : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : '')) + studioPromoInfo.html)
             : '';
           const noShowTagHtml = (!item.isTraining && item.clientNoShows > 0) ? `<span class="noshow-pill" title="Неявки в истории">⚠️ ${item.clientNoShows}</span>` : '';
+          const studioSubComm = item.sumLocked ? item.comment : studioPromoInfo.rest;
 
           row.innerHTML = `
             <div class="slot-time-col">${escapeHtmlText(item.time)}</div>
             <div class="slot-main-col">
               <div class="slot-client-name">${escapeHtmlText(item.client)}${stBadgeHtml}${fifthTagHtml}${noShowTagHtml}</div>
-              ${item.comment && !item.isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(item.comment)}</div>` : ''}
+              ${studioSubComm && !item.isTraining ? `<div class="slot-sub-comment">${escapeHtmlText(studioSubComm)}</div>` : ''}
             </div>
           `;
 
@@ -9605,11 +9704,12 @@
     info.className = 'pipeline-info';
     info.onclick = () => openVisitModalForItem(item, item.isoDate);
 
-    const fifthHtml = item.isFifthVisit
+    const tmrPromoInfo = buildPromoBadgesHtmlForItem(item, !!item.isFifthVisit);
+    const fifthHtml = (item.isFifthVisit
       ? '<span class="fifth-visit-pill">5-й · -50%</span>'
-      : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : '');
+      : (item.isNewClient ? '<span class="ob-seg-pill onetime" style="margin-left:5px;">Новый · 1/5</span>' : '')) + tmrPromoInfo.html;
     const nsHtml = item.clientNoShows > 0 ? `<span class="noshow-pill">⚠️ ${item.clientNoShows}</span>` : '';
-    const subStr = `${item.time} · ${item.masterName}` + (item.comment ? ` · ${item.comment}` : '');
+    const subStr = `${item.time} · ${item.masterName}` + (tmrPromoInfo.rest ? ` · ${tmrPromoInfo.rest}` : '');
     info.innerHTML = `
       <div class="pipeline-name">${escapeHtmlText(item.client)}${fifthHtml}${nsHtml}</div>
       <div class="pipeline-sub">${escapeHtmlText(subStr)}</div>
@@ -11325,11 +11425,9 @@
 
     const clientPrev = Math.round(Number(activeItem.clientLastPaid) || 0);
     const masterTop = getTopSumsForMasterName(masterBase);
-    const commTextChips = String(activeItem.comment || '');
-    const mCommPct = commTextChips.match(/(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*(\d{1,2})\s*%/i);
-    const mCommRub = !mCommPct ? commTextChips.match(/(?:возврат|отзыв|акция)\s*[-–—\u2212]\s*(\d{2,5})\s*(?:₽|руб|р)/i) : null;
-    const promoPct = mCommPct ? parseInt(mCommPct[1], 10) : (activeItem.isFifthVisit ? 50 : 0);
-    const promoRub = (!promoPct && mCommRub) ? parseInt(mCommRub[1], 10) : 0;
+    const parsedChipsPromo = parseCommentPromoBadges(activeItem.comment || '');
+    const promoPct = parsedChipsPromo.pct > 0 ? parsedChipsPromo.pct : (activeItem.isFifthVisit ? 50 : 0);
+    const promoRub = (!promoPct && parsedChipsPromo.rub > 0) ? parsedChipsPromo.rub : 0;
 
     const chips = [];
     const seenSums = new Set();
